@@ -1,3 +1,8 @@
+// Imports des icones pour remplacer les émojis dans hobbies et autres sections
+import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub, FaCode, FaBook, FaMusic, FaCoffee, FaBinoculars, FaGamepad, FaRobot } from 'react-icons/fa'
+
+
+
 export const profile = {
   name: 'Nathan Imogo',
   title: 'Développeur Full-Stack',
@@ -9,6 +14,19 @@ export const profile = {
   github: 'https://github.com/nathan-imogo',
   seeking: ['Stage — Juin à Août 2026 (10 semaines)', 'Alternance — Septembre 2026 (4j/1j)'],
 }
+
+export const about = {
+  text: 'Passionné par la tech depuis toujours, je code parce que j\'aime transformer des idées en produits concrets que les gens utilisent vraiment. Ce qui me différencie ? Je pense produit avant de penser code — l\'utilisateur d\'abord, la stack ensuite. Je suis autant à l\'aise à prototyper une interface qu\'à architecturer un backend. Et quand je ne code pas, je dessine des univers narratifs ou j\'explore les dernières avancées en IA.',
+}
+
+export const hobbies = [
+  { icon: FaBook, label: 'Manga & Anime', description: 'Naruto, One Piece, Attack on Titan — l\'art du storytelling japonais m\'inspire dans mes projets créatifs.' },
+  { icon: FaMusic, label: 'Musique classique', description: 'Chopin, Debussy, Einaudi — la musique classique m\'accompagne pendant mes sessions de code.' },
+  { icon: FaCoffee, label: 'Cafés à Metz', description: 'Explorer les cafés messins, laptop en main, à la recherche du meilleur espresso pour coder.' },
+  { icon: FaBinoculars, label: 'Astronomie', description: 'Fasciné par l\'infiniment grand — observer les étoiles remet le code en perspective.' },
+  { icon: FaGamepad, label: 'Game Design', description: 'Créateur d\'univers narratifs transmédia — Ever Prisoners combine jeu, roman et jeu de plateau.' },
+  { icon: FaRobot, label: 'Intelligence Artificielle', description: 'Explorer les frontières de l\'IA — de GPT aux modèles embarqués, l\'avenir se construit maintenant.' },
+]
 
 export const skills = {
   frontend: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'Vue.js', 'HTML / CSS', 'Tailwind CSS'],
@@ -102,6 +120,14 @@ export const experiences = [
     location: 'Metz',
     description: 'Développement de ImuChat (imuchat.app) — super-application sociale web, mobile et desktop.',
     type: 'projet',
+    missions: [
+      'Conception et développement de l\'architecture fullstack (Next.js + Node.js + Firebase)',
+      'Développement de l\'application mobile cross-platform avec React Native',
+      'Mise en place du système de messagerie temps réel et notifications push',
+      'Intégration AR/VR et animations manga-inspired',
+    ],
+    stack: ['React Native', 'Next.js', 'Node.js', 'Firebase', 'TypeScript'],
+    result: 'Application en cours de développement avec accompagnement entrepreneurial PeeL.',
   },
   {
     role: 'Coordonnateur Robotique & IA',
@@ -110,6 +136,13 @@ export const experiences = [
     location: 'Saint-Avold',
     description: 'Coordination de projets en robotique et intelligence artificielle pour un public jeune.',
     type: 'pro',
+    missions: [
+      'Coordination d\'ateliers robotique et IA pour collégiens et lycéens',
+      'Conception de supports pédagogiques interactifs',
+      'Encadrement de projets de groupe de A à Z',
+    ],
+    stack: ['Python', 'Arduino', 'IA / ML'],
+    result: 'Plusieurs projets menés à terme avec succès par les élèves.',
   },
   {
     role: 'Stage Développeur Web',
@@ -118,6 +151,13 @@ export const experiences = [
     location: 'Luxembourg',
     description: 'Développement web full-stack dans un environnement international francophone.',
     type: 'stage',
+    missions: [
+      'Développement de fonctionnalités front-end et back-end',
+      'Refonte de l\'interface utilisateur pour améliorer l\'UX',
+      'Intégration d\'APIs tierces et optimisation des performances',
+    ],
+    stack: ['PHP', 'WordPress', 'JavaScript', 'MySQL', 'REST API'],
+    result: 'Amélioration significative de l\'expérience utilisateur et des performances du site.',
   },
   {
     role: 'Alternant Communication Digitale',
@@ -126,6 +166,13 @@ export const experiences = [
     location: 'Augny',
     description: 'Gestion de la communication digitale et création de contenus pour un centre de réalité virtuelle.',
     type: 'alternance',
+    missions: [
+      'Création de contenus visuels et rédactionnels pour les réseaux sociaux',
+      'Gestion des campagnes marketing et community management',
+      'Mise à jour et maintenance du site web',
+    ],
+    stack: ['Réseaux sociaux', 'Canva', 'WordPress'],
+    result: 'Croissance de la visibilité en ligne et augmentation de la fréquentation.',
   },
   {
     role: 'Stagiaire Développeur Informatique',
@@ -134,6 +181,13 @@ export const experiences = [
     location: 'Faulquemont',
     description: 'Première immersion professionnelle en développement informatique industriel.',
     type: 'stage',
+    missions: [
+      'Découverte de l\'environnement de développement industriel',
+      'Participation au développement d\'outils internes',
+      'Tests et documentation technique',
+    ],
+    stack: ['C', 'Python', 'Outils internes'],
+    result: 'Première expérience formatrice en environnement industriel.',
   },
 ]
 

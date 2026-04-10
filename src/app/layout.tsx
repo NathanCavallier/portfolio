@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     'Portfolio de Nathan Imogo, développeur Full-Stack spécialisé en React.js, Next.js, Node.js et IA embarquée. En recherche de stage et alternance.',
   keywords: ['développeur full-stack', 'React', 'Next.js', 'Node.js', 'Metz', 'stage', 'alternance'],
   authors: [{ name: 'Nathan Imogo' }],
+  metadataBase: new URL('https://portfolio.imogo.org'),
   openGraph: {
     title: 'Nathan Imogo — Développeur Full-Stack',
     description: 'Portfolio de Nathan Imogo — React.js · Next.js · Node.js · IA',
@@ -15,6 +16,24 @@ export const metadata: Metadata = {
     siteName: 'Nathan Imogo Portfolio',
     locale: 'fr_FR',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Nathan Imogo — Développeur Full-Stack',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Nathan Imogo — Développeur Full-Stack',
+    description: 'Portfolio de Nathan Imogo — React.js · Next.js · Node.js · IA',
+    images: ['/og-image.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 }
 

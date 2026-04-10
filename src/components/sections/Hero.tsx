@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { profile } from '@/data/portfolio'
+import AnimatedCounter from '@/components/ui/AnimatedCounter'
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -100,13 +101,15 @@ export default function Hero() {
                 {/* Mini stats */}
                 <div className="w-full grid grid-cols-2 gap-3">
                   {[
-                    { label: t('hero.stat_projects'), value: '6+' },
-                    { label: t('hero.stat_years'), value: '4+' },
-                    { label: t('hero.stat_stack'), value: '10+' },
-                    { label: t('hero.stat_languages'), value: 'FR/EN' },
-                  ].map(({ label, value }) => (
+                    { label: t('hero.stat_projects'), target: 6, suffix: '+' },
+                    { label: t('hero.stat_years'), target: 4, suffix: '+' },
+                    { label: t('hero.stat_stack'), target: 10, suffix: '+' },
+                    { label: t('hero.stat_languages'), text: 'FR/EN' },
+                  ].map(({ label, target, suffix, text }) => (
                     <div key={label} className="flex flex-col items-center p-3 rounded-xl bg-border/5 border border-border/10">
-                      <span className="font-display font-bold text-accent text-lg">{value}</span>
+                      <span className="font-display font-bold text-accent text-lg">
+                        {text ?? <AnimatedCounter target={target!} suffix={suffix} />}
+                      </span>
                       <span className="text-muted text-xs font-mono">{label}</span>
                     </div>
                   ))}

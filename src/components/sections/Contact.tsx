@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next'
 import { profile } from '@/data/portfolio'
 import { sendContactMessage } from '@/lib/contact'
 import FadeUp from '@/components/ui/FadeUp'
+// imports des icones pour les contacts (email, téléphone, localisation, LinkedIn)
+import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin } from 'react-icons/fa'
 
 export default function Contact() {
   const { t } = useTranslation()
@@ -24,10 +26,10 @@ export default function Contact() {
   }
 
   const contactInfo = [
-    { icon: '✉', labelKey: 'contact.email_label', value: profile.email, href: `mailto:${profile.email}` },
-    { icon: '☎', labelKey: 'contact.phone_label', value: profile.phone, href: `tel:${profile.phone}` },
-    { icon: '📍', labelKey: 'contact.location_label', value: profile.location, href: null },
-    { icon: 'in', labelKey: 'contact.linkedin_label', value: 'nathan-imogo', href: profile.linkedin },
+    { icon: <FaEnvelope />, labelKey: 'contact.email_label', value: profile.email, href: `mailto:${profile.email}` },
+    { icon: <FaPhone />, labelKey: 'contact.phone_label', value: profile.phone, href: `tel:${profile.phone}` },
+    { icon: <FaMapMarkerAlt />, labelKey: 'contact.location_label', value: profile.location, href: null },
+    { icon: <FaLinkedin />, labelKey: 'contact.linkedin_label', value: 'nathan-imogo', href: profile.linkedin },
   ]
 
   const inputClass = 'w-full px-4 py-3 rounded-xl border border-border/50 bg-bg-card text-foreground text-sm font-body placeholder:text-muted/50 focus:outline-none focus:border-accent/50 focus:bg-bg-hover transition-all'

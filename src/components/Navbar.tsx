@@ -11,9 +11,11 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const links = [
+    { href: '#apropos', label: t('nav.about') },
     { href: '#projets', label: t('nav.projects') },
     { href: '#competences', label: t('nav.skills') },
     { href: '#parcours', label: t('nav.journey') },
+    { href: '#personnalite', label: t('nav.hobbies') },
     { href: '#contact', label: t('nav.contact') },
   ]
 

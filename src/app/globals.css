@@ -10,13 +10,13 @@
   --font-dm-sans: 'DM Sans', sans-serif;
   --font-dm-mono: 'DM Mono', monospace;
 
-  --color-bg:         248 249 252;
-  --color-bg-card:    255 255 255;
-  --color-bg-hover:   241 245 249;
-  --color-accent:     14 116 144;
-  --color-gold:       180 83 9;
-  --color-border:     15 23 42;
-  --color-muted:      100 116 139;
+  --color-bg: 248 249 252;
+  --color-bg-card: 255 255 255;
+  --color-bg-hover: 241 245 249;
+  --color-accent: 14 116 144;
+  --color-gold: 180 83 9;
+  --color-border: 15 23 42;
+  --color-muted: 100 116 139;
   --color-foreground: 15 23 42;
 
   --glass-bg: rgba(255, 255, 255, 0.75);
@@ -28,13 +28,13 @@
 
 /* ─── Dark theme ─────────────────────────────────────────── */
 .dark {
-  --color-bg:         8 8 16;
-  --color-bg-card:    14 14 26;
-  --color-bg-hover:   19 19 31;
-  --color-accent:     110 231 247;
-  --color-gold:       245 200 66;
-  --color-border:     255 255 255;
-  --color-muted:      107 114 128;
+  --color-bg: 8 8 16;
+  --color-bg-card: 14 14 26;
+  --color-bg-hover: 19 19 31;
+  --color-accent: 110 231 247;
+  --color-gold: 245 200 66;
+  --color-border: 255 255 255;
+  --color-muted: 107 114 128;
   --color-foreground: 232 232 240;
 
   --glass-bg: rgba(14, 14, 26, 0.7);
@@ -65,10 +65,22 @@ body {
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--scrollbar-track); }
-::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
 
 /* Selection */
 ::selection {
@@ -88,7 +100,9 @@ body::before {
 }
 
 @layer utilities {
-  .text-balance { text-wrap: balance; }
+  .text-balance {
+    text-wrap: balance;
+  }
 
   /* Theme-aware text color (replaces text-white in content areas) */
   .text-foreground {
@@ -120,8 +134,45 @@ body::before {
   }
 
   /* Light mode: white/transparent borders become subtle dark borders */
-  :root .border-white\/5  { border-color: rgb(15 23 42 / 0.05); }
-  :root .border-white\/10 { border-color: rgb(15 23 42 / 0.1); }
-  :root .border-white\/15 { border-color: rgb(15 23 42 / 0.15); }
-  :root .bg-white\/5      { background-color: rgb(15 23 42 / 0.04); }
+  :root .border-white\/5 {
+    border-color: rgb(15 23 42 / 0.05);
+  }
+
+  :root .border-white\/10 {
+    border-color: rgb(15 23 42 / 0.1);
+  }
+
+  :root .border-white\/15 {
+    border-color: rgb(15 23 42 / 0.15);
+  }
+
+  :root .bg-white\/5 {
+    background-color: rgb(15 23 42 / 0.04);
+  }
+}
+
+/* ─── Custom cursor — hide default on pointer devices ── */
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+/* ─── Loader bar animation ──────────────────────────────── */
+@keyframes loader-bar {
+  0% {
+    width: 0;
+  }
+
+  60% {
+    width: 80%;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-loader-bar {
+  animation: loader-bar 1.2s ease-out forwards;
 }

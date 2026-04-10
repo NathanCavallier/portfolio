@@ -1,8 +1,10 @@
 {
   "nav": {
+    "about": "À propos",
     "projects": "Projets",
     "skills": "Compétences",
     "journey": "Parcours",
+    "hobbies": "Personnalité",
     "contact": "Contact",
     "cta": "Me contacter"
   },
@@ -82,7 +84,23 @@
     "type_projet": "Projet",
     "type_pro": "Professionnel",
     "type_stage": "Stage",
-    "type_alternance": "Alternance"
+    "type_alternance": "Alternance",
+    "missions": "Missions",
+    "detail_stack": "Stack technique",
+    "result": "Résultat"
+  },
+  "about": {
+    "section_label": "// Qui suis-je",
+    "title": "À",
+    "title_accent": "Propos",
+    "text": "Passionné par la tech depuis toujours, je code parce que j'aime transformer des idées en produits concrets que les gens utilisent vraiment. Ce qui me différencie ? Je pense produit avant de penser code — l'utilisateur d'abord, la stack ensuite. Je suis autant à l'aise à prototyper une interface qu'à architecturer un backend. Et quand je ne code pas, je dessine des univers narratifs ou j'explore les dernières avancées en IA.",
+    "signature": "— Nathan"
+  },
+  "hobbies": {
+    "section_label": "// Au-delà du code",
+    "title": "Ma",
+    "title_accent": "Personnalité",
+    "description": "Ce qui me définit au-delà des lignes de code — les passions qui nourrissent ma créativité."
   },
   "contact": {
     "section_label": "// Parlons",

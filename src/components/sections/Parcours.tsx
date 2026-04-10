@@ -1,6 +1,7 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { experiences, education } from '@/data/portfolio'
 import FadeUp from '@/components/ui/FadeUp'
@@ -14,6 +15,7 @@ const typeColors: Record<string, string> = {
 
 export default function Parcours() {
   const { t } = useTranslation()
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null)
 
   const typeLabel = (type: string) => {
     const map: Record<string, string> = {
@@ -23,6 +25,10 @@ export default function Parcours() {
       alternance: t('journey.type_alternance'),
     }
     return map[type] ?? type
+  }
+
+  const toggleExpand = (i: number) => {
+    setExpandedIndex(expandedIndex === i ? null : i)
   }
 
   return (
@@ -53,21 +59,70 @@ export default function Parcours() {
                   className="relative pl-10 pb-8 last:pb-0"
                 >
                   {/* Dot */}
-                  <div className="absolute left-0 top-1 w-6 h-6 rounded-full border border-accent/40 bg-bg flex items-center justify-center">
-                    <div className="w-2 h-2 rounded-full bg-accent/60" />
+                  <div className={`absolute left-0 top-1 w-6 h-6 rounded-full border bg-bg flex items-center justify-center transition-colors ${expandedIndex === i ? 'border-accent bg-accent/10' : 'border-accent/40'}`}>
+                    <div className={`w-2 h-2 rounded-full transition-colors ${expandedIndex === i ? 'bg-accent' : 'bg-accent/60'}`} />
                   </div>
 
-                  <div className="space-y-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleExpand(i)}
+                    className="w-full text-left space-y-2 cursor-pointer group"
+                  >
                     <div className="flex flex-wrap items-center gap-2">
                       <span className={`text-xs font-mono px-2 py-0.5 rounded-full ${typeColors[exp.type]}`}>
                         {typeLabel(exp.type)}
                       </span>
                       <span className="text-xs font-mono text-muted">{exp.period}</span>
+                      <span className={`ml-auto text-xs text-muted transition-transform duration-200 ${expandedIndex === i ? 'rotate-180' : ''}`}>▾</span>
                     </div>
-                    <h4 className="font-display font-bold text-foreground">{exp.role}</h4>
+                    <h4 className="font-display font-bold text-foreground group-hover:text-accent transition-colors">{exp.role}</h4>
                     <p className="text-sm font-medium text-accent/80">{exp.org}</p>
                     <p className="text-xs text-muted">{exp.location} — {exp.description}</p>
-                  </div>
+                  </button>
+
+                  {/* Accordion detail */}
+                  <AnimatePresence>
+                    {expandedIndex === i && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="mt-4 p-4 rounded-xl border border-accent/20 bg-accent/5 space-y-3">
+                          {/* Missions */}
+                          <div>
+                            <p className="text-xs font-mono text-accent uppercase tracking-widest mb-2">{t('journey.missions')}</p>
+                            <ul className="space-y-1.5">
+                              {exp.missions.map((m, j) => (
+                                <li key={j} className="text-xs text-foreground/80 flex items-start gap-2">
+                                  <span className="w-1 h-1 rounded-full bg-accent/60 flex-shrink-0 mt-1.5" />
+                                  {m}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          {/* Stack */}
+                          <div>
+                            <p className="text-xs font-mono text-accent uppercase tracking-widest mb-2">{t('journey.detail_stack')}</p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {exp.stack.map((s) => (
+                                <span key={s} className="text-xs font-mono px-2 py-0.5 rounded-full border border-accent/20 text-accent/80">
+                                  {s}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                          {/* Result */}
+                          <div>
+                            <p className="text-xs font-mono text-accent uppercase tracking-widest mb-1">{t('journey.result')}</p>
+                            <p className="text-xs text-foreground/70">{exp.result}</p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </motion.div>
               ))}
             </div>
