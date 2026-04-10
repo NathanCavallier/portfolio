@@ -1,4 +1,4 @@
-# 🚀 portfolio.imogo.org — Nathan Imogo
+# portfolio.imogo.org — Nathan Imogo
 
 Portfolio professionnel full-stack — Next.js 14 · TypeScript · Tailwind CSS · Firebase
 
@@ -21,7 +21,7 @@ npm run dev
 
 ---
 
-## 🔥 Configuration Firebase
+## Configuration Firebase
 
 ### 1. Créer le projet Firebase
 
@@ -48,7 +48,7 @@ firebase deploy --only firestore:rules
 
 ---
 
-## 📁 Structure du projet
+## Structure du projet
 
 ```
 src/
@@ -74,7 +74,7 @@ src/
 
 ---
 
-## ✏️ Personnalisation
+## Personnalisation
 
 **Tout le contenu est centralisé dans `src/data/portfolio.ts` :**
 
@@ -104,7 +104,7 @@ export const skills = { frontend, backend, mobile, data, tools }
 
 ---
 
-## 🚀 Déploiement sur Vercel
+## Déploiement sur Vercel
 
 ```bash
 # Option 1 — CLI
@@ -124,7 +124,7 @@ Puis dans votre registrar DNS → CNAME `portfolio` → `cname.vercel-dns.com`
 
 ---
 
-## 🗺️ Roadmap
+## Roadmap
 
 ### Phase 1 — MVP ✅
 
@@ -150,7 +150,7 @@ Puis dans votre registrar DNS → CNAME `portfolio` → `cname.vercel-dns.com`
 
 ---
 
-## 🛠️ Stack
+## Stack
 
 | Technologie | Usage |
 |---|---|
