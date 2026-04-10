@@ -94,12 +94,12 @@ export default function Hero() {
 
               <div className="relative h-full flex flex-col items-center justify-center gap-6 p-8">
                 {/* Avatar */}
-                <div className="w-24 h-24 rounded-full border-2 border-accent/40 bg-accent/10 flex items-center justify-center overflow-hidden">
+                <div className="w-32 h-32 rounded-full border-2 border-accent/40 bg-accent/10 flex items-center justify-center overflow-hidden">
                   <Image
                     src="/photo.jpg"
                     alt="Nathan Imogo"
-                    width={96}
-                    height={196}
+                    width={200}
+                    height={200}
                     className="object-cover w-full h-full"
                     priority
                   />
