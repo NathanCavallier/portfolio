@@ -1,0 +1,896 @@
+<!-- Afficher le menu de navigation -->
+<div style="display: flex; justify-content: space-between;">
+    <div style="margin-top: 10px; margin-bottom: 10px"></div>
+
+    <!-- Boutons de trie -->
+    <div style="display: flex; justify-content: flex-end, space-between;">
+        <button class="button" id="all" onclick=""
+            style="margin: 15px; padding: 10px; border-radius: 15px; border-color: gray; background-color: white; color: gray; font-size: 12px; width: fit-content;">
+            Projets</button>
+        <button class="button" id="en_cours" onclick=""
+            style="margin: 15px; padding: 10px; border-radius: 15px; border-color: gray; background-color: white; color: gray; font-size: 12px; width: fit-content;">
+            Rapports</button>
+        <button class="button" id="en_attente" onclick=""
+            style="margin: 15px; padding: 10px; border-radius: 15px; border-color: gray; background-color: white; color: gray; font-size: 12px; width: fit-content;">
+            Ressources</button>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+<body>
+    <div style="margin-top: 10px;"></div>
+    <!-- Afficher la liste des projets en cours -->
+    <!-- Boutons pour changer l'affichage -->
+    <div class="d-flex justify-content-end mb-3">
+        <button id="listViewBtn" class="btn btn-primary mr-2" title="Vue en ligne"
+            style="width: fit-content; color: white;">
+            <i class="fas fa-list"></i>
+        </button>
+        <div style="margin-left: 20px;"></div>
+        <button id="cardViewBtn" class="btn btn-primary" title="Vue en capsule"
+            style="width: fit-content; color: white;">
+            <i class="fas fa-th-large"></i>
+        </button>
+    </div>
+    <div style="margin-top: 10px; margin-bottom: 10px"></div>
+    <hr style="border: 1px solid gray;">
+    <!-- Conteneur des projets -->
+    <div id="projectContainer">
+    </div>
+    <div style="margin-top: 10px; margin-bottom: 10px"></div>
+</body>
+
+
+<script>
+    var connectedUserEmail = '';
+
+    // Afficher les projets
+    document.addEventListener('DOMContentLoaded', () => {
+        // Récupérer les informations de l'utilisateur connecté
+        connectedUserEmail = current_user_data.email;
+
+        // Afficher le spinner de chargement
+        document.getElementById('loading').style.display = 'block';
+        // Afficher les projets
+        displayProjects();
+    });
+
+    // Récupérer le nombre d'utilisateurs inscrits sur le site via l'API (https://lab.padem.org/wp-json/mo/v1/getUserEmailAndState)
+    var numberOfMembers = 0;
+    var numberOfMembersOnline = 0;
+    var nomberOfNewReports = 0;
+    var numberOfNewMessages = 0;
+    var numberOfNewNotifications = 0;
+    var connectedUsers = {};
+
+    // Récupérer les informations de l'utilisateur connecté
+    var userId = current_user_data.ID;
+    var userEmail = current_user_data.email;
+    var userFirstName = '';
+    var userLastName = '';
+    var userRole = current_user_data.roles;
+    var buttonText = '';
+
+    // Récupérer le nombre d'utilisateurs inscrits sur le site
+    function getNumberOfMembers() {
+        // Récupérer le nombre d'utilisateurs inscrits sur le site
+        fetch('https://lab.padem.org/wp-json/mo/v1/getUserEmailAndState', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                numberOfMembers = data.length;
+                data.forEach(user => {
+                    // Faire en sorte que le nombre d'utilisateurs connectés n'ogmente pas si l'utilisateur est déjà connecté
+                    if (!connectedUsers[user.user_email]) {
+                        connectedUsers[user.user_email] = 1;
+                        if (user.user_status === 1) {
+                            numberOfMembersOnline++;
+                        }
+                    }
+                });
+                // Récupérer le nombre d'utilisateurs actuellement connectés sur le site
+                if (numberOfMembersOnline === 1 || numberOfMembersOnline === 0) {
+                    document.getElementById('numberOfMembersOnline').innerHTML = '0 ';
+                } else {
+                    document.getElementById('numberOfMembersOnline').innerHTML = (numberOfMembersOnline - 1) + ' ';
+                }
+                document.getElementById('numberOfMembers').innerHTML = numberOfMembers;
+            })
+    }
+
+    // Rafraîchir le nombre d'utilisateurs connectés toutes les 5 secondes
+    setInterval(getNumberOfMembers, 5000);
+
+    // Actualiser les projets toutes les 15 secondes
+    //setInterval(displayProjects, 15000);
+
+    // Afficher les projets
+    function displayProjects() {
+        // Déclarer les variables
+        var numberOfMembers = 0;
+        var nomberOfNewReports = 0;
+        var numberOfNewMessages = 0;
+        var numberOfNewNotifications = 0;
+        var allProjectsIds = [];
+        var allUserProjectsIds = [];
+        var numberOfParticipantsInProject = new Array().fill(0);
+
+        //#region Récupérer les ids de tous les projets
+        fetch('https://lab.padem.org/wp-json/mo/v1/getProjectData', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(project => {
+                    allProjectsIds.push(project.project_id);
+                    numberOfParticipantsInProject[project.project_id] = 0;
+                });
+            });
+        //#endregion
+
+        var colorStatusText = {
+            'Pas encore commencé': 'gray',
+            'Début': '#29A6A7',
+            'En cours': 'green',
+            'Terminé': 'red',
+            'En pause': 'blue',
+            'Annulé': 'gray',
+            'Presque terminé': 'orange',
+        };
+
+        function getMonth(month) {
+            switch (month) {
+                case 1:
+                    return 'Janvier';
+                case 2:
+                    return 'Février';
+                case 3:
+                    return 'Mars';
+                case 4:
+                    return 'Avril';
+                case 5:
+                    return 'Mai';
+                case 6:
+                    return 'Juin';
+                case 7:
+                    return 'Juillet';
+                case 8:
+                    return 'Août';
+                case 9:
+                    return 'Septembre';
+                case 10:
+                    return 'Octobre';
+                case 11:
+                    return 'Novembre';
+                case 12:
+                    return 'Décembre';
+            }
+        }
+
+        // Récupérer le nombre d'utilisateurs inscrits sur le site et le nombre d'utilisateurs actuellement connectés
+        getNumberOfMembers();
+
+        // Récupérer le nombre de participants dans le projet
+        var users_list = {
+            'emails_names': {
+                'Coordinateur': 'coordinator_email',
+                'Chef de projet': 'chief_email',
+                'partenaire': 'partner_email',
+                'comptable': 'accountant_email',
+                'consultant': 'consultant_email',
+                'bailleur': 'funder_email'
+            },
+            'users': {
+                'Coordinateur': [],
+                'Chef de projet': [],
+                'partenaire': [],
+                'comptable': [],
+                'consultant': [],
+                'bailleur': []
+            },
+            'urls': {
+                'Administrateur': 'https://lab.padem.org/wp-json/mo/v1/getProjectChief',
+                'Coordinateur': 'https://lab.padem.org/wp-json/mo/v1/getCoordinator',
+                'Chef de projet': 'https://lab.padem.org/wp-json/mo/v1/getProjectChief',
+                'partenaire': 'https://lab.padem.org/wp-json/mo/v1/getPartner',
+                'comptable': 'https://lab.padem.org/wp-json/mo/v1/getAccountant',
+                'consultant': 'https://lab.padem.org/wp-json/mo/v1/getConsultant',
+                'bailleur': 'https://lab.padem.org/wp-json/mo/v1/getFunder'
+            }
+        };
+
+        //#region Récupérer le nombre de participants dans le projet
+        var participants = {};
+        var isUserInProject = false;
+        var numberOfParticipants = 0;
+
+        //#region get Administrateur
+        fetch(users_list.urls['Administrateur'], {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                var counter = 0;
+                data.forEach(user => {
+                    // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                    if (allProjectsIds.includes(user.project_id)) {
+                        if (user.chief_email === userEmail) {
+                            allUserProjectsIds.push(user.project_id);
+                        }
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        //#endregion
+
+        //#region get Coordinnateur
+        fetch(users_list.urls['Coordinateur'], {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(user => {
+                    // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                    if (allProjectsIds.includes(user.project_id)) {
+                        if (user.coordinator_email === userEmail) {
+                            allUserProjectsIds.push(user.project_id); // Ajouter l'ID du projet à la liste des projets de l'utilisateur connecté
+                        }
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        //#endregion
+
+        //#region get Chef de projet
+        fetch(users_list.urls['Chef de projet'], {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(user => {
+                    // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                    if (allProjectsIds.includes(user.project_id)) {
+                        if (user.chief_email === userEmail) {
+                            allUserProjectsIds.push(user.project_id);
+                        }
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        //#endregion
+
+        //#region get partenaire
+        fetch(users_list.urls['partenaire'], {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(user => {
+                    // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                    if (allProjectsIds.includes(user.project_id)) {
+                        if (user.partner_email === userEmail) {
+                            allUserProjectsIds.push(user.project_id);
+                        }
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        //#endregion
+
+        //#region get comptable
+        fetch(users_list.urls['comptable'], {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(user => {
+                    // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                    if (allProjectsIds.includes(user.project_id)) {
+                        if (user.accountant_email === userEmail) {
+                            allUserProjectsIds.push(user.project_id);
+                        }
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        //#endregion
+
+        //#region get consultant
+        fetch(users_list.urls['consultant'], {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(user => {
+                    // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                    if (allProjectsIds.includes(user.project_id)) {
+                        if (user.consultant_email === userEmail) {
+                            allUserProjectsIds.push(user.project_id);
+                        }
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        //#endregion
+
+        //#region get bailleur
+        fetch(users_list.urls['bailleur'], {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(user => {
+                    // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                    if (allProjectsIds.includes(user.project_id)) {
+                        if (user.funder_email === userEmail) {
+                            allUserProjectsIds.push(user.project_id);
+                        }
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        //#endregion
+
+        //#endregion
+
+        // Vérifier si l'utilisateur est dans un projet ou non (Api: https://lab.padem.org/wp-json/mo/v1/getWorkingTable)
+        fetch('https://lab.padem.org/wp-json/mo/v1/getWorkingTable', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(table => {
+                    var allUsersEmails = JSON.parse(table.users_emails_list) || [];
+                    console.log(allUsersEmails);
+                    if (allUsersEmails.project_referent !== null && allUsersEmails.project_referent !== undefined && allUsersEmails.project_referent !== '') {
+                        if (allUsersEmails.project_referent === userEmail) {
+                            allUserProjectsIds.push(table.project_id);
+                        }
+                    } else if (allUsersEmails.padem_responsible !== null && allUsersEmails.padem_responsible !== undefined && allUsersEmails.padem_responsible !== '') {
+                        if (allUsersEmails.padem_responsible === userEmail) {
+                            allUserProjectsIds.push(table.project_id);
+                        }
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+
+
+        // Récupérer la liste des projets depuis la base de données (à partir de l'API (https://lab.padem.org/wp-json/mo/v1/getProjects))
+        // les projets sont affichés dans des cartes individuelles
+        fetch('https://lab.padem.org/wp-json/mo/v1/getProjectData', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                var stepper = 0;
+                var isUserInOneProject = false;
+                var projectContainer = document.getElementById('projectContainer');
+                projectContainer.innerHTML = '';
+                var divider = 1;
+                var isClicked = false;
+                // Parcourir la liste des projets
+                data.forEach(project => {
+                    // Créer une carte pour chaque projet
+                    var card = document.createElement('div');
+                    card.className = 'card';
+                    card.style.borderRadius = '15px';
+                    card.style.backgroundColor = 'white';
+                    card.style.height = 'auto';
+                    card.style.width = 'auto';
+                    card.style.margin = '10px';
+                    card.style.border = '1px' + `${colorStatusText[status]}` + 'solid';
+
+                    //#region Afficher les informations du projet
+                    var startDate = new Date(project.start_date);
+                    var endDate = new Date(project.end_date);
+                    var dateDuJour = new Date();
+
+                    var startDay = startDate.getDate();
+                    var startMonth = startDate.getMonth() + 1; // Les mois sont indexés à partir de 0 en JavaScript
+                    var startYear = startDate.getFullYear();
+
+                    var endDay = endDate.getDate();
+                    var endMonth = endDate.getMonth() + 1;
+                    var endYear = endDate.getFullYear();
+
+                    // Si le jour ou le mois est inférieur à 10, ajoutez un zéro devant
+                    startDay = startDay < 10 ? '0' + startDay : startDay;
+                    endDay = endDay < 10 ? '0' + endDay : endDay;
+
+                    var formattedStartDate = startDay + ' ' + getMonth(startMonth) + ' ' + startYear;
+                    var formattedEndDate = endDay + ' ' + getMonth(endMonth) + ' ' + endYear;
+
+                    if (startMonth < 10) {
+                        startMonth = '0' + startMonth;
+                    } else {
+                        startMonth = startMonth;
+                    }
+
+                    var dureeTotale = endDate.getTime() - startDate.getTime();
+                    var dureeEcoulee = dateDuJour.getTime() - startDate.getTime();
+
+                    var progression = (dureeEcoulee / dureeTotale) * 100;
+
+                    function getStatus() {
+                        if (progression < 0) {
+                            progression = 0;
+                            return 'Pas encore commencé';
+                        } else if (progression < 25) {
+                            return 'Début';
+                        } else if (progression > 25 && progression < 50) {
+                            return 'En cours';
+                        } else if (progression > 50 && progression < 75) {
+                            return 'En cours';
+                        } else if (progression > 75 && progression < 100) {
+                            return 'Presque terminé';
+                        } else if (progression > 100) {
+                            progression = 100;
+                            return 'Terminé';
+                        }
+                    }
+
+                    filter = null;
+
+                    var status = getStatus();
+
+                    var barreProgression = document.createElement('progress');
+                    barreProgression.id = 'progress_' + project.project_id;
+                    barreProgression.value = progression;
+                    barreProgression.max = 100;
+                    barreProgression.style.width = '100%';
+                    barreProgression.style.height = '10px';
+                    barreProgression.style.backgroundColor = 'none';
+                    barreProgression.style.borderRadius = '10px';
+                    barreProgression.classList.add('animated');
+                    setTimeout(function () {
+                        barreProgression.classList.remove('animated');
+                    }, 1000);
+
+                    card.style.fontSize = '14px'; // Change la taille de la police
+                    card.style.fontFamily = 'Arial'; // Change la police
+                    card.style.color = 'gray'; // Change la couleur de la police
+                    //#endregion
+
+                    if (allUserProjectsIds.includes(project.project_id)) {
+                        // L'utilisateur est dans le projet
+                        isUserInOneProject = true;
+                        // Afficher les projets en fonction du filtre
+                        card.innerHTML = `
+                            <div class="card" id="card_id_${project.project_id}" alt="${project.project_title}"> 
+                                <div class="card-body"> 
+                                    <div class="d-flex justify-content-between"> 
+                                        <div class="d-flex align-items-center" style="width: 40%;"> 
+                                            <p class="text-muted small">${formattedStartDate} - ${formattedEndDate}</p> 
+                                        </div> 
+                                        <div> 
+                                            <div class="text-muted small" style="display: flex; justify-content: space-between;"> 
+                                                <img src="https://lab.padem.org/wp-content/uploads/user_2.png" alt="Icone utilisateurs" class="img-fluid" id="iconUsers" style="width:30px; height:30px;"/> 
+                                                <p id="participantNumber_${project.project_id}"></p>
+                                            </div> 
+                                        </div> 
+                                    </div> 
+                                    <div class="mt-5 mb-1"></div>
+                                    <a onclick="window.location.href='https://lab.padem.org/accueil/partenaires/?projectId=${project.project_id}'" class="h5 text-decoration-none text-primary">
+                                        ${project.project_title}
+                                    </a> 
+                                    <div> 
+                                        <p class="font-weight-bold">
+                                            ${project.project_location}
+                                        </p> 
+                                    </div> 
+                                    ${barreProgression.outerHTML} 
+                                </div> 
+                                <div class="card-footer"> 
+                                    <p class="small m-1 rounded" style="color: ${colorStatusText[status]}; font-size: 11px;" id="status_${project.project_id}"></p> <button id="goToProject_${project.project_id}" class="btn btn-primary" style="width:fit-content; color: white;">
+                                            Voir le projet <i class="fas fa-external-link-alt"></i></button> 
+                                </div> 
+                            </div>
+                        `;
+
+                        // Ajouter la cellule dans la ligne
+                        projectContainer.appendChild(card);
+
+                        // Changer la classe de la carte pour le mode "ligne"
+                        document.getElementById('listViewBtn').addEventListener('click', function () {
+                            var cards = document.getElementById('card_id_' + project.project_id);
+                            cards.innerHTML = '';
+                            cards.innerHTML = `
+                                <div class="card" id="card_id_${project.project_id}" alt="${project.project_title}">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col">
+                                                <a onclick="window.location.href='https://lab.padem.org/accueil/partenaires/?projectId=${project.project_id}'" class="h5 text-decoration-none text-primary">${project.project_title}</a>
+                                            </div>
+                                            <div class="col">
+                                                <p class="text-muted small">${formattedStartDate} - ${formattedEndDate}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <p class="small m-1 rounded" style="color: ${colorStatusText[status]}; font-size: 11px;" id="status_${project.project_id}"></p>
+                                        <button class="btn btn-primary" style="width:fit-content; color: white;" id="goToProject_${project.project_id}">Voir le projet <i class="fas fa-external-link-alt"></i></button>
+                                    </div>
+                                </div>
+                            `;
+                            addEventListener();
+                            isClicked = true;
+                        });
+
+                        // Changer la classe de la carte pour le mode "card"
+                        document.getElementById('cardViewBtn').addEventListener('click', function () {
+                            // Afficher le spinner de chargement
+                            var cards = document.getElementById('card_id_' + project.project_id);
+                            cards.innerHTML = '';
+                            cards.innerHTML = `
+                                     <div class="card" id="card_id_${project.project_id}" alt="${project.project_title}"> 
+                                         <div class="card-body"> 
+                                             <div class="d-flex justify-content-between"> 
+                                                 <div class="d-flex align-items-center" style="width: 40%;"> 
+                                                     <p class="text-muted small">${formattedStartDate} - ${formattedEndDate}</p> 
+                                                 </div> 
+                                                 <div> 
+                                                     <div class="text-muted small" style="display: flex; justify-content: space-between;"> 
+                                                         <img src="https://lab.padem.org/wp-content/uploads/user_2.png" alt="Icone utilisateurs" class="img-fluid" id="iconUsers" style="width:30px; height:30px;"/> 
+                                                         <p id="participantNumber_${project.project_id}"></p>
+                                                     </div> 
+                                                 </div> 
+                                             </div> 
+                                             <div class="mt-5 mb-1"></div>
+                                             <a href="window.location.href='https://lab.padem.org/accueil/partenaires/?projectId=${project.project_id}'" class="h5 text-decoration-none text-primary">
+                                                 ${project.project_title}
+                                             </a> 
+                                             <div> 
+                                                 <p class="font-weight-bold">
+                                                     ${project.project_location}
+                                                 </p> 
+                                             </div> 
+                                             ${barreProgression.outerHTML} 
+                                         </div> 
+                                         <div class="card-footer"> 
+                                             <p class="small m-1 rounded" style="color: ${colorStatusText[status]}; font-size: 11px;" id="status_${project.project_id}"></p> <button id="goToProject_${project.project_id}" class="btn btn-primary" style="width:fit-content; color: white;">
+                                                     Voir le projet <i class="fas fa-external-link-alt"></i></button> 
+                                         </div> 
+                                     </div>
+                                 `;
+                            addEventListener();
+                            getParticipants();
+                        });
+
+                        //#region Ajouter un événement de clic sur le bouton "Modifier" en fonction de l'ID du projet, du rôle de l'utilisateur et en fonction de si l'utilisateur est dans le projet ou non
+                        function addEventListener() {
+                            document.getElementById('goToProject_' + project.project_id).addEventListener('click', () => {
+                                // Afficher le spinner de chargement
+                                window.open(`https://lab.padem.org/accueil/partenaires/?projectId=${project.project_id}`, '_blank');
+                            });
+                        }
+                        addEventListener();
+                        //#endregion
+
+                        //#region Récupérer le nombre de participants dans le projet
+                        function getParticipants() {
+
+                            //#region get Administrateur
+                            document.getElementById('loading').style.display = 'block';
+                            fetch(users_list.urls['Administrateur'], {
+                                method: 'GET',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    var counter = 0;
+                                    document.getElementById('loading').style.display = 'none';
+                                    data.forEach(user => {
+                                        // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                                        if (user.project_id === project.project_id) {
+                                            var numberElement = document.getElementById('participantNumber_' + user.project_id);
+                                            if (numberElement) {
+                                                var number = parseInt(numberElement.value);
+                                                if (isNaN(number)) {
+                                                    numberElement.value = 1;
+                                                } else {
+                                                    numberElement.value = number + 1;
+                                                }
+                                                numberElement.innerText = (numberElement.value);
+                                            }
+                                        }
+                                    });
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                });
+                            //#endregion
+
+                            //#region get Coordinnateur
+                            document.getElementById('loading').style.display = 'block';
+                            fetch(users_list.urls['Coordinateur'], {
+                                method: 'GET',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    document.getElementById('loading').style.display = 'none';
+                                    data.forEach(user => {
+                                        // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                                        if (user.project_id === project.project_id) {
+                                            var numberElement = document.getElementById('participantNumber_' + user.project_id);
+                                            if (numberElement) {
+                                                var number = parseInt(numberElement.value);
+                                                if (isNaN(number)) {
+                                                    numberElement.value = 1;
+                                                } else {
+                                                    numberElement.value = number + 1;
+                                                }
+                                                numberElement.innerText = (numberElement.value);
+                                            }
+                                        }
+                                    });
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                });
+                            //#endregion
+
+                            //#region get Chef de projet
+                            document.getElementById('loading').style.display = 'block';
+                            fetch(users_list.urls['Chef de projet'], {
+                                method: 'GET',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    document.getElementById('loading').style.display = 'none';
+                                    data.forEach(user => {
+                                        // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                                        if (user.project_id === project.project_id) {
+                                            var numberElement = document.getElementById('participantNumber_' + user.project_id);
+                                            if (numberElement) {
+                                                var number = parseInt(numberElement.value);
+                                                if (isNaN(number)) {
+                                                    numberElement.value = 1;
+                                                } else {
+                                                    numberElement.value = number + 1;
+                                                }
+                                                numberElement.innerText = (numberElement.value);
+                                            }
+                                        }
+                                    });
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                });
+                            //#endregion
+
+                            //#region get partenaire
+                            document.getElementById('loading').style.display = 'block';
+                            fetch(users_list.urls['partenaire'], {
+                                method: 'GET',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    document.getElementById('loading').style.display = 'none';
+                                    data.forEach(user => {
+                                        // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                                        if (user.project_id === project.project_id) {
+                                            var numberElement = document.getElementById('participantNumber_' + user.project_id);
+                                            if (numberElement) {
+                                                var number = parseInt(numberElement.value);
+                                                if (isNaN(number)) {
+                                                    numberElement.value = 1;
+                                                } else {
+                                                    numberElement.value = number + 1;
+                                                }
+                                                numberElement.innerText = (numberElement.value);
+                                            }
+                                        }
+                                    });
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                });
+                            //#endregion
+
+                            //#region get comptable
+                            document.getElementById('loading').style.display = 'block';
+                            fetch(users_list.urls['comptable'], {
+                                method: 'GET',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    document.getElementById('loading').style.display = 'none';
+                                    data.forEach(user => {
+                                        // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                                        if (user.project_id === project.project_id) {
+                                            var numberElement = document.getElementById('participantNumber_' + user.project_id);
+                                            if (numberElement) {
+                                                var number = parseInt(numberElement.value);
+                                                if (isNaN(number)) {
+                                                    numberElement.value = 1;
+                                                } else {
+                                                    numberElement.value = number + 1;
+                                                }
+                                                numberElement.innerText = (numberElement.value);
+                                            }
+                                        }
+                                    });
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                });
+                            //#endregion
+
+                            //#region get consultant
+                            document.getElementById('loading').style.display = 'block';
+                            fetch(users_list.urls['consultant'], {
+                                method: 'GET',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    document.getElementById('loading').style.display = 'none';
+                                    data.forEach(user => {
+                                        // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                                        if (user.project_id === project.project_id) {
+                                            var numberElement = document.getElementById('participantNumber_' + user.project_id);
+                                            if (numberElement) {
+                                                var number = parseInt(numberElement.value);
+                                                if (isNaN(number)) {
+                                                    numberElement.value = 1;
+                                                } else {
+                                                    numberElement.value = number + 1;
+                                                }
+                                                numberElement.innerText = (numberElement.value);
+                                            }
+                                        }
+                                    });
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                });
+                            //#endregion
+
+                            //#region get bailleur
+                            document.getElementById('loading').style.display = 'block';
+                            fetch(users_list.urls['bailleur'], {
+                                method: 'GET',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    data.forEach(user => {
+                                        // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                                        if (user.project_id === project.project_id) {
+                                            var numberElement = document.getElementById('participantNumber_' + user.project_id);
+                                            if (numberElement) {
+                                                var number = parseInt(numberElement.value);
+                                                if (isNaN(number)) {
+                                                    numberElement.value = 1;
+                                                } else {
+                                                    numberElement.value = number + 1;
+                                                }
+                                                numberElement.innerText = (numberElement.value);
+                                            }
+                                        }
+                                    });
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                });
+                            //#endregion
+
+                            isClicked = false;
+                        }
+                        getParticipants();
+                        //#endregion
+
+                        // Ajouter l'image en arrière-plan du card-body
+                        /*
+                            card.querySelector('#card-body').style.backgroundImage = `url(${project.background_image_link})`;
+                            card.querySelector('#card-body').style.backgroundSize = 'cover';
+                            card.querySelector('#card-body').style.backgroundPosition = 'center';
+                            card.querySelector('#card-body').style.backgroundRepeat = 'no-repeat';
+                            card.querySelector('#card-body').style.borderRadius = '25px'; 
+                        */
+
+                        // incrémenter le stepper
+                        stepper++;
+                        if (stepper === 3) {
+                            card = document.createElement('div');
+                            stepper = 0;
+                        }
+                    }
+                });
+                if (!isUserInOneProject) {
+                    // Vérifier si le message existe déjà
+                    if (projectContainer.querySelector('div')) {
+                        // Supprimer le message disant qu'il n'y a pas de projet
+                        projectContainer.querySelector('div').remove();
+                    }
+                    // Afficher un message disant qu'il n'y a pas de projet
+                    var card = document.createElement('div');
+                    card.innerHTML = `
+                        <div  style="display: flex;">
+                            <img src="https://lab.padem.org/wp-content/uploads/infos-1.png" alt="Icone utilisateurs"
+                                style="width: 20px; height: 20px; margin-top: 5px;" id="iconInfos" />
+                            <div style="margin-left: 5px; margin-right: 5px;"></div>
+                            <p style="color: gray; background: none">
+                                Vous n'avez pas de projet pour le moment !
+                            </p>
+                        </div>`;
+                    projectContainer.appendChild(card);
+                }
+                document.getElementById('loading').style.display = 'none';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('loading').style.display = 'none';
+            });
+    }
+</script>

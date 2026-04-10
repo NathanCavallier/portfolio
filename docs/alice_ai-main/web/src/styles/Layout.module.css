@@ -1,0 +1,9 @@
+/* frontend/styles/Layout.module.css */
+.mainContent {
+    padding: 2rem; /* Espace autour du contenu principal */
+    min-height: calc(100vh - 60px - 4rem); /* 60px est une hauteur approx de la navbar, 4rem pour le padding */
+    /* Ajustez la hauteur de la navbar si elle est différente */
+    /* Vous pouvez ajouter un max-width et margin: auto pour centrer le contenu si besoin */
+    /* max-width: 1200px; */
+    /* margin: 0 auto; */
+}

@@ -1,0 +1,84 @@
+<div style="margin: 3px;">
+    <div class="dropdown">
+        <button onclick="toggleDropdown()" class="dropbtn" style="display: flex; justify-content: space-between;">
+            <img src="https://lab.padem.org/wp-content/uploads/notif_gray.png" id="no_notifs" alt="Notifications"
+                style="height: 20px; width: 20px;">
+            <div style="position: relative; display: inline-block;">
+                <span id="notificationCount" style="color: white;">3</span>
+            </div>
+        </button>
+        <div id="myDropdown" class="dropdown-content">
+            <a href="#">Notification 1</a>
+            <a href="#">Notification 2</a>
+            <a href="#">Notification 3</a>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    // Mettez à jour le nombre de notifications non lues lorsque la page est chargée
+    window.onload = updateUnreadNotificationCount;
+
+    // Actualiser le nombre de notifications non lues toutes les 5 secondes
+    setInterval(updateUnreadNotificationCount, 5000);
+
+    // Close the dropdown if the user clicks outside of it
+    window.onclick = function (event) {
+        if (!event.target.matches('.dropbtn')) {
+            var dropdowns = document.getElementsByClassName("dropdown-content");
+            var i;
+            for (i = 0; i < dropdowns.length; i++) {
+                var openDropdown = dropdowns[i];
+                if (openDropdown.classList.contains('show')) {
+                    openDropdown.classList.remove('show');
+                }
+            }
+        }
+    }
+
+    // Mettez également à jour le nombre de notifications non lues chaque fois que le menu déroulant est ouvert
+    function toggleDropdown() {
+        document.getElementById("myDropdown").classList.toggle("show");
+        updateUnreadNotificationCount();
+    }
+
+    function updateUnreadNotificationCount() {
+        fetch('https://example.com/api/unreadCount')
+            .then(response => response.json())
+            .then(data => {
+                var unreadCount = document.getElementById('notificationCount');
+                unreadCount.textContent = data.unreadCount;
+                data.unreadCount > 0 ? unreadCount.style.display = 'block' : unreadCount.style.display = 'none';
+                if (data.unreadCount > 0) {
+                    document.getElementById('notificationCount').style.color = 'red';
+                    document.getElementById('no_notifs').src = 'https://lab.padem.org/wp-content/uploads/Notifs.png';
+                    document.getElementById('myDropdown').innerHTML = '';
+                    for (let i = 0; i < data.unreadCount; i++) {
+                        var a = document.createElement('a');
+                        a.href = '#';
+                        a.textContent = i + 1;
+                        document.getElementById('myDropdown').appendChild(a);
+                    }
+                } else {
+                    document.getElementById('no_notifs').src = 'https://lab.padem.org/wp-content/uploads/notif_gray.png';
+                    var a = document.createElement('a');
+                    a.textContent = 'Aucune notification';
+                    document.getElementById('myDropdown').innerHTML = '';
+                    document.getElementById('myDropdown').appendChild(a);
+                    document.getElementById('notificationCount').style.color = '#29A6A7';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error)
+                document.getElementById('notificationCount').textContent = '0';
+                document.getElementById('notificationCount').style.color = 'white';
+                document.getElementById('no_notifs').src = 'https://lab.padem.org/wp-content/uploads/notif_gray.png';
+                var a = document.createElement('a');
+                a.textContent = 'Impossible de récupérer les notifications';
+                a.style.color = 'red';
+                document.getElementById('myDropdown').innerHTML = '';
+                document.getElementById('myDropdown').appendChild(a);
+            });
+    }
+</script>

@@ -1,0 +1,980 @@
+<!-- #region Card avec les infos du projet -->
+<div class="card" style="background-color: none; background: none;">
+    <div class="card-body" style="word-wrap: break-word;">
+
+        <div style="margin-top: 3px;"></div>
+        <h5 class="card-title" style="color: #29A6A7;" id="projecttitle"></h5>
+        <div style="margin-top: 3px;"></div>
+        <h6 class="card-subtitle mb-2 text-muted" id="projecttype"></h6>
+        <hr class="my-4">
+        <div style="margin-top: 3px;"></div>
+        <p class="card-text" style="font-size: 12px;">
+        <div style="display: flex;">
+            <p style="color: gray;">Date de début : </p><span style="color: #29A6A7;" id="projectdate"></span><br>
+        </div>
+        <div style="margin-top: 3px;"></div>
+        <div style="display: flex;">
+            <p style="color: gray;">Date de fin : </p><span style="color: #29A6A7;" id="projectenddate"></span><br>
+        </div>
+        <div style="margin-top: 3px;"></div>
+        <div style="display: flex;">
+            <p style="color: gray;">Lieu : </p><span style="color: #29A6A7; word-wrap: break-word;"
+                id="projectlocation"></span><br>
+        </div>
+        <div style="margin-top: 3px;"></div>
+        </p>
+        <div style="margin-top: 3px;"></div>
+        <hr class="my-4">
+        <p class="card-text" style="color: #29A6A7;"> Référent du projet : </p>
+        <div style="margin-top: 3px;"></div>
+        <span class="card-subtitle mb-2 text-muted" style="color: #29A6A7; word-wrap: break-word;"
+            id="projectreferent"></span>
+        <div style="margin-top: 3px;"></div>
+        <p class="card-text" style="font-size: 12px;">
+        <div style="display: flex;">
+            <p style="color: gray;">Email : </p><span style="color: #29A6A7; word-wrap: break-word;"
+                id="projectreferentemail"></span><br>
+        </div>
+        <div style="margin-top: 3px;"></div>
+        </p>
+        <div style="margin-top: 3px;"></div>
+        <hr class="my-4">
+        <p class="card-text" style="color: #29A6A7;"> Description du projet : </p>
+        <div style="margin-top: 3px;"></div>
+        <textarea class="card-subtitle mb-2 text-muted project-description" rows="8" id="projectdescription"
+            placeholder="Enter project description" style="border-radius: 15px; width: fit-content;"
+            disabled></textarea>
+        <div style="margin-top: 3px;"></div>
+
+    </div>
+</div>
+<!--#endregion-->
+
+<!--#region Barre de progression du projet -->
+<div style="display: flex; justify-content: space-between; margin-top: 5px; margin-bottom: 5px; width: 100%;">
+    <div id="projectHeaderTitle" style="width: fit-content;"></div>
+    <div id="projectHeaderCountry" style="width: fit-content;"></div>
+    <progress id="projectProgress" max="100" style="width: 200px;"></progress>
+    <div id="projectHeaderStatus" style="width: fit-content;"></div>
+</div>
+<!--#endregion-->
+
+
+<!--#region Liste des membres du projet -->
+<button type="button" class="box-clicable" id="tous"
+    style="width: fit-content; color: gray; background-color: white; align-self: center; border-radius: 15px;">
+    Tous </button>
+<button type="button" class="box-clicable" id="coordonnateurs"
+    style="width: fit-content; color: gray; background-color: white; align-self: center; border-radius: 15px;">
+    Coordinnateur </button>
+<button type="button" class="box-clicable" id="chefs-de-projets"
+    style="width: fit-content; color: gray; background-color: white; align-self: center; border-radius: 15px;"> Chef de
+    projet </button>
+<button type="button" class="box-clicable" id="partenaires"
+    style="width: fit-content; color: gray; background-color: white; align-self: center; border-radius: 15px;">
+    Partenaires </button>
+<button type="button" class="box-clicable" id="consultants"
+    style="width: fit-content; color: gray; background-color: white; align-self: center; border-radius: 15px;">
+    Consultants </button>
+<button type="button" class="box-clicable" id="comptables"
+    style="width: fit-content; color: gray; background-color: white; align-self: center; border-radius: 15px;">
+    Comptables </button>
+<button type="button" class="box-clicable" id="bailleurs"
+    style="width: fit-content; color: gray; background-color: white; align-self: center; border-radius: 15px;">
+    Bailleurs </button>
+<!--#endregion-->
+
+
+<!--#region Liste des membres du projet -->
+<div>
+    <ul id="membersList" class="row" style="display: block; list-style: none;"></ul>
+</div>
+
+<div>
+    <ul id="membersList-coordonateur" class="row" style="display: block; list-style: none;"></ul>
+</div>
+
+<div class="settings-scroll" style="display: none;">
+    <ul id="membersList-chef-de-projet" class="row" style="display: block; list-style: none;"></ul>
+</div>
+
+<div class="settings-scroll" style="display: none;">
+    <ul id="membersList-partenaires" class="row" style="display: block; list-style: none;"></ul>
+</div>
+
+<div class="settings-scroll" style="display: none;">
+    <ul id="membersList-consultants" class="row" style="display: block; list-style: none;"></ul>
+</div>
+
+<div class="settings-scroll" style="display: none;">
+    <ul id="membersList-comptables" class="row" style="display: block; list-style: none;"></ul>
+</div>
+
+<div class="settings-scroll" style="display: none;">
+    <ul id="membersList-bailleurs" class="row" style="display: block; list-style: none;"></ul>
+</div>
+<!--#endregion-->
+
+
+<body>
+    <form id="projectUpdateForm" class="p-3 bg-white rounded"
+        style="width: 100%; height: fit-content; border-radius: 15px; background: white;">
+        <div style="margin-top: 10px; margin-bottom: 10px"></div>
+        <!-- Ajout d'un espace entre les cartes -->
+        <div class="mb-3">
+            <div style="margin-top: 3px;"></div>
+            <div class="form-group">
+                <label for="projectTitle_">Titre du projet:</label>
+                <input type="text" class="form-control" id="projectTitle_" name="projectTitle_" required>
+            </div>
+            <div style="margin-top: 3px;"></div>
+            <div class="form-group">
+                <label for="projectType_">Type de projet:</label>
+                <input type="text" class="form-control" id="projectType_" name="projectType_" required>
+            </div>
+            <div style="margin-top: 3px;"></div>
+            <div class="form-group">
+                <label for="projectDate_">Date de début prévisionnelle:</label>
+                <input type="date" class="form-control" id="projectDate_" name="projectDate_" required>
+            </div>
+            <div style="margin-top: 3px;"></div>
+            <div class="form-group">
+                <label for="projectEndDate2_">Date de fin prévisionnelle:</label>
+                <input type="date" class="form-control" id="projectEndDate2_" name="projectEndDate2_" required>
+            </div>
+            <div style="margin-top: 3px;"></div>
+            <div class="form-group">
+                <label for="projectLocation_">Pays de réalisation du projet:</label>
+                <input type="text" class="form-control" id="projectLocation_" name="projectLocation_" required>
+            </div>
+            <div style="margin-top: 3px;"></div>
+            <div class="form-group">
+                <label for="pademResponsible_">Responsable Padem:</label>
+                <input type="text" class="form-control" id="pademResponsible_" name="pademResponsible_">
+            </div>
+            <div style="margin-top: 3px;"></div>
+            <div class="form-group">
+                <label for="pademResponsibleEmail_">Email du responsable Padem:</label>
+                <input type="email" class="form-control" id="pademResponsibleEmail_" name="pademResponsibleEmail_">
+            </div>
+            <div style="margin-top: 3px;"></div>
+            <div class="form-group">
+                <label for="projectReferent_">Référent du projet:</label>
+                <input type="text" class="form-control" id="projectReferent_" name="projectReferent_" required>
+            </div>
+            <div style="margin-top: 3px;"></div>
+            <div class="form-group">
+                <label for="projectReferentEmail_">Email du référent du projet:</label>
+                <input type="email" class="form-control" id="projectReferentEmail_" name="projectReferentEmail_"
+                    required>
+            </div>
+            <div style="margin-top: 3px;"></div>
+            <div class="form-group">
+                <label for="projectDescription_">Description du projet:</label>
+                <textarea class="form-control" id="projectDescription_" name="projectDescription_" rows="8"></textarea>
+            </div>
+            <div style="margin-top: 6px;"></div>
+            <hr class="my-4">
+            <div class="d-flex justify-content-space-between">
+                <button type="button" class="btn btn-secondary mr-2" id="closeProjectButton"
+                    style="width: fit-content; display: none; background-color: lightcoral;">
+                    Cloturer le projet
+                </button>
+                <div style="margin-left: 6px; margin-right: 6px;"></div>
+                <div class="d-flex justify-content-end">
+                    <button type="button" class="btn btn-secondary mr-2" onclick="cancelProject()"
+                        style="width: fit-content;">
+                        Annuler
+                    </button>
+                    <div style="margin-left: 6px; margin-right: 6px;"></div>
+                    <button type="submit" class="btn btn-primary" onclick="saveFormReport()" id="saveProjectButton_"
+                        style="width: fit-content;">
+                        Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 10px; margin-bottom: 10px;"></div>
+    </form>
+
+    <script>
+        // Attendre que le DOM soit chargé pour exécuter le code
+        document.addEventListener('DOMContentLoaded', function () {
+            // Obtenez l'URL actuelle et le paramètre de requête "projectId"
+            var url = new URL(window.location.href);
+            var params = new URLSearchParams(url.search);
+            var projectId = params.get('projectId');
+            // Obtenir tous les membres du site
+            getAllUsers();
+            // Obtenir les membres du projet
+            getProjectMembers(projectId);
+            // Obtenir les informations du projet
+            getProjectData(projectId);
+            // Obtenir les informations de l'utilisateur connecté
+            getConnectedUserInfos();
+        });
+        var userId = 0;
+        var userEmail = '';
+        var userFirstName = '';
+        var userLastName = '';
+        var allUsers = []; // Firstname, Lastname, Email
+        var userRole = '';
+        /*
+                document.getElementById('tous').addEventListener('click', function () {
+                    var projectId = new URL(window.location.href).searchParams.get('projectId');
+                    getProjectMembers(projectId);
+        
+                    //#region Fonction pour afficher ou masquer les membres du projet
+                    document.getElementById('membersList').style.display = 'block';
+                    document.getElementById('membersList-coordonateur').style.display = 'none';
+                    document.getElementById('membersList-chef-de-projet').style.display = 'none';
+                    document.getElementById('membersList-partenaires').style.display = 'none';
+                    document.getElementById('membersList-consultants').style.display = 'none';
+                    document.getElementById('membersList-comptables').style.display = 'none';
+                    document.getElementById('membersList-bailleurs').style.display = 'none';
+        
+                    document.getElementById('tous').style.backgroundColor = '#29A6A7';
+                    document.getElementById('tous').style.color = 'white';
+                    document.getElementById('coordonnateurs').style.backgroundColor = 'white';
+                    document.getElementById('coordonnateurs').style.color = 'gray';
+                    document.getElementById('chefs-de-projets').style.backgroundColor = 'white';
+                    document.getElementById('chefs-de-projets').style.color = 'gray';
+                    document.getElementById('partenaires').style.backgroundColor = 'white';
+                    document.getElementById('partenaires').style.color = 'gray';
+                    document.getElementById('consultants').style.backgroundColor = 'white';
+                    document.getElementById('consultants').style.color = 'gray';
+                    document.getElementById('comptables').style.backgroundColor = 'white';
+                    document.getElementById('comptables').style.color = 'gray';
+                    document.getElementById('bailleurs').style.backgroundColor = 'white';
+                    document.getElementById('bailleurs').style.color = 'gray';
+                    //#endregion
+                });
+        
+                document.getElementById('coordonnateurs').addEventListener('click', function () {
+                    var projectId = new URL(window.location.href).searchParams.get('projectId');
+                    getCoordinator(projectId);
+        
+                    //#region Fonction pour afficher ou masquer les membres du projet
+                    document.getElementById('membersList').style.display = 'none';
+                    document.getElementById('membersList-coordonateur').style.display = 'block';
+                    document.getElementById('membersList-chef-de-projet').style.display = 'none';
+                    document.getElementById('membersList-partenaires').style.display = 'none';
+                    document.getElementById('membersList-consultants').style.display = 'none';
+                    document.getElementById('membersList-comptables').style.display = 'none';
+                    document.getElementById('membersList-bailleurs').style.display = 'none';
+        
+                    document.getElementById('tous').style.backgroundColor = 'white';
+                    document.getElementById('tous').style.color = 'gray';
+                    document.getElementById('coordonnateurs').style.backgroundColor = '#29A6A7';
+                    document.getElementById('coordonnateurs').style.color = 'white';
+                    document.getElementById('chefs-de-projets').style.backgroundColor = 'white';
+                    document.getElementById('chefs-de-projets').style.color = 'gray';
+                    document.getElementById('partenaires').style.backgroundColor = 'white';
+                    document.getElementById('partenaires').style.color = 'gray';
+                    document.getElementById('consultants').style.backgroundColor = 'white';
+                    document.getElementById('consultants').style.color = 'gray';
+                    document.getElementById('comptables').style.backgroundColor = 'white';
+                    document.getElementById('comptables').style.color = 'gray';
+                    document.getElementById('bailleurs').style.backgroundColor = 'white';
+                    document.getElementById('bailleurs').style.color = 'gray';
+                    //#endregion
+        
+                });
+        
+                document.getElementById('chefs-de-projets').addEventListener('click', function () {
+                    var projectId = new URL(window.location.href).searchParams.get('projectId');
+                    getProjectChief(projectId);
+        
+                    //#region Fonction pour afficher ou masquer les membres du projet
+                    document.getElementById('membersList').style.display = 'none';
+                    document.getElementById('membersList-coordonateur').style.display = 'none';
+                    document.getElementById('membersList-chef-de-projet').style.display = 'block';
+                    document.getElementById('membersList-partenaires').style.display = 'none';
+                    document.getElementById('membersList-consultants').style.display = 'none';
+                    document.getElementById('membersList-comptables').style.display = 'none';
+                    document.getElementById('membersList-bailleurs').style.display = 'none';
+        
+                    document.getElementById('tous').style.backgroundColor = 'white';
+                    document.getElementById('tous').style.color = 'gray';
+                    document.getElementById('coordonnateurs').style.backgroundColor = 'white';
+                    document.getElementById('coordonnateurs').style.color = 'gray';
+                    document.getElementById('chefs-de-projets').style.backgroundColor = '#29A6A7';
+                    document.getElementById('chefs-de-projets').style.color = 'white';
+                    document.getElementById('partenaires').style.backgroundColor = 'white';
+                    document.getElementById('partenaires').style.color = 'gray';
+                    document.getElementById('consultants').style.backgroundColor = 'white';
+                    document.getElementById('consultants').style.color = 'gray';
+                    document.getElementById('comptables').style.backgroundColor = 'white';
+                    document.getElementById('comptables').style.color = 'gray';
+                    document.getElementById('bailleurs').style.backgroundColor = 'white';
+                    document.getElementById('bailleurs').style.color = 'gray';
+                    //#endregion
+        
+                });
+        
+                document.getElementById('partenaires').addEventListener('click', function () {
+                    var projectId = new URL(window.location.href).searchParams.get('projectId');
+                    getPartners(projectId);
+        
+                    //#region Fonction pour afficher ou masquer les membres du projet
+                    document.getElementById('membersList').style.display = 'none';
+                    document.getElementById('membersList-coordonateur').style.display = 'none';
+                    document.getElementById('membersList-chef-de-projet').style.display = 'none';
+                    document.getElementById('membersList-partenaires').style.display = 'block';
+                    document.getElementById('membersList-consultants').style.display = 'none';
+                    document.getElementById('membersList-comptables').style.display = 'none';
+                    document.getElementById('membersList-bailleurs').style.display = 'none';
+        
+                    document.getElementById('tous').style.backgroundColor = 'white';
+                    document.getElementById('tous').style.color = 'gray';
+                    document.getElementById('coordonnateurs').style.backgroundColor = 'white';
+                    document.getElementById('coordonnateurs').style.color = 'gray';
+                    document.getElementById('chefs-de-projets').style.backgroundColor = 'white';
+                    document.getElementById('chefs-de-projets').style.color = 'gray';
+                    document.getElementById('partenaires').style.backgroundColor = '#29A6A7';
+                    document.getElementById('partenaires').style.color = 'white';
+                    document.getElementById('consultants').style.backgroundColor = 'white';
+                    document.getElementById('consultants').style.color = 'gray';
+                    document.getElementById('comptables').style.backgroundColor = 'white';
+                    document.getElementById('comptables').style.color = 'gray';
+                    document.getElementById('bailleurs').style.backgroundColor = 'white';
+                    document.getElementById('bailleurs').style.color = 'gray';
+                    //#endregion
+        
+                });
+        
+                document.getElementById('consultants').addEventListener('click', function () {
+                    var projectId = new URL(window.location.href).searchParams.get('projectId');
+                    getConsultants(projectId);
+        
+                    //#region Fonction pour afficher ou masquer les membres du projet
+                    document.getElementById('membersList').style.display = 'none';
+                    document.getElementById('membersList-coordonateur').style.display = 'none';
+                    document.getElementById('membersList-chef-de-projet').style.display = 'none';
+                    document.getElementById('membersList-partenaires').style.display = 'none';
+                    document.getElementById('membersList-consultants').style.display = 'block';
+                    document.getElementById('membersList-comptables').style.display = 'none';
+                    document.getElementById('membersList-bailleurs').style.display = 'none';
+        
+                    document.getElementById('tous').style.backgroundColor = 'white';
+                    document.getElementById('tous').style.color = 'gray';
+                    document.getElementById('coordonnateurs').style.backgroundColor = 'white';
+                    document.getElementById('coordonnateurs').style.color = 'gray';
+                    document.getElementById('chefs-de-projets').style.backgroundColor = 'white';
+                    document.getElementById('chefs-de-projets').style.color = 'gray';
+                    document.getElementById('partenaires').style.backgroundColor = 'white';
+                    document.getElementById('partenaires').style.color = 'gray';
+                    document.getElementById('consultants').style.backgroundColor = '#29A6A7';
+                    document.getElementById('consultants').style.color = 'white';
+                    document.getElementById('comptables').style.backgroundColor = 'white';
+                    document.getElementById('comptables').style.color = 'gray';
+                    document.getElementById('bailleurs').style.backgroundColor = 'white';
+                    document.getElementById('bailleurs').style.color = 'gray';
+                    //#endregion
+        
+                });
+        
+                document.getElementById('comptables').addEventListener('click', function () {
+                    var projectId = new URL(window.location.href).searchParams.get('projectId');
+                    getAccountants(projectId);
+        
+                    //#region Fonction pour afficher ou masquer les membres du projet
+                    document.getElementById('membersList').style.display = 'none';
+                    document.getElementById('membersList-coordonateur').style.display = 'none';
+                    document.getElementById('membersList-chef-de-projet').style.display = 'none';
+                    document.getElementById('membersList-partenaires').style.display = 'none';
+                    document.getElementById('membersList-consultants').style.display = 'none';
+                    document.getElementById('membersList-comptables').style.display = 'block';
+                    document.getElementById('membersList-bailleurs').style.display = 'none';
+        
+                    document.getElementById('tous').style.backgroundColor = 'white';
+                    document.getElementById('tous').style.color = 'gray';
+                    document.getElementById('coordonnateurs').style.backgroundColor = 'white';
+                    document.getElementById('coordonnateurs').style.color = 'gray';
+                    document.getElementById('chefs-de-projets').style.backgroundColor = 'white';
+                    document.getElementById('chefs-de-projets').style.color = 'gray';
+                    document.getElementById('partenaires').style.backgroundColor = 'white';
+                    document.getElementById('partenaires').style.color = 'gray';
+                    document.getElementById('consultants').style.backgroundColor = 'white';
+                    document.getElementById('consultants').style.color = 'gray';
+                    document.getElementById('comptables').style.backgroundColor = '#29A6A7';
+                    document.getElementById('comptables').style.color = 'white';
+                    document.getElementById('bailleurs').style.backgroundColor = 'white';
+                    document.getElementById('bailleurs').style.color = 'gray';
+                    //#endregion
+                });
+        
+                document.getElementById('bailleurs').addEventListener('click', function () {
+                    var projectId = new URL(window.location.href).searchParams.get('projectId');
+                    getFunders(projectId);
+        
+                    //#region Fonction pour afficher ou masquer les membres du projet
+                    document.getElementById('membersList').style.display = 'none';
+                    document.getElementById('membersList-coordonateur').style.display = 'none';
+                    document.getElementById('membersList-chef-de-projet').style.display = 'none';
+                    document.getElementById('membersList-partenaires').style.display = 'none';
+                    document.getElementById('membersList-consultants').style.display = 'none';
+                    document.getElementById('membersList-comptables').style.display = 'none';
+                    document.getElementById('membersList-bailleurs').style.display = 'block';
+        
+                    document.getElementById('tous').style.backgroundColor = 'white';
+                    document.getElementById('tous').style.color = 'gray';
+                    document.getElementById('coordonnateurs').style.backgroundColor = 'white';
+                    document.getElementById('coordonnateurs').style.color = 'gray';
+                    document.getElementById('chefs-de-projets').style.backgroundColor = 'white';
+                    document.getElementById('chefs-de-projets').style.color = 'gray';
+                    document.getElementById('partenaires').style.backgroundColor = 'white';
+                    document.getElementById('partenaires').style.color = 'gray';
+                    document.getElementById('consultants').style.backgroundColor = 'white';
+                    document.getElementById('consultants').style.color = 'gray';
+                    document.getElementById('comptables').style.backgroundColor = 'white';
+                    document.getElementById('comptables').style.color = 'gray';
+                    document.getElementById('bailleurs').style.backgroundColor = '#29A6A7';
+                    document.getElementById('bailleurs').style.color = 'white';
+                    //#endregion
+        
+                });
+        
+        */
+        var colorStatusText = {
+            '- Pas encore commencé': 'gray',
+            '- Début': '#29A6A7',
+            '- En cours': 'green',
+            '- Terminé': 'red',
+            '- En pause': 'blue',
+            '- Annulé': 'gray',
+            '- Presque terminé': 'orange',
+        };
+
+        // Fonction pour obtenir tous les utilisateurs(https://lab.padem.org/wp-json/mo/v1/getAllMembers)
+        function getAllUsers() {
+            // Récupérer tous les utilisateurs
+            fetch('https://lab.padem.org/wp-json/mo/v1/getAllMembers', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+                .then(response => response.json())
+                .then(data => {
+                    data.forEach(user => {
+                        allUsers.push({
+                            first_name: user.first_name,
+                            last_name: user.last_name,
+                            email: user.email,
+                        });
+                    });
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        }
+
+        // Récupérer les informations de l'utilisateur connecté
+        function getConnectedUserInfos() {
+            // Récupérer les informations de l'utilisateur connecté
+            fetch('https://lab.padem.org/unserialize_usermeta.php', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+                .then(response => response.json())
+                .then(data => {
+                    userId = data.user_infos._id;
+                    userEmail = data.user_infos.email;
+                    userFirstName = data.user_infos.first_name;
+                    userLastName = data.user_infos.last_name;
+                    if (data.role.administrator) {
+                        userRole = 'Administrateur';
+                        document.getElementById('projectUpdateForm').disabled = false;
+                        document.getElementById('closeProjectButton').style.display = 'block';
+                    } else if (data.role['chef-de-projet']) {
+                        userRole = 'Chef de projet';
+                        document.getElementById('projectUpdateForm').disabled = false;
+                        document.getElementById('closeProjectButton').style.display = 'block';
+                    } else if (data.role.comptable) {
+                        userRole = 'Comptable';
+                        document.getElementById('projectUpdateForm').disabled = true;
+                        document.getElementById('closeProjectButton').style.display = 'none';
+                    } else if (data.role.consultant) {
+                        userRole = 'Consultant';
+                        document.getElementById('projectUpdateForm').disabled = true;
+                        document.getElementById('closeProjectButton').style.display = 'none';
+                    } else if (data.role.partenaire) {
+                        userRole = 'Partenaire';
+                        document.getElementById('projectUpdateForm').disabled = true;
+                        document.getElementById('closeProjectButton').style.display = 'none';
+                    } else {
+                        userRole = 'Utilisateur';
+                        document.getElementById('projectUpdateForm').disabled = true;
+                        document.getElementById('closeProjectButton').style.display = 'none';
+                    }
+                    document.getElementById('userFirstName').value = userFirstName;
+                    document.getElementById('userLastName').value = userLastName;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        }
+
+        // Fonction pour obtenir le mois en fonction de son index et 
+        function getMonth(month) {
+            switch (month) {
+                case 1:
+                    return 'Janvier';
+                case 2:
+                    return 'Février';
+                case 3:
+                    return 'Mars';
+                case 4:
+                    return 'Avril';
+                case 5:
+                    return 'Mai';
+                case 6:
+                    return 'Juin';
+                case 7:
+                    return 'Juillet';
+                case 8:
+                    return 'Août';
+                case 9:
+                    return 'Septembre';
+                case 10:
+                    return 'Octobre';
+                case 11:
+                    return 'Novembre';
+                case 12:
+                    return 'Décembre';
+            }
+        }
+
+        // Fonction pour Récupérer les informations du projet
+        function getProjectData(projectId) {
+            // Récupérer les informations du projet
+            fetch('https://lab.padem.org/wp-json/mo/v1/getProjectData', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then(response => {
+                if (!response.ok) {
+                    console.error('Erreur lors de la requête vers l\'API.');
+                }
+                return response.json();
+            })
+                .then(data => {
+                    data.forEach(project => {
+                        if (project.project_id === projectId) {
+                            //#region Remplir les champs du formulaire
+                            document.getElementById('projectTitle_').value = project.project_title;
+                            document.getElementById('projectType_').value = project.project_type;
+                            document.getElementById('projectDate_').value = project.start_date;
+                            document.getElementById('projectEndDate2_').value = project.end_date;
+                            document.getElementById('projectLocation_').value = project.project_location;
+                            document.getElementById('pademResponsible_').value = project.padem_responsible;
+                            document.getElementById('pademResponsibleEmail_').value = project.padem_responsible_email;
+                            document.getElementById('projectReferent_').value = project.project_referent;
+                            document.getElementById('projectReferentEmail_').value = project.project_referent_email;
+                            document.getElementById('projectDescription_').value = JSON.parse(project.project_description);
+                            //#endregion
+
+
+                            //#region Barre de progression du projet
+                            var startDate = new Date(project.start_date);
+                            var endDate = new Date(project.end_date);
+                            var dateDuJour = new Date();
+
+                            var startDay = startDate.getDate();
+                            var startMonth = startDate.getMonth() + 1; // Les mois sont indexés à partir de 0 en JavaScript
+                            var startYear = startDate.getFullYear();
+
+                            var endDay = endDate.getDate();
+                            var endMonth = endDate.getMonth() + 1;
+                            var endYear = endDate.getFullYear();
+
+                            // Si le jour ou le mois est inférieur à 10, ajoutez un zéro devant
+                            startDay = startDay < 10 ? '0' + startDay : startDay;
+                            endDay = endDay < 10 ? '0' + endDay : endDay;
+
+                            var formattedStartDate = startDay + ' ' + getMonth(startMonth) + ' ' + startYear;
+                            var formattedEndDate = endDay + ' ' + getMonth(endMonth) + ' ' + endYear;
+
+                            if (startMonth < 10) {
+                                startMonth = '0' + startMonth;
+                            } else {
+                                startMonth = startMonth;
+                            }
+
+                            var dureeTotale = endDate.getTime() - startDate.getTime();
+                            var dureeEcoulee = dateDuJour.getTime() - startDate.getTime();
+
+                            var progression = (dureeEcoulee / dureeTotale) * 100;
+
+                            function getStatus() {
+                                if (progression < 0) {
+                                    progression = 0;
+                                    return '- Pas encore commencé';
+                                } else if (progression < 25) {
+                                    return '- Début';
+                                } else if (progression > 25 && progression < 50) {
+                                    return '- En cours';
+                                } else if (progression > 50 && progression < 75) {
+                                    return '- En cours';
+                                } else if (progression > 75 && progression < 100) {
+                                    return '- Presque terminé';
+                                } else if (progression > 100) {
+                                    progression = 100;
+                                    return '- Terminé';
+                                }
+                            }
+
+                            var status = getStatus();
+
+                            var barreProgression = document.getElementById('projectProgress');
+                            barreProgression.value = progression;
+                            barreProgression.max = 100;
+                            barreProgression.style.width = '30%';
+                            barreProgression.style.height = '10px';
+                            barreProgression.style.backgroundColor = 'none';
+                            barreProgression.style.borderRadius = '10px';
+                            barreProgression.classList.add('animated');
+                            barreProgression.classList.add('slideInLeft');
+                            //#endregion
+
+                            // Changer la couleur de la barre de progression en fonction de l'état du projet
+                            barreProgression.style.backgroundColor = colorStatusText[status];
+                            document.getElementById('projectHeaderStatus').innerText = parseInt(progression) + '% ' + status;
+                            document.getElementById('projectHeaderStatus').style.color = colorStatusText[status];
+                            document.getElementById('projectHeaderStatus').style.fontSize = '12px';
+                            document.getElementById('projectHeaderTitle').innerText = project.project_title;
+                            document.getElementById('projectHeaderTitle').style.color = '#29A6A7';
+                            document.getElementById('projectHeaderTitle').style.fontSize = '13px';
+                            document.getElementById('projectHeaderTitle').style.fontWeight = 'bold';
+                            document.getElementById('projectHeaderCountry').innerText = project.project_location;
+                            document.getElementById('projectHeaderCountry').style.color = 'gray';
+                            document.getElementById('projectHeaderCountry').style.fontSize = '12px';
+
+                            // Afficher les informations du projet
+                            document.getElementById('projecttitle').innerText = project.project_title;
+                            document.getElementById('projecttitle').style.color = '#29A6A7';
+                            document.getElementById('projecttype').innerText = project.project_type;
+                            document.getElementById('projectdate').innerText = ' ' + formattedStartDate;
+                            document.getElementById('projectenddate').innerText = ' ' + formattedEndDate;
+                            document.getElementById('projectlocation').innerText = ' ' + project.project_location;
+                            document.getElementById('projectreferent').innerText = project.project_referent;
+                            document.getElementById('projectreferentemail').innerText = ' ' + project.project_referent_email;
+                            document.getElementById('projectreferentemail').innerHTML = `<a href="mailto:${project.project_referent_email}" style="color:#29A6A7;">${project.project_referent_email}</a>`;
+                            document.getElementById('projectreferentemail').style.color = '#29A6A7';
+                            document.getElementById('projectdescription').innerText = JSON.parse(project.project_description);
+                            document.getElementById('projectdescription').style.color = 'gray';
+                            document.getElementById('projectdescription').style.fontSize = '14px';
+                        }
+                    });
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                });
+        }
+
+        // Fonction pour récupérer les membres du projet(https://lab.padem.org/wp-json/mo/v1/getWorkingTable)
+        function getProjectMembers(projectId) {
+            // Récupérer les membres du projet
+            fetch('https://lab.padem.org/wp-json/mo/v1/getWorkingTable', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+                .then(response => response.json())
+                .then(data => {
+                    data.forEach(working_table => {
+                        // Vérifier si l'utilisateur est dans le projet et incrémenter le nombre de participants
+                        if (working_table.project_id === projectId) {
+                            var users = JSON.parse(working_table.users_emails_list);
+                            var email = users.project_referent_email || '';
+                            allUsers.forEach(user => {                                
+                                if (u === user.email) {
+                                        var li = document.createElement('li');
+                                        li.classList.add('col-md-3');
+                                        li.innerHTML = `
+                                            <div class="card mb-4 shadow-sm" style="width: fit-content;">
+                                                <div class="card-body">
+                                                    <p class="card-text">${user.first_name}</p>
+                                                    <p class="card-text">${user.last_name}</p>
+                                                    <a href="mailto:${user.email}" class="card-text">${user.email}</a>
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="btn-group">
+                                                            <button type="button" id="remove_user_${user.email}" class="btn btn-sm btn-outline-secondary" style="width: fit-content; color: white;">Retirer du projet</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        `;
+                                        document.getElementById('membersList').appendChild(li);
+
+                                        document.getElementById('remove_user_' + user.email).addEventListener('click', function () {
+                                            fetch('https://lab.padem.org/wp-json/mo/v1/removeUser', {
+                                                method: 'DELETE',
+                                                headers: {
+                                                    'Content-Type': 'application/json',
+                                                },
+                                                body: JSON.stringify({
+                                                    user_id: user.user_id,
+                                                    project_id: projectId
+                                                }),
+                                            })
+                                                .then(response => response.json())
+                                                .then(data => {
+                                                    console.log('Success:', data);
+                                                    window.location.href = 'https://lab.padem.org/accueil/partenaires/?projectId=' + projectId;
+                                                })
+                                                .catch((error) => {
+                                                    console.error('Error:', error);
+                                                });
+                                        });
+                                    }
+                                
+                            });
+
+                        }
+                    });
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        }
+
+        // Fonction pour sauvegarder les informations du formulaire
+        function saveFormReport() {
+            // Récupérer les informations du formulaire
+            var dataInfosPreliminaires = {
+                project_title: '',
+                project_type: '',
+                start_date: '',
+                end_date: '',
+                project_location: '',
+                project_status: '',
+                padem_responsible: '',
+                padem_responsible_email: '',
+                project_referent: '',
+                project_referent_email: '',
+                project_description: JSON.stringify(''),
+                folder_id: 0,
+                folder_name: '',
+            };
+
+            //#region Remplir les informations du projet
+            dataInfosPreliminaires.project_title = document.getElementById('projectTitle').value || 'Titre du projet';
+            dataInfosPreliminaires.project_type = document.getElementById('projectType').value || 'Type de projet';
+            dataInfosPreliminaires.start_date = document.getElementById('projectDate').value || 'Date de début prévisionnelle';
+            dataInfosPreliminaires.end_date = document.getElementById('projectEndDate2').value || 'Date de fin prévisionnelle';
+            dataInfosPreliminaires.project_location = document.getElementById('projectLocation').value || 'Pays de réalisation du projet';
+            dataInfosPreliminaires.padem_responsible = document.getElementById('pademResponsible').value || 'Responsable Padem';
+            dataInfosPreliminaires.padem_responsible_email = document.getElementById('pademResponsibleEmail').value || 'Email du responsable Padem';
+            dataInfosPreliminaires.project_referent = document.getElementById('projectReferent').value || 'Référent du projet';
+            dataInfosPreliminaires.project_referent_email = document.getElementById('projectReferentEmail').value || 'Email du référent du projet';
+            dataInfosPreliminaires.project_description = JSON.stringify(document.getElementById('projectDescription').value) || 'Description du projet';
+            //#endregion
+
+            // 1. Create a new project
+            // 2. Add the project to the database
+            // 3. Redirect to the project page
+            //#region Créer un nouveau projet
+            fetch('https://lab.padem.org/wp-json/mo/v1/createProject', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(dataInfosPreliminaires),
+            }).then(response => {
+                if (!response.ok) {
+                    console.log('Erreur lors de la requête vers l\'API.');
+                }
+                return response.json();
+            })
+                .then(data => {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Projet créé avec succès',
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+
+                    // Masquer le formulaire
+                    showAndHide('projectForm');
+
+                    // Recharger la page
+                    window.location.href = "https://lab.padem.org/projets/";
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Erreur lors de la création du projet',
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                });
+            //#endregion
+        }
+
+        // Fonction pour afficher/masquer le formulaire de création de projet
+        function showAndHideProjectForm() {
+            var element = document.getElementById("projectForm");
+            if (element.style.display === "none") {
+                element.style.display = "block";
+                element.style.background = "white";
+                element.style.title = "Masquer le formuliaire";
+            } else {
+                element.style.display = "none";
+                element.style.title = "Afficher le formulaire";
+            }
+        }
+
+        // Fonction pour masquer/afficher le bouton Annuler
+        function showAndHideCancelButton() {
+            var element = document.getElementById("cancelProjectButton");
+            if (element.style.display === "none") {
+                element.style.display = "block";
+            } else {
+                element.style.display = "none";
+            }
+        }
+
+        // Fonction pour afficher/masquer les boutons de création de projet
+        function showAndHide(id) {
+            var element = document.getElementById(id);
+            if (element.style.display === "none") {
+                element.style.display = "block";
+            } else {
+                element.style.display = "none";
+            }
+        }
+
+        // Fonction pour changer la couleur de fond de la cellule
+        function switchCellBackground(id) {
+            var element = document.getElementById(id);
+            if (element.style.display != "block") {
+                element.style.background = "white";
+                element.style.width = "100%";
+                element.style.height = "auto";
+                element.style.borderRadius = "15px";
+            } else {
+                element.style.background = "white";
+                element.style.width = "100%";
+                element.style.height = "75px";
+                element.style.borderRadius = "15px";
+            }
+        }
+
+        //#region Fonction pour annuler le projet
+        function cancelProject() {
+            var projectForm = document.getElementById("projectForm");
+
+            // Réinitialiser les champs du formulaire
+            if (projectForm.body != null) {
+                Swal.fire({
+                    title: 'Êtes-vous sûr de vouloir annuler?',
+                    text: "Vous ne pourrez pas revenir en arrière!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#29A6A7',
+                    confirmButtonText: 'Oui',
+                    cancelButtonText: 'Non'
+                })
+                    .then((result) => {
+                        if (result.isConfirmed) {
+                            Swal.fire(
+                                'Annulé!',
+                                'Votre projet a été annulé.',
+                                'success'
+                            )
+                            projectForm.reset();
+                            document.getElementById("projectForm").style.display = "none";
+                            document.getElementById("add-file").style.title = "Ajouter un projet";
+
+                            document.getElementById("cancelProjectButton").style.display = "none";
+                            document.getElementById("saveProjectButton").style.display = "none";
+                            document.getElementById("step1").style.display = "none";
+                            document.getElementById("step2").style.display = "none";
+                            document.getElementById("step3").style.display = "none";
+                            document.getElementById("step4").style.display = "none";
+                            document.getElementById("step5").style.display = "none";
+                            document.getElementById("step6").style.display = "none";
+                            document.getElementById("step7").style.display = "none";
+                            document.getElementById("step8").style.display = "none";
+                            document.getElementById("step9").style.display = "none";
+                            document.getElementById("step10").style.display = "none";
+                            document.getElementById("liens").style.display = "none";
+                            document.getElementById("referants").style.display = "none";
+
+                            document.getElementById("add-file").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                            document.getElementById("preliminaires").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                            document.getElementById("projet").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                            document.getElementById("consultants-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                            document.getElementById("comptables").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                            document.getElementById("partners").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                            document.getElementById("bailleurs-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                            document.getElementById("objectifs").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                            document.getElementById("financement").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                            document.getElementById("rapports-attendus").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                            document.getElementById("fichiers").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                            document.getElementById("liens").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                            document.getElementById("referants").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                        }
+                    });
+            }
+            else {
+                // Masquer le formulaire
+                projectForm.style.display = "none";
+
+                // Masquer les boutons Annuler et Sauvegarder
+                showAndHideCancelButton();
+                showAndHideSaveButton();
+
+                document.getElementById("add-file").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("preliminaires").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("projet").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("consultants-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("comptables-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("partners").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("bailleurs-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("objectifs").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("financement").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("rapports-attendus").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("fichiers").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("liens-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("referants-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+            }
+        }
+        //#endregion
+
+        // Fonction pour switcher les images des boutons
+        function switchFormsIcons(id) {
+            var element = document.getElementById(id);
+            if (element.src.match("https://lab.padem.org/wp-content/uploads/plus.png")) {
+                element.src = "https://lab.padem.org/wp-content/uploads/voire.png";
+            } else if (element.src.match("https://lab.padem.org/wp-content/uploads/voire.png")) {
+                element.src = "https://lab.padem.org/wp-content/uploads/masquer.png";
+            } else {
+                element.src = "https://lab.padem.org/wp-content/uploads/voire.png";
+            }
+        }
+
+        // Fonction pour switcher les images du bouton Ajouter un projet
+        function switchAddProjectButtonIcon() {
+            var element = document.getElementById("add-file");
+            if (element.src.match("https://lab.padem.org/wp-content/uploads/plus.png") && document.getElementById('projectForm').style.display === 'none') {
+                element.src = "https://lab.padem.org/wp-content/uploads/voire.png";
+                element.title = "Afficher le formulaire";
+            } else if ((document.getElementById("cancelProjectButton").style.display === "block") && (element.src.match("https://lab.padem.org/wp-content/uploads/masquer.png"))) {
+                element.src = "https://lab.padem.org/wp-content/uploads/voire.png";
+                element.title = "Masquer le formulaire";
+            } else {
+                element.src = "https://lab.padem.org/wp-content/uploads/masquer.png";
+                element.title = "Afficher le formulaire";
+            }
+        }
+    </script>
+</body>

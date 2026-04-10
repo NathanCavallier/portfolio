@@ -1,0 +1,351 @@
+# Types de base
+scalar JSON
+scalar DateTime
+
+# Types principaux
+type Prison {
+  id: ID!
+  name: String!
+  codename: String!
+  core_law: String!
+  derived_rules: [String!]!
+  hard_resources: [String!]!
+  soft_resources: [String!]!
+  local_currencies: JSON
+  geography: String
+  climate: String
+  population_estimate: Int
+  priority_level: Int!
+  development_status: String!
+  created_at: DateTime!
+  updated_at: DateTime!
+  
+  # Relations calculées
+  factions: [PrisonFaction!]!
+  artifacts: [Artifact!]!
+  characters: [Character!]!
+  stats: PrisonStats
+}
+
+type PrisonFaction {
+  prison_id: ID!
+  faction_id: ID!
+  influence_level: Int!
+  local_adaptations: JSON
+  created_at: DateTime!
+  updated_at: DateTime!
+  
+  # Relations
+  prison: Prison!
+  faction: Faction!
+}
+
+type PrisonStats {
+  faction_count: Int!
+  character_count: Int!
+  visionary_count: Int!
+  visionary_percentage: Float
+  artifacts_count: Int!
+  central_artifacts: Int!
+}
+
+type Faction {
+  id: ID!
+  name: String!
+  category: String!
+  core_beliefs: [String!]!
+  primary_methods: [String!]!
+  resources_controlled: [String!]!
+  power_structure: String
+  recruitment_criteria: JSON
+  is_active: Boolean!
+  created_at: DateTime!
+  updated_at: DateTime!
+  
+  # Relations calculées
+  active_prisons: [PrisonFaction!]!
+  members: [Character!]!
+  member_count: Int!
+}
+
+type Artifact {
+  id: ID!
+  prison_id: ID!
+  name: String!
+  type: String!
+  powers: [String!]!
+  costs: JSON
+  discovery_conditions: JSON
+  usage_rules: [String!]!
+  is_central: Boolean!
+  created_at: DateTime!
+  updated_at: DateTime!
+  
+  # Relations
+  prison: Prison!
+  known_by: [CharacterArtifact!]!
+  known_by_count: Int
+}
+
+type Character {
+  id: ID!
+  name: String!
+  title: String
+  current_prison_id: ID!
+  faction_id: ID
+  is_visionary: Boolean!
+  backstory: String
+  motivations: [String!]!
+  fears: [String!]!
+  skills: [String!]!
+  resources: [String!]!
+  personality_traits: [String!]!
+  created_at: DateTime!
+  updated_at: DateTime!
+  
+  # Relations
+  current_prison: Prison!
+  faction: Faction
+  artifacts: [CharacterArtifact!]!
+  relationships: [CharacterRelationship!]!
+}
+
+type CharacterArtifact {
+  character_id: ID!
+  artifact_id: ID!
+  discovery_method: String!
+  mastery_level: Int!
+  created_at: DateTime!
+  updated_at: DateTime!
+  
+  # Relations
+  character: Character!
+  artifact: Artifact!
+}
+
+type CharacterRelationship {
+  id: ID!
+  character_id: ID!
+  related_character_id: ID!
+  relationship_type: String!
+  strength: Int!
+  is_known: Boolean!
+  notes: String
+  created_at: DateTime!
+  updated_at: DateTime!
+  
+  # Relations
+  character: Character!
+  related_character: Character!
+}
+
+# Inputs pour les mutations
+input PrisonInput {
+  name: String!
+  codename: String!
+  core_law: String!
+  derived_rules: [String!]
+  hard_resources: [String!]
+  soft_resources: [String!]
+  local_currencies: JSON
+  geography: String
+  climate: String
+  population_estimate: Int
+  priority_level: Int
+  development_status: String
+}
+
+input FactionInput {
+  name: String!
+  category: String!
+  core_beliefs: [String!]
+  primary_methods: [String!]
+  resources_controlled: [String!]
+  power_structure: String
+  recruitment_criteria: JSON
+  is_active: Boolean
+}
+
+input ArtifactInput {
+  prison_id: ID!
+  name: String!
+  type: String!
+  powers: [String!]
+  costs: JSON
+  discovery_conditions: JSON
+  usage_rules: [String!]
+  is_central: Boolean
+}
+
+input CharacterInput {
+  name: String!
+  title: String
+  current_prison_id: ID!
+  faction_id: ID
+  is_visionary: Boolean
+  backstory: String
+  motivations: [String!]
+  fears: [String!]
+  skills: [String!]
+  resources: [String!]
+  personality_traits: [String!]
+}
+
+# Filtres pour les requêtes
+input PrisonFilters {
+  status: String
+  priority: Int
+  limit: Int
+  offset: Int
+  
+  # Extensions pour filtres avancés
+  search: String
+  pillarCategories: [String!]
+  priorityLevels: [Int!]
+  developmentStatuses: [String!]
+  populationMin: Int
+  populationMax: Int
+  securityLevelMin: Int
+  securityLevelMax: Int
+  hasVisionaries: Boolean
+  minFactionCount: Int
+  maxFactionCount: Int
+  geography: [String!]
+  climate: [String!]
+  resourceTypes: [String!]
+}
+
+# Types de pagination
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  totalCount: Int!
+  currentPage: Int!
+  totalPages: Int!
+}
+
+type PrisonConnection {
+  prisons: [Prison!]!
+  pageInfo: PageInfo!
+  stats: ConnectionStats!
+}
+
+type ConnectionStats {
+  totalCount: Int!
+  filteredCount: Int!
+  activeFiltersCount: Int!
+  averagePopulation: Float
+}
+
+# Enum pour tri
+enum PrisonSortBy {
+  NAME_ASC
+  NAME_DESC
+  PRIORITY_ASC
+  PRIORITY_DESC
+  POPULATION_ASC
+  POPULATION_DESC
+  CREATED_AT_ASC
+  CREATED_AT_DESC
+}
+
+input FactionFilters {
+  category: String
+  isActive: Boolean
+}
+
+input ArtifactFilters {
+  type: String
+  prisonId: ID
+  isCentral: Boolean
+}
+
+input CharacterFilters {
+  prisonId: ID
+  isVisionary: Boolean
+  factionId: ID
+  limit: Int
+  offset: Int
+}
+
+# Queries principales
+type Query {
+  # Prisons avec pagination native
+  prisons(filters: PrisonFilters): [Prison!]!
+  prisonsConnection(
+    filters: PrisonFilters,
+    sortBy: PrisonSortBy = NAME_ASC,
+    page: Int = 1,
+    limit: Int = 12
+  ): PrisonConnection!
+  
+  prison(id: ID!): Prison
+  prisonByCodename(codename: String!): Prison
+  prisonStats(id: ID!): PrisonStats
+  
+  # Recherche full-text
+  searchPrisons(query: String!, limit: Int = 10): [Prison!]!
+  
+  # Factions
+  factions(filters: FactionFilters): [Faction!]!
+  faction(id: ID!): Faction
+  factionsByPrison(prisonId: ID!): [Faction!]!
+  factionsByCategory(category: String!): [Faction!]!
+  
+  # Artefacts
+  artifacts(filters: ArtifactFilters): [Artifact!]!
+  artifact(id: ID!): Artifact
+  artifactsByPrison(prisonId: ID!): [Artifact!]!
+  artifactsByType(type: String!): [Artifact!]!
+  centralArtifacts: [Artifact!]!
+  searchArtifactsByPowers(keywords: [String!]!): [Artifact!]!
+  
+  # Personnages
+  characters(filters: CharacterFilters): [Character!]!
+  character(id: ID!): Character
+  charactersByPrison(prisonId: ID!): [Character!]!
+  charactersByFaction(factionId: ID!): [Character!]!
+  visionaries(prisonId: ID): [Character!]!
+  searchCharactersBySkills(keywords: [String!]!): [Character!]!
+  
+  # Statistiques globales
+  globalStats: GlobalStats!
+}
+
+# Mutations
+type Mutation {
+  # Prisons
+  createPrison(input: PrisonInput!): Prison!
+  updatePrison(id: ID!, input: PrisonInput!): Prison!
+  
+  # Factions
+  createFaction(input: FactionInput!): Faction!
+  updateFaction(id: ID!, input: FactionInput!): Faction!
+  addFactionToPrison(factionId: ID!, prisonId: ID!, influenceLevel: Int, localAdaptations: JSON): PrisonFaction!
+  removeFactionFromPrison(factionId: ID!, prisonId: ID!): Boolean!
+  
+  # Artefacts
+  createArtifact(input: ArtifactInput!): Artifact!
+  updateArtifact(id: ID!, input: ArtifactInput!): Artifact!
+  associateArtifactWithCharacter(artifactId: ID!, characterId: ID!, discoveryMethod: String, masteryLevel: Int): CharacterArtifact!
+  removeArtifactFromCharacter(artifactId: ID!, characterId: ID!): Boolean!
+  
+  # Personnages
+  createCharacter(input: CharacterInput!): Character!
+  updateCharacter(id: ID!, input: CharacterInput!): Character!
+  moveCharacterToPrison(characterId: ID!, prisonId: ID!): Character!
+  createCharacterRelationship(characterId: ID!, relatedCharacterId: ID!, relationshipType: String!, strength: Int, isKnown: Boolean, notes: String): CharacterRelationship!
+}
+
+# Types pour statistiques globales
+type GlobalStats {
+  totalPrisons: Int!
+  totalFactions: Int!
+  totalCharacters: Int!
+  totalArtifacts: Int!
+  totalPopulation: Int!
+  averagePopulationPerPrison: Float!
+  mostCommonPriority: Int!
+  mostCommonStatus: String!
+  visionaryPercentage: Float!
+}

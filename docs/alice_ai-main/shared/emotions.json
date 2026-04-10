@@ -1,0 +1,41 @@
+{
+    "neutral": {
+        "expression": "neutral"
+    },
+    "happy": {
+        "expression": "smile",
+        "mouthBias": {
+            "form": 1,
+            "open": 0.1
+        }
+    },
+    "sad": {
+        "expression": "sad",
+        "mouthBias": {
+            "form": 0,
+            "open": -0.05
+        }
+    },
+    "surprised": {
+        "expression": "surprised",
+        "mouthBias": {
+            "form": 0,
+            "open": 0.3
+        }
+    },
+    "angry": {
+        "expression": "angry",
+        "mouthBias": {
+            "form": -0.5,
+            "open": 0.1
+        }
+    },
+    "thinking": {
+        "expression": "neutral",
+        "motion": {
+            "group": "Idle",
+            "name": "Think",
+            "priority": 1
+        }
+    }
+}

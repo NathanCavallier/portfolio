@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ever Prisoners - Codex Vault</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f1419, #1a2332, #0f1419);
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .title {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #cbd5e1;
+            font-size: 1.2rem;
+        }
+        
+        .status {
+            text-align: center;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .loading {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #ffd700;
+            color: #ffd700;
+        }
+        
+        .success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            color: #10b981;
+        }
+        
+        .error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+        }
+        
+        .prisons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .prison-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .prison-card:hover {
+            border-color: #ffd700;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .prison-header {
+            display: flex;
+            justify-content: between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+        
+        .prison-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+        
+        .prison-title {
+            font-size: 1.5rem;
+            color: #ffd700;
+            margin-bottom: 8px;
+        }
+        
+        .prison-law {
+            color: #cbd5e1;
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .prison-description {
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        
+        .prison-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+        }
+        
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .visionary-badge {
+            background: rgba(255, 215, 0, 0.2);
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .loading {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Ever Prisoners</h1>
+            <p class="subtitle">Codex Vault - Explorez l'univers des Prisons-Royaumes</p>
+        </div>
+        
+        <div id="status" class="status loading">
+            🔄 Connexion à l'API Backend...
+        </div>
+        
+        <div id="prisons-container">
+            <!-- Les prisons seront chargées ici -->
+        </div>
+    </div>
+
+    <script>
+        const GRAPHQL_ENDPOINT = 'http://localhost:4001/graphql';
+        
+        const themeIcons = {
+            primordial: '🌳',
+            original: '🔍', 
+            temporal: '⏰',
+            default: '🏰'
+        };
+        
+        async function loadPrisons() {
+            const statusEl = document.getElementById('status');
+            const containerEl = document.getElementById('prisons-container');
+            
+            try {
+                statusEl.innerHTML = '📡 Chargement des prisons...';
+                
+                const response = await fetch(GRAPHQL_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        query: `
+                            query {
+                                prisons {
+                                    id
+                                    name
+                                    coreLaw
+                                    description
+                                    population
+                                    visionaryRate
+                                    status
+                                    theme
+                                    createdAt
+                                }
+                            }
+                        `
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Erreur HTTP: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                if (result.errors) {
+                    throw new Error(result.errors[0].message);
+                }
+                
+                const prisons = result.data.prisons;
+                
+                statusEl.innerHTML = `✅ ${prisons.length} prisons chargées avec succès !`;
+                statusEl.className = 'status success';
+                
+                containerEl.innerHTML = `
+                    <div class="prisons-grid">
+                        ${prisons.map(prison => createPrisonCard(prison)).join('')}
+                    </div>
+                `;
+                
+            } catch (error) {
+                statusEl.innerHTML = `❌ Erreur: ${error.message}`;
+                statusEl.className = 'status error';
+                
+                containerEl.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #94a3b8;">
+                        <h3>Impossible de charger les données</h3>
+                        <p>Vérifiez que le serveur API est démarré sur localhost:4001</p>
+                        <button onclick="loadPrisons()" style="margin-top: 20px; padding: 10px 20px; background: #ffd700; color: black; border: none; border-radius: 6px; cursor: pointer;">
+                            🔄 Réessayer
+                        </button>
+                    </div>
+                `;
+            }
+        }
+        
+        function createPrisonCard(prison) {
+            const visionaryCount = Math.floor(prison.population * prison.visionaryRate / 100);
+            const icon = themeIcons[prison.theme] || themeIcons.default;
+            
+            return `
+                <div class="prison-card" onclick="selectPrison('${prison.id}')">
+                    <div class="prison-header">
+                        <div>
+                            <div class="prison-icon">${icon}</div>
+                            <h3 class="prison-title">${prison.name}</h3>
+                            <div class="visionary-badge">
+                                ${visionaryCount.toLocaleString()} Visionnaires
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="prison-law">"${prison.coreLaw}"</div>
+                    <div class="prison-description">${prison.description}</div>
+                    
+                    <div class="prison-stats">
+                        <div class="stat">
+                            <div class="stat-value">${prison.population.toLocaleString()}</div>
+                            <div class="stat-label">Population</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${prison.visionaryRate}%</div>
+                            <div class="stat-label">Visionnaires</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function selectPrison(id) {
+            alert(`🏰 Prison sélectionnée: ${id}\\n\\nIntégration réussie ! Les données viennent de l'API PostgreSQL.`);
+        }
+        
+        // Chargement automatique au démarrage
+        loadPrisons();
+    </script>
+</body>
+</html>

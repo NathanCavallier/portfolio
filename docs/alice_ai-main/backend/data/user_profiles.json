@@ -1,0 +1,11 @@
+{
+    "username": "utilisateur123",
+    "preferences": {
+        "language": "fr",
+        "theme": "light"
+    },
+    "history": [
+        "Interaction 1",
+        "Interaction 2"
+    ]
+}

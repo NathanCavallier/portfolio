@@ -1,0 +1,26 @@
+/* Conteneur principal de l'avatar */
+.wrapper {
+  position: relative;
+  border: 1px dashed lightgray;
+  width: var(--avatar-width, 300px);
+  height: var(--avatar-height, 450px);
+}
+
+/* État de chargement */
+.loading {
+  text-align: center;
+  padding-top: 20px;
+  margin: 0;
+}
+
+/* Canvas affiché */
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Canvas caché */
+.hidden {
+  display: none;
+}

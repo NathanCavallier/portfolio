@@ -1,0 +1,48 @@
+# Dépendances
+node_modules/
+api/node_modules/
+codex-vault/node_modules/
+mobile-game/node_modules/
+
+# Variables d'environnement
+.env
+.env.local
+.env.development.local
+.env.test.local  
+.env.production.local
+
+# Logs
+*.log
+logs/
+
+# Build outputs
+api/dist/
+codex-vault/.next/
+codex-vault/out/
+
+# Database
+*.db
+*.sqlite
+
+# Cache
+.cache/
+*.cache
+.parcel-cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+.nyc_output/
+
+# Temporary
+temp/
+tmp/

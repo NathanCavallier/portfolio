@@ -1,0 +1,54 @@
+{
+    "name": "ever-prisoners",
+    "version": "1.0.0",
+    "description": "Projet transmédia Ever Prisoners - Workspace principal",
+    "private": true,
+    "workspaces": [
+        "api",
+        "codex-vault"
+    ],
+    "scripts": {
+        "dev": "concurrently \"npm run dev:api\" \"npm run dev:codex\"",
+        "dev:api": "cd api && npm run dev",
+        "dev:codex": "cd codex-vault && npm run dev",
+        "build": "npm run build:api && npm run build:codex",
+        "build:api": "cd api && npm run build",
+        "build:codex": "cd codex-vault && npm run build",
+        "install:all": "npm install && cd api && npm install && cd ../codex-vault && npm install",
+        "test": "npm run test:api && npm run test:codex",
+        "test:api": "cd api && npm test",
+        "test:codex": "cd codex-vault && npm test",
+        "db:setup": "cd api && npm run db:setup",
+        "setup": "npm run install:all && npm run db:setup",
+        "clean": "rm -rf node_modules api/node_modules codex-vault/node_modules"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    },
+    "keywords": [
+        "ever-prisoners",
+        "transmédia",
+        "monorepo",
+        "lore-management"
+    ],
+    "engines": {
+        "node": ">=18.0.0",
+        "npm": ">=9.0.0"
+    },
+    "main": "index.js",
+    "directories": {
+        "doc": "docs"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Ever-Prisoners/ever_prisoners_01.git"
+    },
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "bugs": {
+        "url": "https://github.com/Ever-Prisoners/ever_prisoners_01/issues"
+    },
+    "homepage": "https://github.com/Ever-Prisoners/ever_prisoners_01#readme",
+    "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+}

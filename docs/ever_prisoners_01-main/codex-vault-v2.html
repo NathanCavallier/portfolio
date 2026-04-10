@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ever Prisoners - Codex Vault v2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+        }
+        .prison-card {
+            background: rgba(255, 255, 255, 0.05);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .prison-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .loading {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-12">
+            <h1 class="text-5xl font-bold text-white mb-4">
+                <span class="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
+                    Ever Prisoners
+                </span>
+            </h1>
+            <h2 class="text-2xl text-gray-300 mb-2">Codex Vault - Version API Intégrée</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">
+                Interface connectée à l'API GraphQL - Données en temps réel depuis PostgreSQL
+            </p>
+        </header>
+
+        <div id="loading" class="text-center">
+            <div class="loading inline-block w-8 h-8 border-4 border-blue-400 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-gray-300 mt-4">Chargement des Prisons-Royaumes...</p>
+        </div>
+
+        <div id="error" class="hidden text-center">
+            <div class="bg-red-900/20 border border-red-500 rounded-lg p-6 max-w-md mx-auto">
+                <p class="text-red-400 font-semibold">Erreur de connexion à l'API</p>
+                <p class="text-red-300 text-sm mt-2">Vérifiez que l'API backend est en cours d'exécution sur localhost:4001</p>
+            </div>
+        </div>
+
+        <div id="prisons-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Les prisons seront injectées ici -->
+        </div>
+
+        <footer class="text-center mt-16 text-gray-500">
+            <p>Ever Prisoners Universe - Système d'information transmédia</p>
+            <p class="text-sm mt-2">Backend: Node.js + GraphQL + PostgreSQL | Frontend: HTML + JavaScript + Tailwind CSS</p>
+        </footer>
+    </div>
+
+    <script>
+        // Configuration API
+        const API_ENDPOINT = 'http://localhost:4001/graphql';
+        
+        // Query GraphQL
+        const PRISONS_QUERY = `
+            query GetPrisons {
+                prisons {
+                    id
+                    name
+                    codename
+                    core_law
+                    population_estimate
+                    priority_level
+                    development_status
+                    geography
+                    climate
+                    stats {
+                        faction_count
+                        character_count
+                        visionary_count
+                        visionary_percentage
+                    }
+                }
+            }
+        `;
+
+        // Fonction pour formater les nombres
+        function formatNumber(num) {
+            if (!num) return 'N/A';
+            return new Intl.NumberFormat('fr-FR').format(num);
+        }
+
+        // Fonction pour formater les pourcentages
+        function formatPercentage(num) {
+            if (!num && num !== 0) return 'N/A';
+            return `${Math.round(num * 100)}%`;
+        }
+
+        // Fonction pour générer une couleur basée sur le nom
+        function getColorFromName(name) {
+            const colors = [
+                'from-blue-600 to-purple-700',
+                'from-purple-600 to-pink-700',
+                'from-green-600 to-blue-700',
+                'from-yellow-600 to-orange-700',
+                'from-red-600 to-pink-700'
+            ];
+            let hash = 0;
+            for (let i = 0; i < name.length; i++) {
+                hash = name.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            return colors[Math.abs(hash) % colors.length];
+        }
+
+        // Fonction pour créer une carte de prison
+        function createPrisonCard(prison) {
+            const stats = prison.stats || {};
+            const colorGradient = getColorFromName(prison.name);
+            
+            return `
+                <div class="prison-card rounded-xl p-6 cursor-pointer" onclick="showPrisonDetails('${prison.id}')">
+                    <div class="bg-gradient-to-r ${colorGradient} rounded-lg p-4 mb-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">${prison.name}</h3>
+                        <p class="text-gray-200 text-sm font-mono">${prison.codename}</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-gray-800/50 rounded-lg p-4">
+                            <h4 class="text-white font-semibold mb-2">🔮 Loi Fondamentale</h4>
+                            <p class="text-gray-300 text-sm italic">"${prison.core_law}"</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-blue-400">${formatNumber(prison.population_estimate)}</div>
+                                <div class="text-xs text-gray-400">Population</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-purple-400">${formatPercentage(stats.visionary_percentage)}</div>
+                                <div class="text-xs text-gray-400">Visionnaires</div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center">
+                                <div class="text-lg font-bold text-green-400">${stats.faction_count || 0}</div>
+                                <div class="text-xs text-gray-400">Factions</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-lg font-bold text-yellow-400">${stats.character_count || 0}</div>
+                                <div class="text-xs text-gray-400">Personnages</div>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-gray-700 pt-4">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-gray-400">Statut:</span>
+                                <span class="text-blue-300 font-semibold">${prison.development_status}</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm mt-1">
+                                <span class="text-gray-400">Priorité:</span>
+                                <span class="text-red-300 font-semibold">Niveau ${prison.priority_level}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Fonction pour afficher les détails d'une prison (placeholder)
+        function showPrisonDetails(prisonId) {
+            alert(`Affichage des détails pour la prison ${prisonId}\\n\\n(Fonctionnalité à implémenter dans la version Next.js complète)`);
+        }
+
+        // Fonction pour charger les prisons
+        async function loadPrisons() {
+            const loadingEl = document.getElementById('loading');
+            const errorEl = document.getElementById('error');
+            const gridEl = document.getElementById('prisons-grid');
+            
+            try {
+                console.log(`🚀 Connexion à l\\'API GraphQL...`, API_ENDPOINT);
+                
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        query: PRISONS_QUERY
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                console.log(`📊 Réponse de l\\'API:`, result);
+
+                if (result.errors) {
+                    throw new Error(result.errors.map(e => e.message).join(', '));
+                }
+
+                const prisons = result.data.prisons;
+                console.log(`✅ ${prisons.length} prisons chargées`);
+
+                // Masquer le loading
+                loadingEl.classList.add('hidden');
+                
+                // Afficher les prisons
+                gridEl.innerHTML = prisons.map(createPrisonCard).join('');
+                gridEl.classList.remove('hidden');
+
+            } catch (error) {
+                console.error('❌ Erreur lors du chargement:', error);
+                loadingEl.classList.add('hidden');
+                errorEl.classList.remove('hidden');
+                
+                // Ajouter l'erreur détaillée
+                const errorDetails = document.createElement('p');
+                errorDetails.className = 'text-red-300 text-xs mt-2 font-mono';
+                errorDetails.textContent = error.message;
+                errorEl.querySelector('div').appendChild(errorDetails);
+            }
+        }
+
+        // Charger les prisons au démarrage
+        document.addEventListener('DOMContentLoaded', loadPrisons);
+    </script>
+</body>
+</html>

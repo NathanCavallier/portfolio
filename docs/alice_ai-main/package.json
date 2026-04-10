@@ -1,0 +1,30 @@
+{
+  "name": "alice",
+  "version": "1.0.0",
+  "description": "Bienvenue dans le dépôt officiel d’**Alice**, une assistante intelligente personnelle conçue pour t’accompagner dans tes projets créatifs, techniques et scientifiques. Alice fonctionne en local et dans le cloud (Azure), avec des interfaces web, vocales et scriptées.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "npm test --prefix backend && npm test --prefix web",
+    "lint": "eslint \"**/*.{js,ts,tsx}\"",
+    "verify:emotions": "node scripts/verify-emotions-types.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NathanCavallier/Alice.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/NathanCavallier/Alice/issues"
+  },
+  "homepage": "https://github.com/NathanCavallier/Alice#readme",
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5"
+  }
+}

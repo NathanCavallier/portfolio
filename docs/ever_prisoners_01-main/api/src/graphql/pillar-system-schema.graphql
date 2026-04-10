@@ -1,0 +1,439 @@
+// Extension GraphQL pour les 48 Prisons et 7 Piliers
+// Intégration avec le système de mécaniques avancées existant
+
+extend type Query {
+  # Requêtes pour les Piliers de la Captivité
+  getAllPillars: [Pillar!]!
+  getPillarByType(type: PillarType!): Pillar
+  getPrisonsByPillar(pillarType: PillarType!): [Prison!]!
+  getPrisonsByPriority(priority: PriorityLevel!): [Prison!]!
+  
+  # Requêtes Analytics
+  getPillarAnalytics: [PillarAnalytics!]!
+  getVisionaryDistribution(prisonId: ID!): VisionaryDistribution
+  getRegistryOverview: RegistryOverview!
+}
+
+extend type Mutation {
+  # Mutations pour la progression inter-prisons
+  initiateNexusTravel(from: ID!, to: ID!, cost: ResourceInput!): NexusTravel
+  developVisionaryAbility(characterId: ID!, abilityName: String!, investmentCost: ResourceInput!): Character
+  createTemporalParadox(prisonId: ID!, description: String!): LawConflict
+  
+  # Mutations système
+  updatePillarStability(pillarType: PillarType!, stabilityDelta: Float!): Pillar
+  balanceVisionaryPopulation(prisonId: ID!): VisionaryDistribution
+}
+
+# ====================================
+# TYPES POUR LES PILIERS
+# ====================================
+
+enum PillarType {
+  CHRONOS    # Prison du Temps
+  POLIS      # Prison Sociale  
+  LOGOS      # Prison du Langage & Pensée
+  SOMA       # Prison Biologique
+  ANANKE     # Prison du Destin
+  MAYA       # Prison de la Perception
+  TOPOS      # Prison de l'Espace
+}
+
+type Pillar {
+  id: ID!
+  type: PillarType!
+  name: String!
+  description: String!
+  fundamentalLaw: String!
+  
+  # Prisons associées
+  emblematicPrison: Prison
+  derivedPrisons: [Prison!]!
+  intersectionPrisons: [Prison!]!
+  
+  # Gardien du Pilier
+  guardian: Guardian!
+  
+  # Métriques
+  totalPrisons: Int!
+  averageStability: Float!
+  totalVisionaries: Int!
+  
+  # Influence cosmique
+  cosmicInfluence: Float!
+  resonanceLevel: Float!
+  nextEvolutionThreshold: Float!
+}
+
+type Guardian {
+  id: ID!
+  name: String!
+  title: String!
+  pillarType: PillarType!
+  
+  # Apparence et nature
+  manifestations: [String!]!
+  essence: GuardianEssence!
+  residence: String!
+  
+  # Pouvoirs
+  primaryPowers: [GuardianPower!]!
+  dominion: String!
+  weaknesses: [String!]!
+  
+  # Méta-énigme
+  escapeChallenge: String!
+  ultimateSacrifice: String!
+}
+
+type GuardianPower {
+  name: String!
+  description: String!
+  scope: PowerScope!
+  limitation: String
+}
+
+enum GuardianEssence {
+  TEMPORAL_CONSCIOUSNESS    # Horloger Cosmique
+  SOCIAL_PERFECTION        # Sénat Éternel  
+  LINGUISTIC_TRUTH         # Archivistes du Verbe
+  BIOLOGICAL_EVOLUTION     # Biomasse Consciente
+  PROPHETIC_INEVITABILITY  # Tisseuses de Destin
+  PERCEPTUAL_ILLUSION      # Oeil de Maya
+  GEOMETRIC_INFINITY       # Architecte Infini
+}
+
+enum PowerScope {
+  ABSOLUTE     # Contrôle total dans le domaine
+  PRISON_WIDE  # Influence sur toute la prison
+  SECTORAL     # Limité à certains secteurs
+  CONDITIONAL  # Dépend de conditions spécifiques
+}
+
+# ====================================
+# EXTENSIONS PRISON
+# ====================================
+
+enum PriorityLevel {
+  ALPHA    # Phase 1 - Fondations Cosmiques
+  BETA     # Phase 2 - Piliers Psycho-Philosophiques  
+  GAMMA    # Phase 3 - Domaine Divin/Démoniaque
+  DELTA    # Phase 4 - Expansions Culturelles
+  OMEGA    # Prisons Annexes et Spécialisées
+}
+
+extend type Prison {
+  # Classification par Pilier
+  pillarType: PillarType!
+  priorityLevel: PriorityLevel!
+  
+  # Relations inter-prisons
+  parentPillar: Pillar!
+  siblingPrisons: [Prison!]!
+  connectedNexus: [NexusPoint!]!
+  
+  # Mécaniques avancées  
+  pillarInfluence: Float!
+  crossPillarResonance: [PillarResonance!]!
+  evolutionStage: EvolutionStage!
+  
+  # Analytics spécifiques
+  developmentPhase: DevelopmentPhase!
+  priorityIndex: Float!
+  technicalReadiness: TechnicalReadiness!
+}
+
+type PillarResonance {
+  targetPillar: PillarType!
+  resonanceStrength: Float!
+  manifestation: String!
+  stabilityImpact: Float!
+}
+
+enum EvolutionStage {
+  CONCEPTUAL     # Idée de base définie
+  STRUCTURED     # Architecture complète  
+  POPULATED      # Personnages et factions
+  INTERACTIVE    # Mécaniques fonctionnelles
+  TRANSCENDENT   # Intégration cosmique
+}
+
+type DevelopmentPhase {
+  currentPhase: String!
+  completionPercentage: Float!
+  nextMilestones: [String!]!
+  blockers: [String!]!
+}
+
+type TechnicalReadiness {
+  graphqlSchema: Boolean!
+  databaseSchema: Boolean!
+  reactComponents: Boolean!
+  gameplayMechanics: Boolean!
+  narrativeContent: Boolean!
+  overallReadiness: Float!
+}
+
+# ====================================
+# NEXUS NETWORK AVANCÉ
+# ====================================
+
+extend enum NexusType {
+  PILLAR_BRIDGE      # Connexion directe entre Piliers
+  EVOLUTION_GATE     # Passage vers stade d'évolution supérieur
+  PARADOX_PORTAL     # Créé par contradictions de lois
+  VISIONARY_CONDUIT  # Accessible uniquement aux 2%
+  GUARDIAN_PASSAGE   # Contrôlé par les Gardiens
+  SACRIFICE_GATEWAY  # Nécessite sacrifice majeur
+}
+
+extend type NexusPoint {
+  # Classification avancée
+  pillarAlignment: PillarType
+  crossPillarConnections: [PillarType!]!
+  
+  # Mécaniques sophistiquées
+  quantumState: QuantumState!
+  temporalStability: Float!
+  accessMatrix: AccessMatrix!
+  
+  # Évolution dynamique
+  evolutionTriggers: [String!]!
+  metamorphosisConditions: [MetamorphosisCondition!]!
+  
+  # Analytics
+  usagePatterns: [UsagePattern!]!
+  successRate: Float!
+  averageCost: ResourceAmount!
+}
+
+type QuantumState {
+  phase: String!
+  coherence: Float!
+  entanglement: [NexusEntanglement!]!
+  collapseProbability: Float!
+}
+
+type NexusEntanglement {
+  connectedNexus: ID!
+  entanglementStrength: Float!
+  quantumEffect: String!
+}
+
+type AccessMatrix {
+  publicAccess: Boolean!
+  visionaryAccess: Boolean!
+  pillarAccess: [PillarType!]!
+  guardianOverride: Boolean!
+  emergencyBypass: EmergencyBypass
+}
+
+type EmergencyBypass {
+  conditions: [String!]!
+  activationCost: ResourceAmount!
+  consequences: [String!]!
+  timeLimit: Int! # en secondes
+}
+
+type MetamorphosisCondition {
+  trigger: String!
+  requirements: [String!]!
+  outcome: String!
+  probability: Float!
+}
+
+type UsagePattern {
+  timeOfDay: String!
+  userType: String!
+  frequency: Int!
+  successRate: Float!
+  averageDuration: Int!
+}
+
+# ====================================
+# SYSTÈME VISIONNAIRES AVANCÉ
+# ====================================
+
+extend enum VisionaryLevel {
+  EMERGENT_LOW      # 0.01-0.10%
+  EMERGENT_HIGH     # 0.11-0.25%
+  ACCOMPLI_LOW      # 0.26-0.50% 
+  ACCOMPLI_HIGH     # 0.51-0.75%
+  MAITRE_LOW        # 0.76-1.25%
+  MAITRE_HIGH       # 1.26-1.50%
+  TRANSCENDANT_LOW  # 1.51-1.75%
+  TRANSCENDANT_HIGH # 1.76-2.00%
+}
+
+type VisionaryDistribution {
+  prisonId: ID!
+  totalPopulation: Int!
+  visionaryCount: Int!
+  exactPercentage: Float!
+  
+  # Distribution détaillée
+  levelDistribution: [LevelDistribution!]!
+  pillarAffinities: [PillarAffinity!]!
+  
+  # Dynamiques
+  growthRate: Float!
+  saturationRisk: Float!
+  balanceMechanisms: [BalanceMechanism!]!
+  
+  # Prédictions
+  projectedEvolution: [EvolutionProjection!]!
+  criticalThresholds: [CriticalThreshold!]!
+}
+
+type LevelDistribution {
+  level: VisionaryLevel!
+  count: Int!
+  percentage: Float!
+  powerRange: PowerRange!
+  abilitySlots: Int!
+}
+
+type PowerRange {
+  minimum: Float!
+  maximum: Float!  
+  average: Float!
+  variance: Float!
+}
+
+type PillarAffinity {
+  pillarType: PillarType!
+  affinityStrength: Float!
+  manifestation: String!
+  evolutionPotential: Float!
+}
+
+type EvolutionProjection {
+  timeframe: String!
+  projectedPercentage: Float!
+  confidence: Float!
+  influencingFactors: [String!]!
+}
+
+type CriticalThreshold {
+  thresholdType: String!
+  value: Float!
+  consequences: [String!]!
+  preventionMethods: [String!]!
+}
+
+# ====================================
+# ANALYTICS ET MÉTRIQUES
+# ====================================
+
+type RegistryOverview {
+  totalPrisons: Int!
+  pillarDistribution: [PillarCount!]!
+  priorityBreakdown: [PriorityCount!]!
+  developmentStatus: OverallStatus!
+  
+  # Progression globale
+  alphaPhaseCompletion: Float!
+  betaPhaseReadiness: Float!
+  gammaPhasePreparation: Float!
+  
+  # Métriques cosmiques
+  totalVisionaries: Int!
+  averageVisionaryPercentage: Float!
+  crossPillarResonance: Float!
+  systemStability: Float!
+}
+
+type PillarCount {
+  pillarType: PillarType!
+  count: Int!
+  averageStability: Float!
+  totalVisionaries: Int!
+}
+
+type PriorityCount {
+  priority: PriorityLevel!
+  count: Int!
+  completionRate: Float!
+  nextMilestone: String
+}
+
+type OverallStatus {
+  conceptualPhase: Float!
+  technicalPhase: Float!
+  narrativePhase: Float!
+  gameplayPhase: Float!
+  overallCompletion: Float!
+}
+
+type PillarAnalytics {
+  pillar: Pillar!
+  
+  # Métriques operationnelles
+  stabilityTrend: [StabilityPoint!]!
+  visionaryGrowth: [GrowthPoint!]!
+  nexusActivity: [ActivityPoint!]!
+  
+  # Analyses predictives
+  evolutionPredictions: [EvolutionPrediction!]!
+  riskAssessments: [RiskAssessment!]!
+  optimizationOpportunities: [OptimizationOpportunity!]!
+}
+
+type StabilityPoint {
+  timestamp: String!
+  value: Float!
+  trend: TrendDirection!
+}
+
+type GrowthPoint {
+  timestamp: String!
+  count: Int!
+  percentage: Float!
+  growth_rate: Float!
+}
+
+type ActivityPoint {
+  timestamp: String!
+  nexusUsage: Int!
+  successRate: Float!
+  averageCost: Float!
+}
+
+enum TrendDirection {
+  INCREASING
+  STABLE  
+  DECREASING
+  VOLATILE
+}
+
+type EvolutionPrediction {
+  aspect: String!
+  predictedOutcome: String!
+  timeframe: String!
+  confidence: Float!
+  requiredConditions: [String!]!
+}
+
+type RiskAssessment {
+  riskType: String!
+  severity: RiskSeverity!
+  probability: Float!
+  impact: String!
+  mitigationStrategies: [String!]!
+}
+
+enum RiskSeverity {
+  LOW
+  MODERATE  
+  HIGH
+  CRITICAL
+  CATASTROPHIC
+}
+
+type OptimizationOpportunity {
+  area: String!
+  description: String!
+  potentialImpact: Float!
+  implementationCost: ResourceAmount!
+  timeframe: String!
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Intégration Ever Prisoners</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #1a1a1a; color: white; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .prison { border: 1px solid #444; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        .loading { color: #ffd700; }
+        .error { color: #ff4444; }
+        .success { color: #44ff44; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏰 Test d'Intégration Ever Prisoners</h1>
+        <div id="status" class="loading">Connexion à l'API...</div>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        // Test de connexion à l'API GraphQL
+        async function testAPI() {
+            const statusEl = document.getElementById('status');
+            const resultsEl = document.getElementById('results');
+            
+            try {
+                statusEl.textContent = 'Envoi de la requête GraphQL...';
+                
+                const response = await fetch('http://localhost:4001/graphql', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        query: `
+                            query {
+                                prisons {
+                                    id
+                                    name
+                                    coreLaw
+                                    description
+                                    population
+                                    visionaryRate
+                                    status
+                                    theme
+                                }
+                            }
+                        `
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP Error: ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+                if (data.errors) {
+                    throw new Error(`GraphQL Error: ${data.errors[0].message}`);
+                }
+
+                statusEl.textContent = '✅ Connexion réussie !';
+                statusEl.className = 'success';
+                
+                const prisons = data.data.prisons;
+                resultsEl.innerHTML = `
+                    <h2>Prisons chargées (${prisons.length})</h2>
+                    ${prisons.map(prison => `
+                        <div class="prison">
+                            <h3>${prison.name}</h3>
+                            <p><strong>Loi:</strong> ${prison.coreLaw}</p>
+                            <p><strong>Description:</strong> ${prison.description}</p>
+                            <p><strong>Population:</strong> ${prison.population.toLocaleString()} habitants</p>
+                            <p><strong>Visionnaires:</strong> ${prison.visionaryRate}%</p>
+                            <p><strong>Statut:</strong> ${prison.status}</p>
+                            <p><strong>Thème:</strong> ${prison.theme}</p>
+                        </div>
+                    `).join('')}
+                `;
+                
+            } catch (error) {
+                statusEl.textContent = `❌ Erreur: ${error.message}`;
+                statusEl.className = 'error';
+                resultsEl.innerHTML = `
+                    <div class="error">
+                        <h3>Détails de l'erreur:</h3>
+                        <p>Vérifiez que:</p>
+                        <ul>
+                            <li>Le serveur API est démarré sur localhost:4001</li>
+                            <li>La base de données PostgreSQL est accessible</li>
+                            <li>Les CORS sont configurés correctement</li>
+                        </ul>
+                    </div>
+                `;
+            }
+        }
+
+        // Démarrer le test au chargement de la page
+        testAPI();
+    </script>
+</body>
+</html>

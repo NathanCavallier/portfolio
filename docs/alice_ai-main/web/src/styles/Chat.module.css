@@ -1,0 +1,179 @@
+/* frontend/styles/Chat.module.css */
+
+.loading, .centeredMessage {
+  font-size: 1.2rem;
+  color: #555;
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.chatWindow {
+  width: 100%;
+  max-width: 700px; /* Un peu plus large pour le chat */
+  height: calc(100vh - 60px - 120px - 4rem); /* Hauteur dynamique: vh - navbar - inputForm - paddings */
+  min-height: 300px; /* Hauteur minimale */
+  border: 1px solid #d1d5db; /* Gris plus clair */
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem; /* Espace entre les messages */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.message {
+  padding: 0.6rem 1.2rem;
+  border-radius: 18px; /* Bulles plus arrondies */
+  max-width: 75%;
+  word-wrap: break-word;
+  line-height: 1.4;
+}
+
+.userMessage {
+  background-color: #007bff;
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 6px; /* Pour un style "bulle" */
+}
+
+.aliceMessage {
+  background-color: #e9ecef; /* Un gris très clair */
+  color: #212529; /* Texte plus foncé pour contraste */
+  align-self: flex-start;
+  border-bottom-left-radius: 6px; /* Pour un style "bulle" */
+}
+
+.message strong {
+    display: block; /* Nom de l'expéditeur sur sa propre ligne */
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
+    color: rgba(0,0,0,0.6); /* Un peu transparent pour le nom */
+}
+
+.userMessage strong {
+    color: rgba(255,255,255,0.7);
+}
+
+.inputField {
+  flex-grow: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 25px 0 0 25px; /* Champ de saisie arrondi */
+  font-size: 1rem;
+  outline: none;
+}
+
+.inputField:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.1rem rgba(0, 123, 255, 0.25);
+}
+
+.sendButton {
+  padding: 0.75rem 1.5rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 0 25px 25px 0; /* Bouton arrondi */
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.sendButton:hover {
+  background-color: #0056b3;
+}
+
+.sendButton:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.link { /* Pour le lien "connecter" */
+  color: #007bff;
+  text-decoration: underline;
+}
+
+.sendingMessage {
+  opacity: 0.7; /* Indiquer visuellement que le message est en cours d'envoi */
+}
+
+.errorMessageBubble {
+  background-color: #f8d7da !important; /* Surcharger la couleur de fond pour les erreurs */
+  color: #721c24 !important;
+  border: 1px solid #f5c6cb;
+}
+
+.statusIndicator {
+  font-size: 0.8em;
+  color: #6c757d; /* Gris pour le statut d'envoi */
+  margin-left: 5px;
+}
+
+.statusIndicatorError {
+  font-size: 0.8em;
+  color: #721c24; /* Rouge pour le statut d'erreur */
+  margin-left: 5px;
+  font-weight: bold;
+}
+
+.timestamp { /* Style optionnel pour les timestamps */
+  display: block;
+  font-size: 0.75em;
+  color: #888;
+  margin-top: 4px;
+  text-align: right;
+}
+.userMessage .timestamp {
+  text-align: right;
+}
+.aliceMessage .timestamp {
+  text-align: left;
+}
+
+.chatLayout {
+  display: flex;
+  flex-direction: row; /* Avatar à gauche, chat à droite (ou l'inverse) */
+  width: 100%;
+  max-width: 1200px; /* Ou la largeur que vous souhaitez */
+  margin: 0 auto; /* Centrer la layout */
+  height: calc(100vh - 60px); /* Hauteur moins la navbar, si vous en avez une */
+  padding-top: 1rem; /* Un peu d'espace en haut */
+}
+
+.avatarContainer {
+  flex-basis: 300px; /* Largeur de l'avatar */
+  flex-shrink: 0;
+  /* Ajoutez du style pour centrer l'avatar, etc. */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Ou center, selon où vous voulez l'avatar verticalement */
+  padding: 1rem;
+  /* background-color: #e9ecef; */ /* Optionnel pour délimiter la zone */
+}
+
+.chatInterfaceContainer {
+  flex-grow: 1; /* Le chat prend le reste de la place */
+  display: flex;
+  flex-direction: column; /* Chat window au-dessus du champ de saisie */
+  height: 100%; /* Prend toute la hauteur de chatLayout */
+  padding-left: 1rem; /* Espace entre avatar et chat */
+}
+
+.lipSyncBar { display: flex; gap: 0.75rem; margin-bottom: 0.75rem; align-items: center; }
+.lipSyncToggleLabel { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.lipSyncNote { font-size: 0.7rem; opacity: 0.7; }
+
+/* Ajustez .chatWindow pour qu'il ne prenne plus toute la largeur de la page,
+   mais la largeur de .chatInterfaceContainer */
+.chatWindow {
+  /* width: 100%; */ /* Enlevez ou commentez ceci si c'était là */
+  /* max-width: 700px; */ /* Peut-être pas nécessaire si .chatInterfaceContainer gère la largeur */
+  flex-grow: 1; /* Prend l'espace vertical disponible */
+  /* ... autres styles de chatWindow ... */
+}

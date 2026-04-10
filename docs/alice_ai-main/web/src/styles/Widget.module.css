@@ -1,0 +1,297 @@
+/* src/styles/widgets/Widget.module.css */
+.widget {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  min-height: 150px; /* Hauteur minimale pour les widgets */
+  display: flex;
+  flex-direction: column;
+}
+
+.widget h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #0056b3; /* Un bleu plus foncé pour les titres */
+  font-size: 1.1rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+}
+
+.widget p,
+.widget li {
+  color: #444;
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+
+.widget ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1rem;
+  flex-grow: 1; /* Pour que la liste prenne de la place */
+}
+
+.widget li {
+  padding: 0.4rem 0;
+  display: flex;
+  align-items: center;
+}
+
+.widget li:not(:last-child) {
+    border-bottom: 1px dotted #f0f0f0;
+}
+
+.widget .button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: auto; /* Pousse le bouton en bas si le widget est flex column */
+  align-self: flex-start; /* Aligne le bouton à gauche */
+}
+
+.widget .button:hover {
+  background-color: #0056b3;
+}
+
+.widget .button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.widget .textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical; /* Permet le redimensionnement vertical */
+}
+
+.widget .message {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: green;
+}
+.widget .message.error { /* Si vous voulez un style d'erreur spécifique */
+    color: red;
+}
+
+/* Styles spécifiques pour TasksDashboardWidget */
+.completedTask .taskTitle {
+  text-decoration: line-through;
+  color: #888;
+}
+.taskTitle {
+  margin-left: 0.5rem;
+  flex-grow: 1;
+}
+.dueDate {
+  font-size: 0.8em;
+  color: #666;
+  margin-left: 0.5rem;
+}
+.priority {
+  font-size: 0.75em;
+  padding: 0.2em 0.5em;
+  border-radius: 3px;
+  margin-left: 0.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.priority.low { background-color: #d4edda; color: #155724; }
+.priority.medium { background-color: #fff3cd; color: #856404; }
+.priority.high { background-color: #f8d7da; color: #721c24; }
+
+/* Styles spécifiques pour AgendaWidget */
+.eventTime {
+  font-weight: bold;
+  color: #333;
+}
+.eventTitle {
+  color: #555;
+}
+
+/* Styles spécifiques pour ProjectsOverviewWidget */
+.projectTitle {
+  font-weight: 500;
+}
+.taskCount {
+  font-size: 0.85em;
+  color: #777;
+  margin-left: 0.5rem;
+}
+
+/* src/styles/widgets/Widget.module.css */
+/* Ce fichier est principalement utilisé par WidgetCapsule.tsx */
+/* Les styles spécifiques à chaque widget peuvent être dans leur propre .module.css ou ici avec des classes plus spécifiques */
+
+.widgetBase { /* Appliqué par WidgetCapsule ou directement par les widgets */
+  background-color: #ffffff;
+  padding: 1rem 1.25rem; /* p-4 sm:p-5 */
+  border-radius: 0.75rem; /* rounded-xl */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); /* shadow-lg */
+  display: flex;
+  flex-direction: column;
+  min-height: 180px; /* Hauteur minimale pour une bonne apparence */
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.widgetBase:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); /* shadow-xl on hover */
+}
+
+.widgetHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem; /* mb-4 */
+  padding-bottom: 0.5rem; /* pb-2 */
+  border-bottom: 1px solid #e5e7eb; /* border-b border-gray-200 */
+}
+
+.widgetTitleContainer {
+    display: flex;
+    align-items: center;
+}
+
+.widgetIcon {
+  margin-right: 0.5rem; /* mr-2 */
+  font-size: 1.25rem; /* text-xl */
+  color: #3b82f6; /* text-blue-600 - peut être personnalisé par widget */
+}
+
+.widgetTitle {
+  font-size: 1.125rem; /* text-lg */
+  font-weight: 600; /* font-semibold */
+  color: #374151; /* text-gray-700 */
+}
+
+.seeMoreLink {
+  font-size: 0.875rem; /* text-sm */
+  color: #3b82f6; /* text-blue-600 */
+  transition: color 0.2s;
+}
+.seeMoreLink:hover {
+  color: #1d4ed8; /* text-blue-800 */
+  text-decoration: underline;
+}
+
+.widgetContent {
+  flex-grow: 1; /* Permet au contenu de s'étendre */
+  font-size: 0.9rem;
+  color: #4b5563; /* text-gray-600 */
+}
+
+.loadingState, .errorState, .emptyState {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1rem 0;
+  color: #6b7280; /* text-gray-500 */
+  height: 100%; /* Tenter de centrer verticalement */
+}
+
+.errorState p {
+  color: #dc2626; /* text-red-600 */
+}
+.errorState button {
+  margin-top: 0.5rem;
+  font-size: 0.75rem; /* text-xs */
+  color: #3b82f6; /* text-blue-600 */
+}
+.errorState button:hover {
+  text-decoration: underline;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  border-radius: 50%;
+  width: 2rem; /* w-8 */
+  height: 2rem; /* h-8 */
+  border-width: 2px; /* border-b-2 */
+  border-bottom-color: #3b82f6; /* border-blue-500 */
+  border-left-color: transparent;
+  border-right-color: transparent;
+  border-top-color: transparent;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Styles spécifiques pour les listes dans les widgets */
+.widgetList {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.widgetListItem {
+  padding: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem; /* text-sm */
+}
+.widgetListItem:not(:last-child) {
+  border-bottom: 1px dotted #e5e7eb; /* border-gray-200 */
+}
+
+/* Styles pour les champs de saisie (ex: QuickNoteWidget) */
+.textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db; /* border-gray-300 */
+  border-radius: 0.375rem; /* rounded-md */
+  margin-bottom: 0.75rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  resize: vertical;
+  min-height: 80px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.textarea:focus {
+  outline: none;
+  border-color: #3b82f6; /* ring-blue-500 */
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4); /* ring-2 ring-blue-500 ring-opacity-40 */
+}
+
+.button {
+  background-color: #3b82f6; /* bg-blue-600 */
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem; /* py-2 px-4 */
+  border-radius: 0.375rem; /* rounded-md */
+  cursor: pointer;
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500; /* font-medium */
+  transition: background-color 0.2s;
+  margin-top: auto; /* Pousse le bouton en bas */
+  align-self: flex-start;
+}
+.button:hover {
+  background-color: #2563eb; /* bg-blue-700 */
+}
+.button:disabled {
+  background-color: #9ca3af; /* bg-gray-400 */
+  cursor: not-allowed;
+}
+
+.feedbackMessage {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #16a34a; /* text-green-600 */
+}
+.feedbackMessage.error {
+  color: #dc2626; /* text-red-600 */
+}

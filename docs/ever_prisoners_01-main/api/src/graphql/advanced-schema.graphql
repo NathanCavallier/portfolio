@@ -1,0 +1,456 @@
+# Extensions spécialisées Ever Prisoners - Stack de Lois et Mécaniques Avancées
+
+# Types pour le Stack de Lois
+type LawStack {
+  id: ID!
+  prison_id: ID!
+  axiom: Axiom!
+  local_laws: [LocalLaw!]!
+  interpretations: [LawInterpretation!]!
+  conflicts: [LawConflict!]!
+  stability_rating: Float! # 0.0 = chaos total, 1.0 = ordre parfait
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type Axiom {
+  id: ID!
+  name: String!
+  fundamental_principle: String!
+  immutable: Boolean!
+  enforcement_mechanism: String!
+  violation_consequences: JSON
+  priority: Int! # 1 = priorité absolue
+}
+
+type LocalLaw {
+  id: ID!
+  law_stack_id: ID!
+  name: String!
+  description: String!
+  derived_from_axiom: Boolean!
+  enforcement_level: Int! # 1-10
+  local_adaptations: JSON
+  exceptions: [String!]!
+  created_by_faction_id: ID
+  
+  # Relations
+  law_stack: LawStack!
+  created_by_faction: Faction
+}
+
+type LawInterpretation {
+  id: ID!
+  law_stack_id: ID!
+  interpreter_id: ID! # Character ou Faction
+  interpreter_type: String! # "character" ou "faction"
+  interpretation_text: String!
+  influence_weight: Float! # Force de cette interprétation
+  followers_count: Int!
+  
+  # Relations dynamiques
+  conflicts_with: [LawInterpretation!]!
+}
+
+type LawConflict {
+  id: ID!
+  law_stack_id: ID!
+  conflicting_laws: [ID!]!
+  conflict_type: String! # "contradiction", "ambiguity", "jurisdiction"
+  resolution_method: String
+  current_status: String! # "active", "resolved", "escalating"
+  impact_level: Int! # 1-10
+}
+
+# Types pour l'Économie des Ressources
+type ResourceEconomy {
+  id: ID!
+  prison_id: ID!
+  resource_pools: [ResourcePool!]!
+  conversion_rates: [ResourceConversion!]!
+  market_dynamics: MarketDynamics!
+  scarcity_index: Float! # 0.0 = abondance, 1.0 = pénurie extrême
+}
+
+type ResourcePool {
+  id: ID!
+  prison_id: ID!
+  resource_type: String! # "hard", "soft", "currency", "energy"
+  name: String!
+  current_quantity: Float!
+  max_capacity: Float
+  replenishment_rate: Float! # par unité de temps
+  depletion_factors: JSON
+  controlled_by_faction_id: ID
+  
+  # Trackers
+  conversion_history: [ResourceTransaction!]!
+  price_history: [PricePoint!]!
+}
+
+type ResourceConversion {
+  id: ID!
+  prison_id: ID!
+  name: String!
+  input_resources: JSON! # {"resource_id": quantity}
+  output_resources: JSON! # {"resource_id": quantity}
+  conversion_rate: Float!
+  efficiency_factors: JSON
+  prerequisites: [String!]!
+  cooldown_time: Int # en minutes/heures
+  energy_cost: Float
+  
+  # Traçabilité
+  conversion_logs: [ConversionLog!]!
+  success_rate: Float!
+}
+
+type ResourceTransaction {
+  id: ID!
+  transaction_type: String! # "conversion", "trade", "theft", "gift"
+  from_entity_id: ID
+  to_entity_id: ID
+  entity_type: String! # "character", "faction", "system"
+  resources_exchanged: JSON
+  conversion_used_id: ID
+  timestamp: DateTime!
+  verification_hash: String! # Pour traçabilité cryptographique
+}
+
+type ConversionLog {
+  id: ID!
+  conversion_id: ID!
+  executor_id: ID! # Character qui a exécuté
+  input_provided: JSON
+  output_received: JSON
+  efficiency_achieved: Float!
+  timestamp: DateTime!
+  witnesses: [ID!]! # Autres personnages présents
+}
+
+type PricePoint {
+  resource_pool_id: ID!
+  price: Float!
+  timestamp: DateTime!
+  market_factors: JSON
+}
+
+type MarketDynamics {
+  prison_id: ID!
+  inflation_rate: Float!
+  trade_volume: Float!
+  market_manipulation_level: Float!
+  dominant_factions: [ID!]!
+  black_market_activity: Float!
+}
+
+# Types pour le système Nexus avancé
+type NexusNetwork {
+  id: ID!
+  name: String!
+  nexus_points: [NexusPoint!]!
+  network_stability: Float! # 0.0 = instable, 1.0 = parfaitement stable
+  total_traffic: Int!
+  maintenance_cost: JSON
+}
+
+type NexusPoint {
+  id: ID!
+  from_prison_id: ID!
+  to_prison_id: ID!
+  nexus_type: NexusType!
+  
+  # Système de coûts sophistiqué
+  base_cost: JSON! # Coûts de base
+  dynamic_costs: [DynamicCost!]! # Coûts variables
+  passage_requirements: [PassageRequirement!]!
+  
+  # État du nexus
+  stability_rating: Float!
+  traffic_level: Int!
+  last_maintenance: DateTime
+  anomalies_detected: [NexusAnomaly!]!
+  
+  # Contrôle d'accès
+  access_control: AccessControl!
+  passage_logs: [PassageLog!]!
+  
+  # Relations
+  from_prison: Prison!
+  to_prison: Prison!
+}
+
+enum NexusType {
+  PORTAL_ARCANIC
+  DREAM_BRIDGE
+  MIRROR_GATE
+  RITUAL_CIRCLE
+  EQUATION_WORMHOLE
+  TEMPORAL_RIFT
+  MEMORY_PATHWAY
+  SOUL_CONDUIT
+}
+
+type DynamicCost {
+  id: ID!
+  nexus_point_id: ID!
+  cost_type: String! # "time_of_day", "traffic_load", "stability", "faction_control"
+  base_multiplier: Float!
+  current_multiplier: Float!
+  calculation_formula: String!
+  last_updated: DateTime!
+}
+
+type PassageRequirement {
+  id: ID!
+  nexus_point_id: ID!
+  requirement_type: String! # "resource", "knowledge", "relationship", "power_level"
+  requirement_data: JSON!
+  is_mandatory: Boolean!
+  alternatives: [PassageRequirement!]!
+}
+
+type AccessControl {
+  nexus_point_id: ID!
+  controlled_by_faction_id: ID
+  access_level: String! # "public", "restricted", "private", "forbidden"
+  whitelist: [ID!]! # IDs autorisés
+  blacklist: [ID!]! # IDs interdits
+  bypass_conditions: JSON
+  
+  # Relations
+  controlled_by_faction: Faction
+}
+
+type PassageLog {
+  id: ID!
+  nexus_point_id: ID!
+  traveler_id: ID!
+  passage_timestamp: DateTime!
+  costs_paid: JSON!
+  success: Boolean!
+  complications: [String!]!
+  witnesses: [ID!]!
+  
+  # Relations
+  traveler: Character!
+}
+
+type NexusAnomaly {
+  id: ID!
+  nexus_point_id: ID!
+  anomaly_type: String! # "temporal_distortion", "memory_leak", "reality_bleed"
+  severity_level: Int! # 1-10
+  description: String!
+  detected_at: DateTime!
+  resolved_at: DateTime
+  impact_on_stability: Float!
+}
+
+# Types pour les Visionnaires 2% - Système avancé
+type VisionarySystem {
+  id: ID!
+  prison_id: ID!
+  total_population: Int!
+  visionary_count: Int!
+  current_percentage: Float!
+  power_distribution: PowerDistribution!
+  balance_mechanisms: [BalanceMechanism!]!
+}
+
+type PowerDistribution {
+  prison_id: ID!
+  power_levels: [PowerLevel!]!
+  average_power: Float!
+  power_concentration: Float! # 0.0 = équitablement réparti, 1.0 = concentré
+  dominant_visionaries: [Character!]!
+}
+
+type PowerLevel {
+  level_name: String! # "Émergent", "Accompli", "Maître", "Transcendant"
+  min_percentage: Float! # 0.01
+  max_percentage: Float! # 2.00
+  visionary_count: Int!
+  typical_abilities: [String!]!
+  cost_multipliers: JSON!
+}
+
+type VisionaryAbility {
+  id: ID!
+  name: String!
+  category: String! # "perception", "manipulation", "creation", "destruction"
+  power_requirement: Float! # Minimum de pourcentage requis
+  energy_cost: Float!
+  cooldown_time: Int! # en minutes
+  range_limit: String
+  target_types: [String!]! # "self", "character", "object", "reality"
+  
+  # Coûts et conséquences
+  activation_cost: JSON!
+  sustained_cost: JSON
+  failure_consequences: [String!]!
+  overuse_penalties: JSON
+  
+  # Apprentissage et maîtrise
+  learning_requirements: [String!]!
+  mastery_levels: [MasteryLevel!]!
+}
+
+type MasteryLevel {
+  level: Int! # 1-10
+  efficiency_bonus: Float!
+  cost_reduction: Float!
+  unlock_conditions: [String!]!
+  new_applications: [String!]!
+}
+
+type VisionaryCharacter {
+  character_id: ID!
+  power_percentage: Float! # 0.01 à 2.00
+  awakening_date: DateTime!
+  awakening_trigger: String!
+  
+  # Capacités actuelles
+  known_abilities: [VisionaryAbilityMastery!]!
+  ability_slots_used: Int!
+  max_ability_slots: Int!
+  
+  # État actuel
+  current_energy: Float!
+  max_energy: Float!
+  fatigue_level: Float!
+  last_major_usage: DateTime
+  
+  # Coûts personnels
+  personal_cost_multipliers: JSON! # Facteurs personnels
+  trauma_penalties: JSON
+  enhancement_bonuses: JSON
+  
+  # Relations avec d'autres visionnaires
+  mentor_id: ID
+  students: [ID!]!
+  rivals: [ID!]!
+  
+  # Relations
+  character: Character!
+  mentor: Character
+}
+
+type VisionaryAbilityMastery {
+  character_id: ID!
+  ability_id: ID!
+  mastery_level: Int!
+  learning_progress: Float! # 0.0 à 1.0 vers le niveau suivant
+  times_used: Int!
+  success_rate: Float!
+  last_used: DateTime
+  
+  # Personnalisation
+  personal_variations: [String!]!
+  efficiency_modifiers: JSON
+  
+  # Relations
+  ability: VisionaryAbility!
+}
+
+type BalanceMechanism {
+  id: ID!
+  prison_id: ID!
+  mechanism_type: String! # "natural_limit", "social_pressure", "resource_scarcity"
+  name: String!
+  description: String!
+  effectiveness: Float! # 0.0 à 1.0
+  triggers: [String!]!
+  consequences: JSON
+  
+  # Historique d'activation
+  activation_history: [BalanceActivation!]!
+}
+
+type BalanceActivation {
+  id: ID!
+  mechanism_id: ID!
+  triggered_by_character_id: ID
+  trigger_event: String!
+  severity: Int! # 1-10
+  consequences_applied: JSON
+  timestamp: DateTime!
+  
+  # Relations
+  triggered_by_character: Character
+}
+
+# Queries étendues
+extend type Query {
+  # Stack de Lois
+  getLawStack(prisonId: ID!): LawStack
+  getLawConflicts(prisonId: ID!, active: Boolean): [LawConflict!]!
+  
+  # Économie
+  getResourceEconomy(prisonId: ID!): ResourceEconomy
+  getResourceConversions(prisonId: ID!, resourceType: String): [ResourceConversion!]!
+  getTransactionHistory(entityId: ID!, entityType: String!, limit: Int = 50): [ResourceTransaction!]!
+  
+  # Nexus
+  getNexusNetwork(prisonIds: [ID!]): NexusNetwork
+  getNexusPoint(fromPrisonId: ID!, toPrisonId: ID!): NexusPoint
+  calculatePassageCost(nexusPointId: ID!, travelerId: ID!): JSON
+  
+  # Visionnaires
+  getVisionarySystem(prisonId: ID!): VisionarySystem
+  getVisionaryAbilities(category: String, minPowerRequired: Float): [VisionaryAbility!]!
+  getVisionaryCharacter(characterId: ID!): VisionaryCharacter
+  simulatePowerUsage(characterId: ID!, abilityId: ID!, targetData: JSON): JSON
+}
+
+# Mutations étendues
+extend type Mutation {
+  # Stack de Lois
+  createLocalLaw(input: LocalLawInput!): LocalLaw!
+  resolveConflict(conflictId: ID!, resolution: ConflictResolutionInput!): LawConflict!
+  
+  # Économie
+  executeConversion(conversionId: ID!, executorId: ID!, inputData: JSON!): ConversionLog!
+  createResourceTransaction(input: ResourceTransactionInput!): ResourceTransaction!
+  
+  # Nexus
+  attemptPassage(nexusPointId: ID!, travelerId: ID!, costsOffered: JSON!): PassageLog!
+  reportAnomaly(nexusPointId: ID!, reporterId: ID!, anomalyData: AnomalyInput!): NexusAnomaly!
+  
+  # Visionnaires
+  awakenVisionary(characterId: ID!, trigger: String!, initialPower: Float!): VisionaryCharacter!
+  learnAbility(characterId: ID!, abilityId: ID!, learningMethod: String!): VisionaryAbilityMastery!
+  useVisionaryPower(characterId: ID!, abilityId: ID!, targetData: JSON!, energyInvestment: Float!): JSON!
+}
+
+# Inputs pour les mutations
+input LocalLawInput {
+  law_stack_id: ID!
+  name: String!
+  description: String!
+  enforcement_level: Int!
+  exceptions: [String!]
+  created_by_faction_id: ID
+}
+
+input ConflictResolutionInput {
+  resolution_method: String!
+  resolver_id: ID!
+  resolver_type: String!
+  new_interpretation: String
+}
+
+input ResourceTransactionInput {
+  transaction_type: String!
+  from_entity_id: ID
+  to_entity_id: ID
+  entity_type: String!
+  resources_exchanged: JSON!
+  conversion_used_id: ID
+}
+
+input AnomalyInput {
+  anomaly_type: String!
+  severity_level: Int!
+  description: String!
+}

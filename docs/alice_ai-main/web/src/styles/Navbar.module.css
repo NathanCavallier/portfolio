@@ -1,0 +1,55 @@
+/* frontend/styles/Navbar.module.css */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #333;
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.navLinks {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    gap: 1.5rem; /* Espace entre les éléments de la navbar */
+}
+
+.navLink, .navButton {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.navLink:hover {
+    background-color: #555;
+}
+
+.navButton {
+    background-color: #007bff;
+    border: none;
+    cursor: pointer;
+}
+
+.navButton:hover {
+    background-color: #0056b3;
+}
+
+.userInfo {
+    color: #ccc; /* Un peu plus clair pour l'info utilisateur */
+    font-size: 0.9rem;
+    margin-right: 0.5rem; /* Petit espace avant le bouton déconnexion */
+}

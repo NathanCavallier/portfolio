@@ -1,0 +1,554 @@
+<body>
+    <div style="display: flex;" class="action-buttons">
+        <!-- Bouton pour afficher/masquer le formulaire de création de projet -->
+        <button type="button"
+            onclick="showAndHideProjectForm(); showAndHideCancelButton(); switchAddProjectButtonIcon('add-file')"
+            style="background: none; width: fit-content; display: none;" id="addProjectButton"
+            class="action-buttons btn btn-primary">
+            <img src="https://lab.padem.org/wp-content/uploads/plus.png" alt="add-file" id="add-file"
+                title="Ajouter un projet" />
+        </button>
+        <div style="margin-left: auto; margin-right: auto;"></div>
+        <div class="action-buttons">
+            <!-- Bouton pour annuler le projet -->
+            <button type="button" onclick="cancelProject()" id="cancelProjectButton"
+                style="display: none; width: auto; background: none;" title="Annuler">
+                <img src="https://lab.padem.org/wp-content/uploads/Annuler.png" alt="cancel" id="cancel" />
+            </button>
+        </div>
+    </div>
+    <form id="projectForm" class="container" style="display: none; border-radius: 15px; background-color: white;">
+        <div class="row">
+            <div class="col-md-12">
+                <p>Remplissez les champs suivants:</p>
+                <hr class="gray-border">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label for="projectTitle">Titre du projet: <span style="color: red;">*</span></label>
+                <input type="text" id="projectTitle" name="projectTitle" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label for="projectType">Type de projet: <span style="color: red;">*</span></label>
+                <input type="text" id="projectType" name="projectType" class="form-control" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label for="projectDate">Date de début prévisionnelle: <span style="color: red;">*</span></label>
+                <input type="date" id="projectDate" name="projectDate" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label for="projectEndDate2">Date de fin prévisionnelle: <span style="color: red;">*</span></label>
+                <input type="date" id="projectEndDate2" name="projectEndDate2" class="form-control" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label for="projectLocation">Pays de réalisation du projet: <span style="color: red;">*</span></label>
+                <input type="text" id="projectLocation" name="projectLocation" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label for="pademResponsible">Responsable Padem:</label>
+                <input type="text" id="pademResponsible" name="pademResponsible" class="form-control">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label for="pademResponsibleEmail">Email du responsable Padem:</label>
+                <input type="email" id="pademResponsibleEmail" name="pademResponsibleEmail" class="form-control">
+            </div>
+            <div class="col-md-6">
+                <label for="projectReferent">Référent du projet: <span style="color: red;">*</span></label>
+                <input type="text" id="projectReferent" name="projectReferent" class="form-control" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label for="projectReferentEmail">Email du référent du projet: <span
+                        style="color: red;">*</span></label>
+                <input type="email" id="projectReferentEmail" name="projectReferentEmail" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label for="projectDescription">Description du projet: <span style="color: red;">*</span></label>
+                <textarea id="projectDescription" name="projectDescription" rows="4" cols="50"
+                    class="form-control"></textarea>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12" id="add_trames">
+                <!-- Saisir les noms des documents models que vous comptez joindre ci-dessous à ce projet: -->
+                <label for="projectDocuments">Saisir le nom de la trame à joindre au projet: <span
+                        style="color: red;">*</span></label>
+                <textarea type="text" id="projectDocuments" name="projectDocuments" class="form-control" rows="4"
+                    required></textarea>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <hr class="gray-border">
+            </div>
+        </div>
+        <!--
+        <div class="row">
+            <div class="col-md-6">
+                <label for="projectCover">Ajoutez une image de couverture pour le projet:</label>
+                <input type="file" id="projectCover" name="projectCover" accept="image/*" class="form-control-file">
+            </div>
+        </div>-->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="action-buttons" style="display: flex; justify-content: flex-end;">
+                    <button type="button" onclick="cancelProject()" class="btn btn-secondary"
+                        style="width: fit-content;">
+                        Annuler
+                        <img src="https://lab.padem.org/wp-content/uploads/Annuler.png" alt="cancel"
+                            style="width: 35px; height: 35px;">
+                    </button>
+                    <button type="button" onclick="saveFormData()" class="btn btn-primary"
+                        style="color: white; width: fit-content;">
+                        Enregistrer
+                        <img src="https://lab.padem.org/wp-content/uploads/save_black.png" alt="save"
+                            style="width: 35px; height: 35px;">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        // Récupérer les données de l'utilisateur connecté
+        var userEmail = current_user_data.email;
+        var userRole = current_user_data.roles;
+        var userId = current_user_data.ID;
+
+        // Chargement du DOM
+        document.addEventListener('DOMContentLoaded', function () {
+
+            //#region Vérifier si l'utilisateur connecté est un administrateur, un coordinateur, un chef de projet, un partenaire, un comptable, un consultant ou un bailleur
+            if (userRole.includes('administrator')) {
+                document.getElementById('addProjectButton').style.display = 'block';
+            }
+            else if (userRole.includes('um_coordinateur')) {
+                document.getElementById('addProjectButton').style.display = 'block';
+            }
+            else if (userRole.includes('chef-de-projet')) {
+                document.getElementById('addProjectButton').style.display = 'block';
+            }
+            else if (userRole.includes('partenaire')) {
+                document.getElementById('addProjectButton').style.display = 'none';
+            }
+            else if (userRole.includes('comptable')) {
+                document.getElementById('addProjectButton').style.display = 'none';
+            }
+            else if (userRole.includes('consultant')) {
+                document.getElementById('addProjectButton').style.display = 'none';
+            }
+            else {
+                document.getElementById('addProjectButton').style.display = 'none';
+            }
+            //#endregion
+        });
+
+        // Fonction pour faire apparaître un nouvel input pour ajouter le nom d'un autre document
+        function addNewInput() {
+            var newInput = document.createElement('input');
+            newInput.type = 'text';
+            newInput.name = 'projectDocuments';
+            newInput.className = 'form-control';
+            newInput.required = true;
+            newInput.style.marginTop = '10px';
+            newInput.placeholder = 'Saisir le nom de la trame à joindre au projet: ' + (document.getElementById('add_trames').childElementCount + 1);
+            newInput.style.width = '100%';
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'btn btn-primary';
+            button.style.width = 'fit-content';
+            button.style.marginTop = '10px';
+            button.innerText = 'Ajouter un autre';
+            button.onclick = addNewInput;
+
+            document.getElementById('add_trames').appendChild(newInput);
+        }
+
+        // Fonction pour sauvegarder les informations du formulaire
+        function saveFormData() {
+            // Afficher le spinner de chargement
+            document.getElementById('loading').style.display = 'block';
+            
+            // Récupérer les informations du formulaire
+            var dataInfosPreliminaires = {
+                project_id: 0,
+                project_title: "",
+                project_type: "",
+                start_date: "",
+                end_date: "",
+                updated_date: "",
+                project_location: "",
+                project_status: "",
+                padem_responsible: "",
+                padem_responsible_email: "",
+                project_referent: "",
+                project_referent_email: "",
+                project_description: JSON.stringify(""),
+                background_image_link: "",
+                folders: "",
+            };
+
+            dataInfosPreliminaires.project_title = document.getElementById('projectTitle').value;
+            dataInfosPreliminaires.project_type = document.getElementById('projectType').value;
+            dataInfosPreliminaires.start_date = document.getElementById('projectDate').value;
+            dataInfosPreliminaires.end_date = document.getElementById('projectEndDate2').value;
+            dataInfosPreliminaires.updated_date = new Date().toISOString();
+            dataInfosPreliminaires.project_location = document.getElementById('projectLocation').value;
+            dataInfosPreliminaires.padem_responsible = document.getElementById('pademResponsible').value || "";
+            dataInfosPreliminaires.padem_responsible_email = document.getElementById('pademResponsibleEmail').value || "";
+            dataInfosPreliminaires.project_referent = document.getElementById('projectReferent').value;
+            dataInfosPreliminaires.project_referent_email = document.getElementById('projectReferentEmail').value;
+            dataInfosPreliminaires.project_description = JSON.stringify(document.getElementById('projectDescription').value);
+
+
+            /*//#region Créer le dossier des fichiers du projet
+            fetch('https://lab.padem.org/get_key.php',
+                {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                }).then(response => {
+                    if (!response.ok) {
+                        console.error('Erreur lors de la requête vers l\'API.');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    //#region Créer un dossier où stocker les fichiers du projet sur le serveur via l'API(https://lab.padem.org/wp-json/filebird/public/v1/folders)
+                    fetch('https://lab.padem.org/wp-json/filebird/public/v1/folders', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + data.fileBird_api_key,
+                        },
+                        body: JSON.stringify({
+                            name: dataInfosPreliminaires.project_title,
+                            parent_id: 0,
+                        }),
+                    }).then(response => {
+                        if (!response.ok) {
+                            console.log('Erreur lors de la requête vers l\'API.');
+                        }
+                        return response.json();
+                    })
+                        .then(data => {
+                            console.log('Success:', data);
+                            dataInfosPreliminaires.folder_id = JSON.stringify({
+                                folder_id: data.folder_id,
+                                folder_name: dataInfosPreliminaires.project_title,
+                            });
+                        })
+                        .catch((error) => {
+                            console.error('Error:', error);
+                        });
+                    //#endregion
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                })
+            //#endregion
+            */
+
+            // 1. Create a new project
+            // 2. Add the project to the database
+            // 3. Redirect to the project page
+            // Création de l'ID du projet
+            fetch('https://lab.padem.org/wp-json/mo/v1/createProjectID', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    'created_by': dataInfosPreliminaires.project_referent,
+                }),
+            }).then(response => {
+                if (!response.ok) { // Si la réponse n'est pas OK
+                    console.log('Erreur lors de la requête vers l\'API.');
+                }
+                return response.json();
+            })
+                .then(data => {
+                    //#region Récupérer l'ID du projet (attendre 1 seconde)
+                    setTimeout(() => {
+                        fetch('https://lab.padem.org/wp-json/mo/v1/getProjectID', {
+                            method: 'GET',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                        }).then(response => {
+                            if (!response.ok) {
+                                console.log('Erreur lors de la requête vers l\'API.');
+                            }
+                            return response.json();
+                        })
+                            .then(data => {
+                                if (data.length === 0) {
+                                    dataInfosPreliminaires.project_id = parseInt(data[0].id);
+                                } else {
+                                    dataInfosPreliminaires.project_id = parseInt(data[data.length - 1].id);
+                                }
+                                console.log('ID du projet:', dataInfosPreliminaires.project_id);
+
+                                console.log('Success (createProjectID):', data);
+
+                                //#region Création de la Project_Data associée au projet
+                                fetch('https://lab.padem.org/wp-json/mo/v1/createProjectData', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify({
+                                        "project_id": dataInfosPreliminaires.project_id,
+                                        "project_title": dataInfosPreliminaires.project_title.toString(),
+                                        "project_type": dataInfosPreliminaires.project_type.toString(),
+                                        "start_date": dataInfosPreliminaires.start_date.toString(),
+                                        "end_date": dataInfosPreliminaires.end_date.toString(),
+                                        "updated_date": dataInfosPreliminaires.updated_date.toString(),
+                                        "project_location": dataInfosPreliminaires.project_location.toString(),
+                                        "padem_responsible": dataInfosPreliminaires.padem_responsible.toString(),
+                                        "padem_responsible_email": dataInfosPreliminaires.padem_responsible_email.toString(),
+                                        "project_referent": dataInfosPreliminaires.project_referent.toString(),
+                                        "project_referent_email": dataInfosPreliminaires.project_referent_email.toString(),
+                                        "project_description": dataInfosPreliminaires.project_description.toString(),
+                                        "folders": dataInfosPreliminaires.folders = JSON.stringify({
+                                            project_id: dataInfosPreliminaires.project_id,
+                                            documents_name: document.getElementById('projectDocuments').value
+                                        }),
+                                    }),
+                                })
+                                    .then(response => {
+                                        if (!response.ok) {
+                                            console.log('Erreur lors de la requête vers l\'API.');
+                                        }
+                                        return response.json();
+                                    })
+                                    .then(data => {
+                                        console.log('Success(createProjectData) :', data);
+                                        // Recharger la page
+                                        //window.location.href = "https://lab.padem.org/projets";
+                                    })
+                                    .catch((error) => {
+                                        console.error('Error:', error);
+                                    });
+                                //#endregion
+
+                                //#region Création de la Working_Table associée au projet
+                                fetch('https://lab.padem.org/wp-json/mo/v1/createWorkingTable', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify({
+                                        'project_id': dataInfosPreliminaires.project_id,
+                                        'users_emails_list': JSON.stringify({
+                                            'project_referent': dataInfosPreliminaires.project_referent_email,
+                                            'padem_responsible': dataInfosPreliminaires.padem_responsible_email || '',
+                                        }),
+                                    }),
+                                }).then(response => {
+                                    if (!response.ok) {
+                                        console.log('Erreur lors de la requête vers l\'API.');
+                                    }
+                                    return response.json();
+                                })
+                                    .then(data => {
+                                        console.log('Success:', data);
+                                        // Masquer le spinner de chargement
+                                        document.getElementById('loading').style.display = 'none';
+                                        console.log('Success (createWorkingTable):', data);
+                                        // Rediriger vers la page du projet
+                                        Swal.fire({
+                                            icon: 'success',
+                                            title: 'Projet créé avec succès',
+                                            showConfirmButton: false,
+                                            timer: 1500
+                                        });
+                                        document.getElementById('projectForm').reset();
+                                        // Masquer le formulaire
+                                        showAndHide('projectForm');
+                                    })
+                                    .catch((error) => {
+                                        console.error('Error:', error);
+                                    });
+                                //#endregion
+
+                            })
+                            .catch((error) => {
+                                console.error('Error:', error);
+                            });
+                    }, 1000);
+                    //#endregion
+
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                });
+        }
+
+        // Fonction pour afficher/masquer le formulaire de création de projet
+        function showAndHideProjectForm() {
+            var element = document.getElementById("projectForm");
+            if (element.style.display === "none") {
+                element.style.display = "block";
+                element.style.background = "white";
+                element.style.title = "Masquer le formuliaire";
+            } else {
+                element.style.display = "none";
+                element.style.title = "Afficher le formulaire";
+            }
+        }
+
+        // Fonction pour masquer/afficher le bouton Annuler
+        function showAndHideCancelButton() {
+            var element = document.getElementById("cancelProjectButton");
+            if (element.style.display === "none") {
+                element.style.display = "block";
+            } else {
+                element.style.display = "none";
+            }
+        }
+
+        // Fonction pour afficher/masquer les boutons de création de projet
+        function showAndHide(id) {
+            var element = document.getElementById(id);
+            if (element.style.display === "none") {
+                element.style.display = "block";
+            } else {
+                element.style.display = "none";
+            }
+        }
+
+        // Fonction pour changer la couleur de fond de la cellule
+        function switchCellBackground(id) {
+            var element = document.getElementById(id);
+            if (element.style.display != "block") {
+                element.style.background = "white";
+                element.style.width = "100%";
+                element.style.height = "auto";
+                element.style.borderRadius = "15px";
+            } else {
+                element.style.background = "white";
+                element.style.width = "100%";
+                element.style.height = "75px";
+                element.style.borderRadius = "15px";
+            }
+        }
+
+        // Fonction pour annuler le projet
+        function cancelProject() {
+            var projectForm = document.getElementById("projectForm");
+
+            // Réinitialiser les champs du formulaire
+            if (projectForm.body != null) {
+                Swal.fire({
+                    title: 'Êtes-vous sûr de vouloir annuler?',
+                    text: "Vous ne pourrez pas revenir en arrière!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#29A6A7',
+                    confirmButtonText: 'Oui',
+                    cancelButtonText: 'Non'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire(
+                            'Annulé!',
+                            'Votre projet a été annulé.',
+                            'success'
+                        )
+                        projectForm.reset();
+                        document.getElementById("projectForm").style.display = "none";
+                        document.getElementById("add-file").style.title = "Ajouter un projet";
+
+                        document.getElementById("cancelProjectButton").style.display = "none";
+                        document.getElementById("saveProjectButton").style.display = "none";
+                        document.getElementById("step1").style.display = "none";
+                        document.getElementById("step2").style.display = "none";
+                        document.getElementById("step3").style.display = "none";
+                        document.getElementById("step4").style.display = "none";
+                        document.getElementById("step5").style.display = "none";
+                        document.getElementById("step6").style.display = "none";
+                        document.getElementById("step7").style.display = "none";
+                        document.getElementById("step8").style.display = "none";
+                        document.getElementById("step9").style.display = "none";
+                        document.getElementById("step10").style.display = "none";
+                        document.getElementById("liens").style.display = "none";
+                        document.getElementById("referants").style.display = "none";
+
+                        document.getElementById("add-file").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                        document.getElementById("preliminaires").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                        document.getElementById("projet").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                        document.getElementById("consultants-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                        document.getElementById("comptables").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                        document.getElementById("partners").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                        document.getElementById("bailleurs-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                        document.getElementById("objectifs").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                        document.getElementById("financement").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                        document.getElementById("rapports-attendus").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                        document.getElementById("fichiers").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                        document.getElementById("liens").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                        document.getElementById("referants").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                    }
+                });
+            }
+            else {
+                // Masquer le formulaire
+                projectForm.style.display = "none";
+
+                // Masquer les boutons Annuler et Sauvegarder
+                showAndHideCancelButton();
+                showAndHideSaveButton();
+
+                document.getElementById("add-file").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("preliminaires").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("projet").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("consultants-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("comptables-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("partners").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("bailleurs-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("objectifs").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("financement").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("rapports-attendus").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("fichiers").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("liens-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+                document.getElementById("referants-1").src = "https://lab.padem.org/wp-content/uploads/plus.png";
+            }
+        }
+
+        // Fonction pour switcher les images des boutons
+        function switchFormsIcons(id) {
+            var element = document.getElementById(id);
+            if (element.src.match("https://lab.padem.org/wp-content/uploads/plus.png")) {
+                element.src = "https://lab.padem.org/wp-content/uploads/voire.png";
+            } else if (element.src.match("https://lab.padem.org/wp-content/uploads/voire.png")) {
+                element.src = "https://lab.padem.org/wp-content/uploads/masquer.png";
+            } else {
+                element.src = "https://lab.padem.org/wp-content/uploads/voire.png";
+            }
+        }
+
+        // Fonction pour switcher les images du bouton Ajouter un projet
+        function switchAddProjectButtonIcon() {
+            var element = document.getElementById("add-file");
+            if (element.src.match("https://lab.padem.org/wp-content/uploads/plus.png") && document.getElementById('projectForm').style.display === 'none') {
+                element.src = "https://lab.padem.org/wp-content/uploads/voire.png";
+                element.title = "Afficher le formulaire";
+            } else if ((document.getElementById("cancelProjectButton").style.display === "block") && (element.src.match("https://lab.padem.org/wp-content/uploads/masquer.png"))) {
+                element.src = "https://lab.padem.org/wp-content/uploads/voire.png";
+                element.title = "Masquer le formulaire";
+            } else {
+                element.src = "https://lab.padem.org/wp-content/uploads/masquer.png";
+                element.title = "Afficher le formulaire";
+            }
+        }
+    </script>
+</body>

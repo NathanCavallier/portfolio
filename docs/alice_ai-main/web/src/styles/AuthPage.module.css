@@ -1,0 +1,18 @@
+/* frontend/styles/AuthPage.module.css */
+.authPageContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh; /* Pour centrer verticalement sur la page */
+    padding: 2rem;
+    background-color: #f0f2f5; /* Un fond léger pour la page */
+}
+
+/* Vous pouvez ajouter d'autres styles spécifiques à la page ici si besoin */
+/* Par exemple, un titre pour la page au-dessus du formulaire */
+.pageTitle {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 2rem;
+}

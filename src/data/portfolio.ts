@@ -76,7 +76,7 @@ export const projects = [
     stack: ['Next.js', 'TypeScript', 'Python', 'IA / LLM', 'Live2D'],
     status: 'En cours',
     link: null,
-    github: null,
+    github: "https://github.com/NathanCavallier/alice_ai",
     featured: true,
     color: '#a78bfa',
     challenges: [
@@ -130,7 +130,7 @@ export const projects = [
     stack: ['Django', 'React', 'React Native', 'MySQL'],
     status: 'Terminé',
     link: null,
-    github: null,
+    github: "https://github.com/NNA-ali/airneis-ecommerce-site",
     featured: false,
     color: '#34d399',
     challenges: [
@@ -157,7 +157,7 @@ export const projects = [
     stack: ['WordPress', 'PHP', 'JavaScript', 'REST API'],
     status: 'Terminé',
     link: null,
-    github: null,
+    github: "https://github.com/NathanCavallier/pademLabCode",
     featured: false,
     color: '#f97316',
     challenges: [
@@ -184,7 +184,7 @@ export const projects = [
     stack: ['Game Design', 'Écriture', 'Unity'],
     status: 'En cours',
     link: null,
-    github: null,
+    github: "https://github.com/Ever-Prisoners/ever_prisoners_01",
     featured: false,
     color: '#ec4899',
     challenges: [

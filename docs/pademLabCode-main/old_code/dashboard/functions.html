@@ -1,0 +1,144 @@
+<!-- Formulaire de recherche -->
+<div id="searchForm"
+    style="display: flex; width: 100%;; margin: 2px; padding: 2px; background-color: transparent; color: gray;">
+    <input type="text" id="searchInput" style="border-radius: 25px; height: 25px; width: 100%;" placeholder="......">
+    <button type="submit" style="background-color: transparent; color: gray; font-size: 12px;">
+        Rechercher
+    </button>
+</div>
+
+<!-- Afficher le nom de l'utilisateur connecté -->
+<div>
+    <div style=" margin: 5px; padding: 5px;"></div>
+    <div style="display: flex;">
+        <div style=" margin-right: 2px; padding-right: 2px;"></div>
+        <p style="font-size: 12px; color: gray; font-weight: bold;" id="userFirstName"></p>
+        <div style=" margin-right: 2px; padding-right: 2px;"></div>
+        <p style="font-size: 12px; color: gray; font-weight: bold;" id="userLastName"></p>
+        <div style=" margin-right: 3px; padding-right: 3px;"></div>
+    </div>
+</div>
+
+<!-- Afficher le rôle de l'utilisateur connecté -->
+<div style="display: flex; justify-content: space-between; width: 100%; font-size: 10px; color: white; font-weight: normal; background-color: #29A6A7; margin: 3px; padding: 3px; border-radius: 20px;"
+    id="userRole"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Récupérer les informations de l'utilisateur connecté
+        var userId;
+        var userEmail = '';
+        var userFirstName = '';
+        var userLastName = '';
+        var userRole = [];
+        var buttonText = '';
+
+        // Récupérer les informations de l'utilisateur connecté
+        fetch('https://lab.padem.org/unserialize_usermeta.php', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                userId = data.user_infos._id;
+                userEmail = data.user_infos.email;
+                userFirstName = data.user_infos.first_name;
+                userLastName = data.user_infos.last_name;
+
+                // Récupérer les rôles de l'utilisateur connecté
+                if (data.role.administrator) {
+                    userRole.push('Administrateur');
+                }
+                if (data.role['chef-de-projet']) {
+                    userRole.push('Chef de projet');
+                }
+                if (data.role.comptable) {
+                    userRole.push('Comptable');
+                }
+                if (data.role.consultant) {
+                    userRole.push('Consultant');
+                }
+                if (data.role.partenaire) {
+                    userRole.push('Partenaire');
+                }
+
+                document.getElementById('userFirstName').textContent = userFirstName;
+                document.getElementById('userLastName').textContent = userLastName;
+                for (let i = 0; i < userRole.length; i++) {
+                    var p = document.createElement('p');
+                    var separator = document.createTextNode(' _ '); // Créer un espace entre les rôles
+                    p.textContent = userRole[i];
+                    p.style.margin = '3px';
+                    p.style.padding = '3px';
+                    document.getElementById('userRole').appendChild(p);
+                    if (userRole.length > 1 && i < userRole.length - 1) {
+                        document.getElementById('userRole').appendChild(separator);
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    });
+</script>
+
+
+<!-- Afficher le nombre d'utilisateurs connectés -->
+<div id="onlineUsers">
+    <div style=" margin: 5px; padding: 5px;"></div>
+    <div style="display: flex;">
+        <p style="font-size: 12px; color: #00BF63; font-weight: lighter;" id="numberOfMembersOnline"></p>
+        <!-- Afficher une petite icone à côté du nombre d'utilisateur -->
+        <div style="margin-top: 5px; padding: 5px;"></div>
+        <img src="https://lab.padem.org/wp-content/uploads/online.png" alt="Icone utilisateurs"
+            style="width: 20px; height: 20px;" id="iconOnlineUsers" />
+    </div>
+</div>
+<script>
+    // Récupérer le nombre d'utilisateurs inscrits sur le site
+    document.addEventListener('DOMContentLoaded', () => {
+        getNumberOfMembers();
+    });
+
+    function getNumberOfMembers() {
+        var numberOfMembers = 0;
+        var numberOfMembersOnline = 0;
+        var nomberOfNewReports = 0;
+        var numberOfNewMessages = 0;
+        var numberOfNewNotifications = 0;
+        var connectedUsers = {};
+        // Récupérer le nombre d'utilisateurs inscrits sur le site
+        fetch('https://lab.padem.org/wp-json/mo/v1/getUserEmailAndState', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                numberOfMembers = data.length;
+                data.forEach(user => {
+                    // Faire en sorte que le nombre d'utilisateurs connectés n'ogmente pas si l'utilisateur est déjà connecté
+                    if (!connectedUsers[user.user_email]) {
+                        connectedUsers[user.user_email] = 1;
+                        if (user.user_status === 1) {
+                            numberOfMembersOnline++;
+                        }
+                    }
+                });
+                // Récupérer le nombre d'utilisateurs actuellement connectés sur le site
+                if (numberOfMembersOnline === 1 || numberOfMembersOnline === 0) {
+                    document.getElementById('numberOfMembersOnline').innerHTML = '0 ';
+                } else {
+                    document.getElementById('numberOfMembersOnline').innerHTML = (numberOfMembersOnline - 1) + ' ';
+                }
+                document.getElementById('numberOfMembers').innerHTML = numberOfMembers;
+            })
+    }
+
+
+    // Rafraîchir le nombre d'utilisateurs connectés toutes les 5 secondes
+    setInterval(getNumberOfMembers, 5000);
+</script>

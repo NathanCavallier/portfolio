@@ -1,0 +1,46 @@
+{
+    "general_knowledge": {
+      "python": "Python est un langage de programmation populaire...",
+      "machine_learning": "L'apprentissage automatique est un domaine de l'IA..."
+    },
+    "programming_languages": {
+        "java": "Java est un langage de programmation orienté objet...",
+        "c++": "C++ est un langage de programmation généraliste...",
+        "c#": "C# est un langage de programmation développé par Microsoft...",
+        "ruby": "Ruby est un langage de programmation dynamique et orienté objet...",
+        "php": "PHP est un langage de script côté serveur principalement utilisé pour le développement web...",
+        "swift": "Swift est un langage de programmation développé par Apple pour iOS et macOS...",
+        "go": "Go est un langage de programmation open source développé par Google...",
+        "rust": "Rust est un langage de programmation système qui met l'accent sur la sécurité et la performance...",
+        "typescript": "TypeScript est un langage de programmation développé par Microsoft qui est un sur-ensemble de JavaScript...",
+        "kotlin": "Kotlin est un langage de programmation moderne qui fonctionne sur la JVM...",
+        "scala": "Scala est un langage de programmation qui combine des éléments de programmation orientée objet et fonctionnelle...",
+        "dart": "Dart est un langage de programmation développé par Google, principalement utilisé pour le développement d'applications mobiles...",
+        "python": "Python est un langage de programmation interprété...",
+        "javascript": "JavaScript est un langage de programmation principalement utilisé pour le développement web..."
+    },
+    "web_development": {
+        "html": "HTML (HyperText Markup Language) est le langage standard pour créer des pages web...",
+        "css": "CSS (Cascading Style Sheets) est un langage de style utilisé pour décrire la présentation d'un document HTML..."
+    },
+    "data_science": {
+        "data_analysis": "L'analyse de données est le processus d'inspection, de nettoyage et de modélisation des données...",
+        "data_visualization": "La visualisation des données est la représentation graphique des informations et des données..."
+    },
+    "artificial_intelligence": {
+        "machine_learning": "L'apprentissage automatique est un sous-domaine de l'IA...",
+        "deep_learning": "L'apprentissage profond est une sous-catégorie de l'apprentissage automatique..."
+    },
+    "cloud_computing": {
+        "aws": "Amazon Web Services (AWS) est une plateforme de services cloud...",
+        "azure": "Microsoft Azure est une plateforme de cloud computing..."
+    },
+    "machine_learning": {
+            "supervised_learning": "L'apprentissage supervisé est une méthode d'apprentissage automatique...",
+            "unsupervised_learning": "L'apprentissage non supervisé est une méthode d'apprentissage automatique..."
+        },
+    "cyber_security": {
+        "network_security": "La sécurité des réseaux est la pratique de protéger les réseaux informatiques...",
+        "application_security": "La sécurité des applications est le processus de protection des applications..."
+    }
+}

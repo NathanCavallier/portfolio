@@ -1,0 +1,37 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block page_content %}
+    <h1>Statistiques des Tickets</h1>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">En attente</h5>
+                    <p class="card-text">{{ enAttenteCount }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">En cours</h5>
+                    <p class="card-text">{{ enCoursCount }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Fermé</h5>
+                    <p class="card-text">{{ fermeCount }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h1>Statistiques des Tickets par Technicien</h1>
+    {% for statistic in ticketsByTechnicien %}
+        <p>{{ statistic.technicien.nom }} : {{ statistic.count }}</p>
+    {% endfor %}
+
+{% endblock %}

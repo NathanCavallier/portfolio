@@ -1,0 +1,23 @@
+{% set priority = field.value %} 
+
+{% if priority == 'Urgente' %}
+<span style="background-color: #FE5331;">
+{{priority}}
+</span>
+
+{% elseif priority == 'Élevée' %}
+<span style="background-color: #fec631;">
+    {{priority}}
+</span>
+
+{% elseif priority == 'Moyenne' %}
+<span style="background-color: #F8FE31;">
+    {{priority}}
+</span>
+
+{% elseif priority == 'Faible' %}
+<span style="background-color: #31FE7F;">
+    {{priority}}
+</span>
+
+{% endif %}

@@ -1,0 +1,23 @@
+/* frontend/styles/Home.module.css */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 2rem 2rem 2rem; /* Moins de padding en haut car la navbar en a déjà */
+  min-height: calc(100vh - 60px); /* Ajuster 60px à la hauteur de votre navbar */
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  background-color: #f0f2f5;
+}
+
+
+.warning {
+  color: red;
+  font-weight: bold;
+  background-color: #ffeeee;
+  padding: 0.5rem;
+  border: 1px solid red;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
