@@ -66,7 +66,7 @@ src/
 │       ├── Parcours.tsx    # Timeline expériences + formations
 │       └── Contact.tsx     # Formulaire → Firebase Firestore
 ├── data/
-│   └── portfolio.ts        # ✏️ TOUTES les données à personnaliser ici
+│   └── portfolio.ts        # TOUTES les données à personnaliser ici
 └── lib/
     ├── firebase.ts         # Initialisation Firebase
     └── contact.ts          # Envoi messages vers Firestore
