@@ -35,6 +35,10 @@
     "reduce": "Show less",
     "status_active": "In progress",
     "status_done": "Completed",
+    "type_scolaire": "School project",
+    "type_pro": "Professional project",
+    "type_entrepreneurial": "Entrepreneurial project",
+    "type_personnel": "Personal project",
     "items": {
       "imuchat": {
         "subtitle": "Social super-app",
@@ -68,10 +72,26 @@
           "Minimal latency for natural interaction"
         ]
       },
+      "robot-dashboard": {
+        "subtitle": "IoT & Embedded AI",
+        "description": "Real-time dashboard for a mobile robot with gripper and cameras, including a waste sorting AI module based on MobileNetV2.",
+        "longDescription": "School project building a dashboard for a mobile robot equipped with a gripper and cameras. The application includes a Next.js frontend with real-time visualization via WebSocket, a Node.js/Express backend, a Python AI module (fine-tuned MobileNetV2) for waste classification, and ESP32/Arduino code for robot control.",
+        "features": [
+          "Real-time dashboard with robot state and logs",
+          "AI waste classification module (MobileNetV2)",
+          "Remote control via WebSocket commands",
+          "Modular frontend/backend/robot/AI architecture"
+        ],
+        "challenges": [
+          "Real-time WebSocket communication between dashboard and ESP32 robot",
+          "Fine-tuning MobileNetV2 for waste classification",
+          "Managing robot state (sensors, cameras, gripper) on frontend"
+        ]
+      },
       "ticket-manager": {
         "subtitle": "Symfony application",
         "description": "Error ticket management platform with validation workflow, functional testing and user flow management.",
-        "longDescription": "A ticket management web application built with Symfony, enabling full bug lifecycle tracking: creation, assignment, resolution and validation. The system includes multi-step validation workflows and a functional test suite ensuring stability.",
+        "longDescription": "A ticket management web application built with Symfony as a school project. It enables full bug lifecycle tracking: creation, assignment to a technician, resolution and validation. The system includes multi-step validation workflows, Doctrine entities with lifecycle callbacks, and a functional test suite.",
         "features": [
           "Dashboard with metrics and advanced filters",
           "Configurable validation workflow",
@@ -86,8 +106,8 @@
       },
       "ecommerce": {
         "subtitle": "Web & Mobile",
-        "description": "Complete e-commerce website and application with user journey testing, front/back functional tests and stability optimization.",
-        "longDescription": "A complete e-commerce platform built with Django for the backend and React/React Native for the frontend, delivering a seamless shopping experience on web and mobile. The project emphasizes quality with exhaustive functional tests and user journey optimization.",
+        "description": "Complete e-commerce website and application with cart, secure checkout, admin panel and React Native mobile app.",
+        "longDescription": "A complete e-commerce platform built as a school project with Django for the backend and React/React Native for the frontend. The app offers a seamless shopping experience on web and mobile with product catalog, persistent cart, payment system, and a complete admin panel.",
         "features": [
           "Product catalog with search and filters",
           "Persistent cart and secure checkout",
@@ -101,33 +121,33 @@
         ]
       },
       "docshare": {
-        "subtitle": "Document sharing & accounts",
-        "description": "Document sharing system with full user account management via WordPress and the REST API.",
-        "longDescription": "A document sharing platform built on WordPress with a custom layer using the REST API. The system allows uploading, sharing and managing document access rights, with a complete user account system including registration, profiles and history.",
+        "subtitle": "Project management & documents",
+        "description": "Project management and document sharing system with multi-role management via WordPress and the REST API.",
+        "longDescription": "A project management and document sharing platform built on WordPress with a custom layer using the REST API, developed during an internship at Padem (NGO, Luxembourg). The system includes multi-role management (admin, coordinator, project manager, partner, accountant, consultant), document upload and sharing with fine-grained permissions, and video conferencing and meeting modules.",
         "features": [
           "Document upload and preview",
-          "Sharing with secure links and permissions",
-          "User account and profile management",
+          "Multi-role management (admin, coordinator, project manager, etc.)",
+          "Integrated video conferencing and meeting modules",
           "Access and download history"
         ],
         "challenges": [
           "Extending WordPress beyond its classic blog/CMS usage",
           "Securing file upload and sharing",
-          "Fine-grained per-document permissions management"
+          "Multi-role management with hierarchical permissions"
         ]
       },
       "ever-prisoners": {
-        "subtitle": "Narrative universe",
-        "description": "Transmedia narrative universe (game, novel, board game) with detailed world-building, puzzles and zone-specific dialogues.",
-        "longDescription": "Ever Prisoners is a transmedia narrative universe spanning multiple formats: video game, novel and board game. The project features detailed world-building with a rich story, narrative-integrated puzzles and a zone-based dialogue system. Each format offers a unique perspective on the same universe.",
+        "subtitle": "Transmedia narrative universe",
+        "description": "Narrative universe of 48 Prison-Kingdoms organized around 7 Pillars of Captivity, spanning video game, novel and board game.",
+        "longDescription": "Ever Prisoners is a transmedia narrative universe consisting of 48 interconnected Prison-Kingdoms organized by 7 Pillars of Captivity (Chronos, Polis, Logos, Soma, Ananke, Maya, Topos). The project features a detailed universe bible, multi-layered world-building, narrative-integrated puzzles and a branching dialogue system.",
         "features": [
-          "World-building with lore, factions and characters",
+          "Universe bible with 7 Pillars and 48 Prison-Kingdoms",
           "Contextual zone-based puzzle system",
           "Branching dialogues with consequences",
           "Transmedia adaptation (game, novel, board game)"
         ],
         "challenges": [
-          "Narrative consistency across very different formats",
+          "Narrative consistency across 48 interconnected Prison-Kingdoms",
           "Designing puzzles that naturally fit the story",
           "Balancing exploratory freedom and guided progression"
         ]
@@ -141,6 +161,7 @@
     "about": "About the project",
     "features": "Key features",
     "challenges": "Technical challenges",
+    "code_snippets": "Code snippets",
     "view_project": "View project",
     "source_code": "Source code",
     "not_found": "Project not found",

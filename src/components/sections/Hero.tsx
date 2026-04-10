@@ -113,7 +113,7 @@ export default function Hero() {
                 {/* Mini stats */}
                 <div className="w-full grid grid-cols-2 gap-3">
                   {[
-                    { label: t('hero.stat_projects'), target: 6, suffix: '+' },
+                    { label: t('hero.stat_projects'), target: 7, suffix: '+' },
                     { label: t('hero.stat_years'), target: 4, suffix: '+' },
                     { label: t('hero.stat_stack'), target: 10, suffix: '+' },
                     { label: t('hero.stat_languages'), text: 'FR/EN' },

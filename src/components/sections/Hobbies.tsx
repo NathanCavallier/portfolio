@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { hobbies } from '@/data/portfolio'
+import { hobbies } from '@/data/hobbies'
 import FadeUp from '@/components/ui/FadeUp'
 
 export default function Hobbies() {
