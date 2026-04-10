@@ -6,7 +6,11 @@ export default function LanguageSwitcher() {
   const { i18n } = useTranslation()
   const current = i18n.language?.startsWith('fr') ? 'fr' : 'en'
 
-  const toggle = () => i18n.changeLanguage(current === 'fr' ? 'en' : 'fr')
+  const toggle = () => {
+    const next = current === 'fr' ? 'en' : 'fr'
+    i18n.changeLanguage(next)
+    localStorage.setItem('portfolio-lang', next)
+  }
 
   return (
     <button

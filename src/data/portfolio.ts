@@ -12,7 +12,7 @@ export const profile = {
   phone: '+33 7 53 61 24 71',
   linkedin: 'https://www.linkedin.com/in/nathan-imogo',
   github: 'https://github.com/nathan-imogo',
-  seeking: ['Stage — Juin à Août 2026 (10 semaines)', 'Alternance — Septembre 2026 (4j/1j)'],
+  seeking: ['Stage — du 15 Juin au 7 Août 2026 (10 semaines)', 'Alternance — Septembre 2026 (2 semaines/1 semaine ou 4j/1j)'],
 }
 
 export const about = {
@@ -20,12 +20,12 @@ export const about = {
 }
 
 export const hobbies = [
-  { icon: FaBook, label: 'Manga & Anime', description: 'Naruto, One Piece, Attack on Titan — l\'art du storytelling japonais m\'inspire dans mes projets créatifs.', image: '/about/anime-manga.png' },
-  { icon: FaMusic, label: 'Musique classique', description: 'Chopin, Debussy, Einaudi — la musique classique m\'accompagne pendant mes sessions de code.', image: '/about/musique-classique.png' },
+  { icon: FaBook, label: 'Manga & Anime', description: 'Naruto, One Piece, Attack on Titan : l\'art du storytelling japonais m\'inspire dans mes projets créatifs.', image: '/about/anime-manga.png' },
+  { icon: FaMusic, label: 'Musique classique', description: 'Handel, Mozart, Bach, Beethoven : la musique classique m\'accompagne pendant mes sessions de code.', image: '/about/musique-classique.png' },
   { icon: FaCoffee, label: 'Cafés à Metz', description: 'Explorer les cafés messins, laptop en main, à la recherche du meilleur espresso pour coder.', image: '/about/cafe.png' },
-  { icon: FaBinoculars, label: 'Astronomie', description: 'Fasciné par l\'infiniment grand — observer les étoiles remet le code en perspective.', image: '/about/astronomie.png' },
-  { icon: FaGamepad, label: 'Game Design', description: 'Créateur d\'univers narratifs transmédia — Ever Prisoners combine jeu, roman et jeu de plateau.', image: '/about/game-design.png' },
-  { icon: FaRobot, label: 'Intelligence Artificielle', description: 'Explorer les frontières de l\'IA — de GPT aux modèles embarqués, l\'avenir se construit maintenant.', image: '/about/inytelligence-artificielle.png' },
+  { icon: FaBinoculars, label: 'Astronomie', description: 'Fasciné par l\'infiniment grand : observer les étoiles remet le code en perspective.', image: '/about/astronomie.png' },
+  { icon: FaGamepad, label: 'Game Design', description: 'Créateur d\'univers narratifs transmédia, Ever Prisoners combine jeu, roman et jeu de plateau.', image: '/about/game-design.png' },
+  { icon: FaRobot, label: 'Intelligence Artificielle', description: 'Explorer les frontières de l\'IA, des modèles de GPT aux modèles embarqués, l\'avenir se construit maintenant.', image: '/about/intelligence-artificielle.png' },
 ]
 
 export const skills = {
@@ -186,7 +186,7 @@ export const experiences = [
       'Participation au développement d\'outils internes',
       'Tests et documentation technique',
     ],
-    stack: ['C', 'Python', 'Outils internes'],
+    stack: ['C#', '.NET', 'Outils internes'],
     result: 'Première expérience formatrice en environnement industriel.',
   },
 ]

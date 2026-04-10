@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { profile } from '@/data/portfolio'
 import AnimatedCounter from '@/components/ui/AnimatedCounter'
+import { FaCode, FaDownload, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa'
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -64,12 +65,14 @@ export default function Hero() {
                 href="#projets"
                 className="px-6 py-3 bg-accent text-bg font-display font-bold rounded-xl hover:bg-accent/90 transition-colors text-sm shadow-lg shadow-accent/20"
               >
+                <FaCode className="inline mr-1" />
                 {t('hero.cta_projects')}
               </a>
               <a
                 href="#contact"
                 className="px-6 py-3 border border-border/50 text-foreground font-display font-medium rounded-xl hover:border-accent/50 hover:bg-accent/5 transition-all text-sm"
               >
+                <FaEnvelope className="inline mr-1" />
                 {t('hero.cta_contact')}
               </a>
               <a
@@ -78,6 +81,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className="px-6 py-3 border border-gold/40 text-gold font-display font-medium rounded-xl hover:bg-gold/10 transition-all text-sm"
               >
+                <FaDownload className="inline mr-1" />
                 {t('hero.cta_cv')}
               </a>
             </motion.div>
@@ -89,21 +93,21 @@ export default function Hero() {
               <div className="absolute inset-0 glass rounded-3xl border border-accent/20 glow-accent" />
 
               <div className="relative h-full flex flex-col items-center justify-center gap-6 p-8">
-                {/* Avatar placeholder */}
-                {<div className="w-24 h-24 rounded-full border-2 border-accent/40 bg-accent/10 flex items-center justify-center overflow-hidden">
+                {/* Avatar */}
+                <div className="w-24 h-24 rounded-full border-2 border-accent/40 bg-accent/10 flex items-center justify-center overflow-hidden">
                   <Image
                     src="/photo.jpg"
                     alt="Nathan Imogo"
                     width={96}
-                    height={96}
+                    height={196}
                     className="object-cover w-full h-full"
                     priority
                   />
-                </div>}
+                </div>
 
                 <div className="text-center space-y-1">
-                  <p className="font-display font-bold text-foreground text-lg">Nathan Imogo</p>
-                  <p className="text-muted text-sm font-mono">Full-Stack Developer</p>
+                  <p className="font-display font-bold text-foreground text-lg">{profile.name}</p>
+                  <p className="text-muted text-sm font-mono">{t('hero.role')}</p>
                 </div>
 
                 {/* Mini stats */}
@@ -125,7 +129,7 @@ export default function Hero() {
 
                 {/* Location */}
                 <div className="flex items-center gap-1.5 text-muted text-xs font-mono">
-                  <span>📍</span>
+                  <FaMapMarkerAlt className="text-accent" />
                   <span>{profile.location}</span>
                 </div>
               </div>

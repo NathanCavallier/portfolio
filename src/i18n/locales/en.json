@@ -14,24 +14,24 @@
     "tagline": "I build web, mobile and AI applications — from idea to deployment.",
     "cta_projects": "View my projects",
     "cta_contact": "Get in touch",
-    "cta_cv": "↓ Resume",
+    "cta_cv": "Resume",
     "stat_projects": "Projects",
     "stat_years": "Yrs coding",
     "stat_stack": "Stack",
     "stat_languages": "Languages",
     "seeking_stage_label": "Seeking Internship",
     "seeking_alt_label": "Seeking Work-study",
-    "seeking_stage": "Internship — June to August 2026 (10 weeks)",
-    "seeking_alt": "Work-study — September 2026 (4d/1d)"
+    "seeking_stage": "Internship — June 15 to August 07 2026 (10 weeks)",
+    "seeking_alt": "Work-study — September 2026 (2w/1w or 4d/1d)"
   },
   "projects": {
     "section_label": "// Projects",
     "title": "My",
     "title_accent": "Projects",
     "description": "Web, mobile and AI applications crafted with care — from prototype to production.",
-    "view": "View project →",
+    "view": "View project",
     "show_all": "View all projects ({{count}})",
-    "reduce": "← Show less",
+    "reduce": "Show less",
     "status_active": "In progress",
     "status_done": "Completed",
     "items": {
@@ -112,8 +112,8 @@
     "location_label": "Location",
     "linkedin_label": "LinkedIn",
     "cv_title": "Download my CVs",
-    "cv_stage": "↓ Internship Resume (Jun–Aug 2026)",
-    "cv_alt": "↓ Work-study Resume (Sep. 2026)",
+    "cv_stage": "Internship Resume (Jun–Aug 2026)",
+    "cv_alt": "Work-study Resume (Sep. 2026)",
     "form_name": "Name",
     "form_email": "Email",
     "form_subject": "Subject",
@@ -124,7 +124,7 @@
     "form_message_ph": "Describe your offer or project...",
     "form_submit": "Send message",
     "form_sending": "Sending...",
-    "form_success": "✓ Message sent successfully!",
-    "form_error": "✗ An error occurred. Please try again."
+    "form_success": "Message sent successfully!",
+    "form_error": "An error occurred. Please try again."
   }
 }
