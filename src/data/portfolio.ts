@@ -44,11 +44,26 @@ export const projects = [
     subtitle: 'Super-application sociale',
     description:
       'Application web, mobile et desktop inspirée des mangas, pensée comme alternative à WhatsApp avec intégration AR/VR. Accompagnée par le Pôle Entrepreneuriat Étudiant de Lorraine (PeeL).',
+    longDescription:
+      'ImuChat est une super-application sociale inspirée de l\'esthétique manga et anime. Le projet vise à créer une alternative originale aux messageries traditionnelles en intégrant des fonctionnalités immersives comme la réalité augmentée et les avatars animés. Développée dans le cadre du PeeL (Pôle Entrepreneuriat Étudiant de Lorraine), l\'application couvre le web, le mobile et le desktop.',
     stack: ['React Native', 'Next.js', 'Node.js', 'Firebase', 'TypeScript'],
     status: 'En cours',
     link: 'https://imuchat.app',
+    github: null,
     featured: true,
     color: '#6ee7f7',
+    challenges: [
+      'Synchronisation temps réel multi-plateforme (web, mobile, desktop)',
+      'Gestion du state partagé entre React Native et Next.js',
+      'Intégration d\'animations manga fluides sans impact sur les performances',
+    ],
+    features: [
+      'Messagerie temps réel avec Firebase Realtime',
+      'Notifications push cross-platform',
+      'Thémes et avatars personnalisables style manga',
+      'Architecture monorepo pour partage de code',
+    ],
+    year: '2025-2026',
   },
   {
     id: 'alice',
@@ -56,11 +71,26 @@ export const projects = [
     subtitle: 'Assistant IA personnel',
     description:
       'Assistante IA avec animation Live2D, modules de créativité et développement, gestion de réunions, communication et scheduling sur réseaux sociaux.',
+    longDescription:
+      'Alice 3100 est une assistante IA personnelle combinant un avatar Live2D interactif avec des modules spécialisés : créativité (génération de contenu), développement (aide au code), gestion de réunions et scheduling réseaux sociaux. Elle utilise des modèles de langage avancés pour comprendre le contexte et fournir des réponses pertinentes.',
     stack: ['Next.js', 'TypeScript', 'Python', 'IA / LLM', 'Live2D'],
     status: 'En cours',
     link: null,
+    github: null,
     featured: true,
     color: '#a78bfa',
+    challenges: [
+      'Intégration fluide du rendu Live2D avec React',
+      'Orchestration de multiples agents IA spécialisés',
+      'Latence minimale pour une interaction naturelle',
+    ],
+    features: [
+      'Avatar Live2D avec lip-sync et expressions',
+      'Modules créativité, dev et planning',
+      'Mémoire contextuelle entre sessions',
+      'Interface conversationnelle naturelle',
+    ],
+    year: '2025-2026',
   },
   {
     id: 'ticket-manager',
@@ -68,11 +98,26 @@ export const projects = [
     subtitle: 'Application Symfony',
     description:
       'Plateforme de gestion de tickets d\'erreurs avec workflow de validation, tests fonctionnels et gestion des flux utilisateurs.',
+    longDescription:
+      'Application web de gestion de tickets développée avec Symfony, permettant le suivi complet du cycle de vie des bugs : création, assignation, résolution et validation. Le système inclut des workflows de validation multi-étapes et une suite de tests fonctionnels assurant la stabilité.',
     stack: ['Symfony', 'PHP', 'MySQL', 'HTML/CSS'],
     status: 'Terminé',
     link: null,
+    github: null,
     featured: false,
     color: '#f5c842',
+    challenges: [
+      'Conception d\'un workflow de validation multi-étapes robuste',
+      'Gestion des permissions et rôles utilisateurs (RBAC)',
+      'Écriture de tests fonctionnels couvrant tous les scénarios critiques',
+    ],
+    features: [
+      'Dashboard avec métriques et filtres avancés',
+      'Workflow de validation configurable',
+      'Notifications email automatiques',
+      'Export des rapports en CSV',
+    ],
+    year: '2024',
   },
   {
     id: 'ecommerce',
@@ -80,11 +125,26 @@ export const projects = [
     subtitle: 'Web & Mobile',
     description:
       'Site et application e-commerce complète avec vérification des parcours utilisateurs, tests fonctionnels front/back et optimisation de la stabilité.',
+    longDescription:
+      'Plateforme e-commerce complète développée avec Django pour le backend et React/React Native pour le frontend, offrant une expérience d\'achat fluide sur web et mobile. Le projet met l\'accent sur la qualité avec des tests fonctionnels exhaustifs et l\'optimisation des parcours utilisateurs.',
     stack: ['Django', 'React', 'React Native', 'MySQL'],
     status: 'Terminé',
     link: null,
+    github: null,
     featured: false,
     color: '#34d399',
+    challenges: [
+      'Unification de l\'expérience utilisateur entre web et mobile',
+      'Optimisation des performances du panier et du checkout',
+      'Tests de charge et gestion de la concurrence sur le stock',
+    ],
+    features: [
+      'Catalogue produits avec recherche et filtres',
+      'Panier persistant et checkout sécurisé',
+      'Panel admin pour gestion des commandes',
+      'Application mobile native avec React Native',
+    ],
+    year: '2024',
   },
   {
     id: 'docshare',
@@ -92,11 +152,26 @@ export const projects = [
     subtitle: 'Partage & comptes utilisateurs',
     description:
       'Système de partage de documents avec gestion complète des comptes utilisateurs via WordPress et l\'API REST.',
+    longDescription:
+      'Plateforme de partage de documents construite sur WordPress avec une couche personnalisée utilisantl\'API REST. Le système permet l\'upload, le partage et la gestion des droits d\'accès aux documents, avec un système de comptes utilisateurs complet incluant inscription, profils et historique.',
     stack: ['WordPress', 'PHP', 'JavaScript', 'REST API'],
     status: 'Terminé',
     link: null,
+    github: null,
     featured: false,
     color: '#f97316',
+    challenges: [
+      'Extension de WordPress au-delà de son usage classique blog/CMS',
+      'Sécurisation de l\'upload et du partage de fichiers',
+      'Gestion fine des permissions par document',
+    ],
+    features: [
+      'Upload et prévisualisation de documents',
+      'Partage avec liens sécurisés et permissions',
+      'Gestion des comptes et profils utilisateurs',
+      'Historique des accès et téléchargements',
+    ],
+    year: '2023-2024',
   },
   {
     id: 'ever-prisoners',
@@ -104,11 +179,26 @@ export const projects = [
     subtitle: 'Univers narratif',
     description:
       'Univers narratif transmédia (jeu, roman, jeu de plateau) avec world-building détaillé, puzzles et dialogues par zone.',
+    longDescription:
+      'Ever Prisoners est un univers narratif transmédia qui s\'étend sur plusieurs supports : jeu vidéo, roman et jeu de plateau. Le projet comprend un world-building détaillé avec une histoire riche, des puzzles intégrés à la narration et un système de dialogues par zone. Chaque support offre une perspective unique sur le même univers.',
     stack: ['Game Design', 'Écriture', 'Unity'],
     status: 'En cours',
     link: null,
+    github: null,
     featured: false,
     color: '#ec4899',
+    challenges: [
+      'Cohérence narrative à travers des supports très différents',
+      'Conception de puzzles qui s\'intègrent naturellement à l\'histoire',
+      'Équilibrage entre liberté exploratoire et progression guidée',
+    ],
+    features: [
+      'World-building avec lore, factions et personnages',
+      'Système de puzzles contextuels par zone',
+      'Dialogues ramifiés avec conséquences',
+      'Adaptation transmédia (jeu, roman, plateau)',
+    ],
+    year: '2024-2026',
   },
 ]
 

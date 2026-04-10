@@ -30,6 +30,7 @@
     "title_accent": "Projects",
     "description": "Web, mobile and AI applications crafted with care — from prototype to production.",
     "view": "View project",
+    "view_details": "View details →",
     "show_all": "View all projects ({{count}})",
     "reduce": "Show less",
     "status_active": "In progress",
@@ -37,29 +38,113 @@
     "items": {
       "imuchat": {
         "subtitle": "Social super-app",
-        "description": "Web, mobile and desktop application inspired by manga, designed as a WhatsApp alternative with AR/VR integration. Supported by the Student Entrepreneurship Pole of Lorraine (PeeL)."
+        "description": "Web, mobile and desktop application inspired by manga, designed as a WhatsApp alternative with AR/VR integration. Supported by the Student Entrepreneurship Pole of Lorraine (PeeL).",
+        "longDescription": "ImuChat is a social super-app inspired by manga and anime aesthetics. The project aims to create an original alternative to traditional messaging apps by integrating immersive features like augmented reality and animated avatars. Developed within the PeeL (Student Entrepreneurship Pole of Lorraine), the application covers web, mobile and desktop.",
+        "features": [
+          "Real-time messaging with Firebase Realtime",
+          "Cross-platform push notifications",
+          "Customizable manga-style themes and avatars",
+          "Monorepo architecture for code sharing"
+        ],
+        "challenges": [
+          "Real-time synchronization across platforms (web, mobile, desktop)",
+          "Shared state management between React Native and Next.js",
+          "Smooth manga animations without performance impact"
+        ]
       },
       "alice": {
         "subtitle": "Personal AI assistant",
-        "description": "AI assistant with Live2D animation, creativity and development modules, meeting management, communication and social media scheduling."
+        "description": "AI assistant with Live2D animation, creativity and development modules, meeting management, communication and social media scheduling.",
+        "longDescription": "Alice 3100 is a personal AI assistant combining an interactive Live2D avatar with specialized modules: creativity (content generation), development (code assistance), meeting management and social media scheduling. It uses advanced language models to understand context and provide relevant answers.",
+        "features": [
+          "Live2D avatar with lip-sync and expressions",
+          "Creativity, dev and planning modules",
+          "Contextual memory across sessions",
+          "Natural conversational interface"
+        ],
+        "challenges": [
+          "Smooth Live2D rendering integration with React",
+          "Orchestration of multiple specialized AI agents",
+          "Minimal latency for natural interaction"
+        ]
       },
       "ticket-manager": {
         "subtitle": "Symfony application",
-        "description": "Error ticket management platform with validation workflow, functional testing and user flow management."
+        "description": "Error ticket management platform with validation workflow, functional testing and user flow management.",
+        "longDescription": "A ticket management web application built with Symfony, enabling full bug lifecycle tracking: creation, assignment, resolution and validation. The system includes multi-step validation workflows and a functional test suite ensuring stability.",
+        "features": [
+          "Dashboard with metrics and advanced filters",
+          "Configurable validation workflow",
+          "Automatic email notifications",
+          "Report export to CSV"
+        ],
+        "challenges": [
+          "Designing a robust multi-step validation workflow",
+          "User permissions and roles management (RBAC)",
+          "Writing functional tests covering all critical scenarios"
+        ]
       },
       "ecommerce": {
         "subtitle": "Web & Mobile",
-        "description": "Complete e-commerce website and application with user journey testing, front/back functional tests and stability optimization."
+        "description": "Complete e-commerce website and application with user journey testing, front/back functional tests and stability optimization.",
+        "longDescription": "A complete e-commerce platform built with Django for the backend and React/React Native for the frontend, delivering a seamless shopping experience on web and mobile. The project emphasizes quality with exhaustive functional tests and user journey optimization.",
+        "features": [
+          "Product catalog with search and filters",
+          "Persistent cart and secure checkout",
+          "Admin panel for order management",
+          "Native mobile app with React Native"
+        ],
+        "challenges": [
+          "Unifying user experience between web and mobile",
+          "Cart and checkout performance optimization",
+          "Load testing and stock concurrency management"
+        ]
       },
       "docshare": {
         "subtitle": "Document sharing & accounts",
-        "description": "Document sharing system with full user account management via WordPress and the REST API."
+        "description": "Document sharing system with full user account management via WordPress and the REST API.",
+        "longDescription": "A document sharing platform built on WordPress with a custom layer using the REST API. The system allows uploading, sharing and managing document access rights, with a complete user account system including registration, profiles and history.",
+        "features": [
+          "Document upload and preview",
+          "Sharing with secure links and permissions",
+          "User account and profile management",
+          "Access and download history"
+        ],
+        "challenges": [
+          "Extending WordPress beyond its classic blog/CMS usage",
+          "Securing file upload and sharing",
+          "Fine-grained per-document permissions management"
+        ]
       },
       "ever-prisoners": {
         "subtitle": "Narrative universe",
-        "description": "Transmedia narrative universe (game, novel, board game) with detailed world-building, puzzles and zone-specific dialogues."
+        "description": "Transmedia narrative universe (game, novel, board game) with detailed world-building, puzzles and zone-specific dialogues.",
+        "longDescription": "Ever Prisoners is a transmedia narrative universe spanning multiple formats: video game, novel and board game. The project features detailed world-building with a rich story, narrative-integrated puzzles and a zone-based dialogue system. Each format offers a unique perspective on the same universe.",
+        "features": [
+          "World-building with lore, factions and characters",
+          "Contextual zone-based puzzle system",
+          "Branching dialogues with consequences",
+          "Transmedia adaptation (game, novel, board game)"
+        ],
+        "challenges": [
+          "Narrative consistency across very different formats",
+          "Designing puzzles that naturally fit the story",
+          "Balancing exploratory freedom and guided progression"
+        ]
       }
-    }
+    },
+    "not_found": "Project not found",
+    "back_to_projects": "Back to projects"
+  },
+  "project_detail": {
+    "back": "Back to projects",
+    "about": "About the project",
+    "features": "Key features",
+    "challenges": "Technical challenges",
+    "view_project": "View project",
+    "source_code": "Source code",
+    "not_found": "Project not found",
+    "back_link": "← Back to projects"
   },
   "skills": {
     "section_label": "// Expertise",

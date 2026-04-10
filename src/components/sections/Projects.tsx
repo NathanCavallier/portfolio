@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { projects } from '@/data/portfolio'
 import FadeUp from '@/components/ui/FadeUp'
+import Link from 'next/link'
 
 export default function Projects() {
   const { t } = useTranslation()
@@ -82,16 +83,12 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-display font-medium text-accent hover:underline mt-2"
-                    >
-                      {t('projects.view')}
-                    </a>
-                  )}
+                  <Link
+                    href={`/projets/${project.id}`}
+                    className="inline-flex items-center gap-2 text-sm font-display font-medium text-accent hover:underline mt-2"
+                  >
+                    {t('projects.view_details', { defaultValue: 'Voir le détail →' })}
+                  </Link>
                 </div>
               </motion.div>
             ))}
@@ -122,13 +119,19 @@ export default function Projects() {
                 <p className="text-muted text-xs leading-relaxed mb-4 line-clamp-3">
                   {t(`projects.items.${project.id}.description`, { defaultValue: project.description })}
                 </p>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1.5 mb-4">
                   {project.stack.slice(0, 3).map((tech) => (
                     <span key={tech} className="text-xs font-mono px-2 py-0.5 rounded-full border border-border/40 text-muted">
                       {tech}
                     </span>
                   ))}
                 </div>
+                <Link
+                  href={`/projets/${project.id}`}
+                  className="text-xs font-display font-medium text-accent hover:underline"
+                >
+                  {t('projects.view_details', { defaultValue: 'Voir le détail →' })}
+                </Link>
               </motion.div>
             ))}
           </div>
