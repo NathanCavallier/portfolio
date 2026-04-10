@@ -1,0 +1,112 @@
+{
+  "nav": {
+    "projects": "Projets",
+    "skills": "Compétences",
+    "journey": "Parcours",
+    "contact": "Contact",
+    "cta": "Me contacter"
+  },
+  "hero": {
+    "badge": "Disponible — Stage & Alternance 2026",
+    "role": "Développeur Full-Stack",
+    "tagline": "Je conçois des applications web, mobiles et IA — de l'idée au déploiement.",
+    "cta_projects": "Voir mes projets",
+    "cta_contact": "Me contacter",
+    "cta_cv": "CV Stage",
+    "stat_projects": "Projets",
+    "stat_years": "Ans de dev",
+    "stat_stack": "Stack",
+    "stat_languages": "Langues",
+    "seeking_stage_label": "Recherche de Stage",
+    "seeking_alt_label": "Recherche d'Alternance",
+    "seeking_stage": "Stage — Juin à Août 2026 (10 semaines)",
+    "seeking_alt": "Alternance — Septembre 2026 (4j/1j)"
+  },
+  "projects": {
+    "section_label": "// Réalisations",
+    "title": "Mes",
+    "title_accent": "Projets",
+    "description": "Des applications web, mobiles et IA conçues avec soin — du prototype au produit déployé.",
+    "view": "Voir le projet →",
+    "show_all": "Voir tous les projets ({{count}})",
+    "reduce": "Réduire",
+    "status_active": "En cours",
+    "status_done": "Terminé",
+    "items": {
+      "imuchat": {
+        "subtitle": "Super-application sociale",
+        "description": "Application web, mobile et desktop inspirée des mangas, pensée comme alternative à WhatsApp avec intégration AR/VR. Accompagnée par le Pôle Entrepreneuriat Étudiant de Lorraine (PeeL)."
+      },
+      "alice": {
+        "subtitle": "Assistant IA personnel",
+        "description": "Assistante IA avec animation Live2D, modules de créativité et développement, gestion de réunions, communication et scheduling sur réseaux sociaux."
+      },
+      "ticket-manager": {
+        "subtitle": "Application Symfony",
+        "description": "Plateforme de gestion de tickets d'erreurs avec workflow de validation, tests fonctionnels et gestion des flux utilisateurs."
+      },
+      "ecommerce": {
+        "subtitle": "Web & Mobile",
+        "description": "Site et application e-commerce complète avec vérification des parcours utilisateurs, tests fonctionnels front/back et optimisation de la stabilité."
+      },
+      "docshare": {
+        "subtitle": "Partage & comptes utilisateurs",
+        "description": "Système de partage de documents avec gestion complète des comptes utilisateurs via WordPress et l'API REST."
+      },
+      "ever-prisoners": {
+        "subtitle": "Univers narratif",
+        "description": "Univers narratif transmédia (jeu, roman, jeu de plateau) avec world-building détaillé, puzzles et dialogues par zone."
+      }
+    }
+  },
+  "skills": {
+    "section_label": "// Expertise",
+    "title": "Compétences",
+    "title_accent": "Techniques",
+    "cat_frontend": "Frontend",
+    "cat_backend": "Backend",
+    "cat_mobile": "Mobile",
+    "cat_data": "Data & DevOps",
+    "cat_tools": "Logiciels & Outils"
+  },
+  "journey": {
+    "section_label": "// Historique",
+    "title": "Mon",
+    "title_accent": "Parcours",
+    "experiences": "Expériences",
+    "education": "Formations",
+    "availability_label": "Disponibilité",
+    "availability_stage": "Stage — Juin à Août 2026",
+    "availability_alt": "Alternance — Septembre 2026",
+    "availability_rhythm": "Rythme d'alternance : 4 jours entreprise / 1 jour formation",
+    "type_projet": "Projet",
+    "type_pro": "Professionnel",
+    "type_stage": "Stage",
+    "type_alternance": "Alternance"
+  },
+  "contact": {
+    "section_label": "// Parlons",
+    "title": "Prendre",
+    "title_accent": "Contact",
+    "description": "Vous cherchez un développeur passionné pour un stage ou une alternance ? Écrivez-moi.",
+    "email_label": "Email",
+    "phone_label": "Téléphone",
+    "location_label": "Localisation",
+    "linkedin_label": "LinkedIn",
+    "cv_title": "Télécharger mes CVs",
+    "cv_stage": "↓ CV Stage (Juin–Août 2026)",
+    "cv_alt": "↓ CV Alternance (Sept. 2026)",
+    "form_name": "Nom",
+    "form_email": "Email",
+    "form_subject": "Sujet",
+    "form_message": "Message",
+    "form_name_ph": "Votre nom",
+    "form_email_ph": "votre@email.com",
+    "form_subject_ph": "Proposition de stage / alternance...",
+    "form_message_ph": "Décrivez votre offre ou votre projet...",
+    "form_submit": "Envoyer le message",
+    "form_sending": "Envoi...",
+    "form_success": "Message envoyé avec succès !",
+    "form_error": "Une erreur est survenue. Réessayez."
+  }
+}

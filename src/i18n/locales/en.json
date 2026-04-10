@@ -1,0 +1,112 @@
+{
+  "nav": {
+    "projects": "Projects",
+    "skills": "Skills",
+    "journey": "Journey",
+    "contact": "Contact",
+    "cta": "Get in touch"
+  },
+  "hero": {
+    "badge": "Available — Internship & Work-study 2026",
+    "role": "Full-Stack Developer",
+    "tagline": "I build web, mobile and AI applications — from idea to deployment.",
+    "cta_projects": "View my projects",
+    "cta_contact": "Get in touch",
+    "cta_cv": "↓ Resume",
+    "stat_projects": "Projects",
+    "stat_years": "Yrs coding",
+    "stat_stack": "Stack",
+    "stat_languages": "Languages",
+    "seeking_stage_label": "Seeking Internship",
+    "seeking_alt_label": "Seeking Work-study",
+    "seeking_stage": "Internship — June to August 2026 (10 weeks)",
+    "seeking_alt": "Work-study — September 2026 (4d/1d)"
+  },
+  "projects": {
+    "section_label": "// Projects",
+    "title": "My",
+    "title_accent": "Projects",
+    "description": "Web, mobile and AI applications crafted with care — from prototype to production.",
+    "view": "View project →",
+    "show_all": "View all projects ({{count}})",
+    "reduce": "← Show less",
+    "status_active": "In progress",
+    "status_done": "Completed",
+    "items": {
+      "imuchat": {
+        "subtitle": "Social super-app",
+        "description": "Web, mobile and desktop application inspired by manga, designed as a WhatsApp alternative with AR/VR integration. Supported by the Student Entrepreneurship Pole of Lorraine (PeeL)."
+      },
+      "alice": {
+        "subtitle": "Personal AI assistant",
+        "description": "AI assistant with Live2D animation, creativity and development modules, meeting management, communication and social media scheduling."
+      },
+      "ticket-manager": {
+        "subtitle": "Symfony application",
+        "description": "Error ticket management platform with validation workflow, functional testing and user flow management."
+      },
+      "ecommerce": {
+        "subtitle": "Web & Mobile",
+        "description": "Complete e-commerce website and application with user journey testing, front/back functional tests and stability optimization."
+      },
+      "docshare": {
+        "subtitle": "Document sharing & accounts",
+        "description": "Document sharing system with full user account management via WordPress and the REST API."
+      },
+      "ever-prisoners": {
+        "subtitle": "Narrative universe",
+        "description": "Transmedia narrative universe (game, novel, board game) with detailed world-building, puzzles and zone-specific dialogues."
+      }
+    }
+  },
+  "skills": {
+    "section_label": "// Expertise",
+    "title": "Technical",
+    "title_accent": "Skills",
+    "cat_frontend": "Frontend",
+    "cat_backend": "Backend",
+    "cat_mobile": "Mobile",
+    "cat_data": "Data & DevOps",
+    "cat_tools": "Software & Tools"
+  },
+  "journey": {
+    "section_label": "// History",
+    "title": "My",
+    "title_accent": "Journey",
+    "experiences": "Experience",
+    "education": "Education",
+    "availability_label": "Availability",
+    "availability_stage": "Internship — June to August 2026",
+    "availability_alt": "Work-study — September 2026",
+    "availability_rhythm": "Work-study schedule: 4 days company / 1 day school",
+    "type_projet": "Project",
+    "type_pro": "Professional",
+    "type_stage": "Internship",
+    "type_alternance": "Work-study"
+  },
+  "contact": {
+    "section_label": "// Let's talk",
+    "title": "Get in",
+    "title_accent": "Touch",
+    "description": "Looking for a passionate developer for an internship or work-study? Write to me.",
+    "email_label": "Email",
+    "phone_label": "Phone",
+    "location_label": "Location",
+    "linkedin_label": "LinkedIn",
+    "cv_title": "Download my CVs",
+    "cv_stage": "↓ Internship Resume (Jun–Aug 2026)",
+    "cv_alt": "↓ Work-study Resume (Sep. 2026)",
+    "form_name": "Name",
+    "form_email": "Email",
+    "form_subject": "Subject",
+    "form_message": "Message",
+    "form_name_ph": "Your name",
+    "form_email_ph": "your@email.com",
+    "form_subject_ph": "Internship / work-study proposal...",
+    "form_message_ph": "Describe your offer or project...",
+    "form_submit": "Send message",
+    "form_sending": "Sending...",
+    "form_success": "✓ Message sent successfully!",
+    "form_error": "✗ An error occurred. Please try again."
+  }
+}

@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Messages de contact — écriture publique, lecture admin uniquement
+    match /messages/{messageId} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'subject', 'message'])
+        && request.resource.data.name is string
+        && request.resource.data.email is string
+        && request.resource.data.message.size() <= 2000;
+      allow read, update, delete: if false; // à sécuriser avec Firebase Auth admin
+    }
+
+    // Projets — lecture publique, écriture admin uniquement
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if false; // à sécuriser avec Firebase Auth admin
+    }
+  }
+}

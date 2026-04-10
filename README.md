@@ -164,6 +164,3 @@ Puis dans votre registrar DNS → CNAME `portfolio` → `cname.vercel-dns.com`
 ---
 
 Fait avec ❤️ · Nathan Imogo · Metz, France
-# portfolio
-# portfolio
-# portfolio
