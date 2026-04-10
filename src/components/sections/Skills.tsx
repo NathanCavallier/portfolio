@@ -4,20 +4,22 @@ import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { skills } from '@/data/portfolio'
 import FadeUp from '@/components/ui/FadeUp'
+// imports icones pour les catégories de skills
+import { FaCode, FaDatabase, FaMobileAlt, FaServer } from 'react-icons/fa'
 
 export default function Skills() {
   const { t } = useTranslation()
 
   const categories = [
-    { labelKey: 'skills.cat_frontend', key: 'frontend' as const, icon: '⬡', color: 'text-accent' },
-    { labelKey: 'skills.cat_backend', key: 'backend' as const, icon: '⬡', color: 'text-purple-400' },
-    { labelKey: 'skills.cat_mobile', key: 'mobile' as const, icon: '⬡', color: 'text-emerald-400' },
-    { labelKey: 'skills.cat_data', key: 'data' as const, icon: '⬡', color: 'text-orange-400' },
+    { labelKey: 'skills.cat_frontend', key: 'frontend' as const, icon: <FaCode />, color: 'text-accent' },
+    { labelKey: 'skills.cat_backend', key: 'backend' as const, icon: <FaServer />, color: 'text-purple-400' },
+    { labelKey: 'skills.cat_mobile', key: 'mobile' as const, icon: <FaMobileAlt />, color: 'text-emerald-400' },
+    { labelKey: 'skills.cat_data', key: 'data' as const, icon: <FaDatabase />, color: 'text-orange-400' },
   ]
 
   return (
     <section id="competences" className="py-24 relative bg-bg-card/30">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-6 flex-row"> {/* Alligner horizontalement les icones et les textes */}
         <FadeUp className="mb-16 space-y-3">
           <p className="text-muted font-mono text-sm uppercase tracking-widest">{t('skills.section_label')}</p>
           <h2 className="font-display text-4xl md:text-5xl font-extrabold text-foreground">

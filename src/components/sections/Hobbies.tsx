@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { hobbies } from '@/data/portfolio'
@@ -27,11 +28,26 @@ export default function Hobbies() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="group p-6 rounded-2xl border border-border/50 bg-bg-card hover:border-accent/30 transition-all duration-300"
+              className="group relative overflow-hidden rounded-2xl border border-border/50 hover:border-accent/30 transition-all duration-300 h-64"
             >
-              <hobby.icon className="text-3xl block mb-3 text-accent" />
-              <h3 className="font-display font-bold text-foreground text-lg mb-2">{hobby.label}</h3>
-              <p className="text-sm text-muted leading-relaxed">{hobby.description}</p>
+              {/* Background image */}
+              <Image
+                src={hobby.image}
+                alt={hobby.label}
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
+
+              {/* Gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+
+              {/* Content */}
+              <div className="relative z-10 flex flex-col justify-end h-full p-6">
+                <hobby.icon className="text-2xl mb-2 text-accent drop-shadow-lg" />
+                <h3 className="font-display font-bold text-white text-lg mb-1 drop-shadow-md">{hobby.label}</h3>
+                <p className="text-sm text-white/80 leading-relaxed drop-shadow-sm">{hobby.description}</p>
+              </div>
             </motion.div>
           ))}
         </div>

@@ -89,9 +89,9 @@ export default function Hero() {
 
               <div className="relative h-full flex flex-col items-center justify-center gap-6 p-8">
                 {/* Avatar placeholder */}
-                <div className="w-24 h-24 rounded-full border-2 border-accent/40 bg-accent/10 flex items-center justify-center overflow-hidden">
+                {<div className="w-24 h-24 rounded-full border-2 border-accent/40 bg-accent/10 flex items-center justify-center overflow-hidden">
                   <span className="font-display text-3xl font-bold gradient-text">NI</span>
-                </div>
+                </div>}
 
                 <div className="text-center space-y-1">
                   <p className="font-display font-bold text-foreground text-lg">Nathan Imogo</p>

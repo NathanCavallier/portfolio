@@ -20,19 +20,19 @@ export const about = {
 }
 
 export const hobbies = [
-  { icon: FaBook, label: 'Manga & Anime', description: 'Naruto, One Piece, Attack on Titan — l\'art du storytelling japonais m\'inspire dans mes projets créatifs.' },
-  { icon: FaMusic, label: 'Musique classique', description: 'Chopin, Debussy, Einaudi — la musique classique m\'accompagne pendant mes sessions de code.' },
-  { icon: FaCoffee, label: 'Cafés à Metz', description: 'Explorer les cafés messins, laptop en main, à la recherche du meilleur espresso pour coder.' },
-  { icon: FaBinoculars, label: 'Astronomie', description: 'Fasciné par l\'infiniment grand — observer les étoiles remet le code en perspective.' },
-  { icon: FaGamepad, label: 'Game Design', description: 'Créateur d\'univers narratifs transmédia — Ever Prisoners combine jeu, roman et jeu de plateau.' },
-  { icon: FaRobot, label: 'Intelligence Artificielle', description: 'Explorer les frontières de l\'IA — de GPT aux modèles embarqués, l\'avenir se construit maintenant.' },
+  { icon: FaBook, label: 'Manga & Anime', description: 'Naruto, One Piece, Attack on Titan — l\'art du storytelling japonais m\'inspire dans mes projets créatifs.', image: '/about/anime-manga.png' },
+  { icon: FaMusic, label: 'Musique classique', description: 'Chopin, Debussy, Einaudi — la musique classique m\'accompagne pendant mes sessions de code.', image: '/about/musique-classique.png' },
+  { icon: FaCoffee, label: 'Cafés à Metz', description: 'Explorer les cafés messins, laptop en main, à la recherche du meilleur espresso pour coder.', image: '/about/cafe.png' },
+  { icon: FaBinoculars, label: 'Astronomie', description: 'Fasciné par l\'infiniment grand — observer les étoiles remet le code en perspective.', image: '/about/astronomie.png' },
+  { icon: FaGamepad, label: 'Game Design', description: 'Créateur d\'univers narratifs transmédia — Ever Prisoners combine jeu, roman et jeu de plateau.', image: '/about/game-design.png' },
+  { icon: FaRobot, label: 'Intelligence Artificielle', description: 'Explorer les frontières de l\'IA — de GPT aux modèles embarqués, l\'avenir se construit maintenant.', image: '/about/inytelligence-artificielle.png' },
 ]
 
 export const skills = {
   frontend: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'Vue.js', 'HTML / CSS', 'Tailwind CSS'],
   backend: ['Node.js', '.NET Framework', 'PHP', 'Symfony', 'Django', 'REST API'],
-  mobile: ['React Native', 'Swift / SwiftUI'],
-  data: ['Firebase', 'MySQL', 'SQLite', 'Docker', 'Kubernetes'],
+  mobile: ['React Native', 'Flutter/Dart'],
+  data: ['Firebase', 'MySQL', 'SQLite', 'Docker', 'Git', 'CI/CD'],
   tools: ['Visual Studio', 'VS Code', 'Xcode', 'GitHub', 'Figma'],
   languages: [{ lang: 'Français', level: 'Natif' }, { lang: 'Anglais', level: 'Conversationnel & Technique' }],
 }

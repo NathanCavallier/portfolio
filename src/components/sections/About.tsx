@@ -2,6 +2,7 @@
 
 import { useTranslation } from 'react-i18next'
 import FadeUp from '@/components/ui/FadeUp'
+import { FaMailBulk } from 'react-icons/fa'
 
 export default function About() {
   const { t } = useTranslation()
@@ -23,7 +24,7 @@ export default function About() {
               <div className="absolute top-0 left-8 right-8 h-0.5 bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
 
               <div className="flex items-start gap-4">
-                <span className="text-3xl flex-shrink-0 mt-1">💬</span>
+                <FaMailBulk className="text-3xl flex-shrink-0 mt-1 text-accent" />
                 <div className="space-y-4">
                   <p className="text-foreground text-lg leading-relaxed font-body">
                     {t('about.text')}
