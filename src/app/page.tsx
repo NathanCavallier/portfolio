@@ -1,4 +1,5 @@
 import Navbar from '@/components/Navbar'
+import UnifiedNav from '@/components/UnifiedNav'
 import Hero from '@/components/sections/Hero'
 import About from '@/components/sections/About'
 import Projects from '@/components/sections/Projects'
@@ -15,6 +16,7 @@ export default function Home() {
     <main className="relative">
       <Loader />
       <CustomCursor />
+      <UnifiedNav currentApp="portfolio" />
       <Navbar />
       <Hero />
       <About />
