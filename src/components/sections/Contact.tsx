@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { profile } from '@/data/portfolio'
 import { sendContactMessage } from '@/lib/contact'
@@ -12,6 +12,20 @@ export default function Contact() {
   const { t } = useTranslation()
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const [selectedCV, setSelectedCV] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!selectedCV) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedCV(null)
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [selectedCV])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -72,12 +86,30 @@ export default function Contact() {
             <div className="p-6 rounded-2xl border border-gold/30 bg-gold/5 space-y-3">
               <p className="font-display font-bold text-foreground">{t('contact.cv_title')}</p>
               <div className="flex flex-col gap-2">
-                <a href="/Nathan_CV_Stage_Developpeur.pdf" download className="flex items-center gap-2 text-sm font-mono text-gold hover:text-foreground transition-colors">
-                  {t('contact.cv_stage')}
-                </a>
-                <a href="/Nathan_CV_Alternance_Developpeur.pdf" download className="flex items-center gap-2 text-sm font-mono text-gold hover:text-foreground transition-colors">
-                  {t('contact.cv_alt')}
-                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a href="/Nathan_CV_Stage_Developpeur.pdf" download className="flex items-center gap-2 text-sm font-mono text-gold hover:text-foreground transition-colors">
+                    {t('contact.cv_stage')}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCV('/Nathan_CV_Stage_Developpeur.pdf')}
+                    className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-3 py-2 text-sm font-mono text-gold transition hover:bg-gold/10"
+                  >
+                    Aperçu
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a href="/Nathan_CV_Alternance_Developpeur.pdf" download className="flex items-center gap-2 text-sm font-mono text-gold hover:text-foreground transition-colors">
+                    {t('contact.cv_alt')}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCV('/Nathan_CV_Alternance_Developpeur.pdf')}
+                    className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-3 py-2 text-sm font-mono text-gold transition hover:bg-gold/10"
+                  >
+                    Aperçu
+                  </button>
+                </div>
               </div>
             </div>
           </FadeUp>
@@ -124,6 +156,53 @@ export default function Contact() {
           </FadeUp>
         </div>
       </div>
+      {selectedCV && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setSelectedCV(null)}
+        >
+          <div
+            className="relative w-full max-w-5xl max-h-full overflow-hidden rounded-3xl bg-white dark:bg-gray-950 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedCV(null)}
+              className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow-sm transition hover:bg-white dark:bg-gray-900/90 dark:text-white"
+              aria-label="Fermer"
+            >
+              ✕
+            </button>
+            <iframe
+              src={selectedCV}
+              title="Aperçu du CV"
+              className="h-[80vh] w-full bg-gray-100 dark:bg-gray-900"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-gray-50 dark:bg-gray-900">
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Aperçu du CV</span>
+              <div className="flex items-center gap-2">
+                <a
+                  href={selectedCV}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-300 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200"
+                >
+                  Ouvrir dans un nouvel onglet
+                </a>
+                <a
+                  href={selectedCV}
+                  download
+                  className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-300 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200"
+                >
+                  Télécharger
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

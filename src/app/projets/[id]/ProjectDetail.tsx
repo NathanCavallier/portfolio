@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FaArrowLeft, FaExternalLinkAlt, FaCalendarAlt, FaCheckCircle, FaClock, FaCode } from 'react-icons/fa'
 import type { CodeSnippet } from '@/data/portfolio'
@@ -23,6 +24,7 @@ interface Project {
   features: string[]
   year: string
   codeSnippets?: CodeSnippet[]
+  images?: string[]
 }
 
 const typeColors: Record<string, { bg: string; text: string; border: string }> = {
@@ -35,6 +37,21 @@ const typeColors: Record<string, { bg: string; text: string; border: string }> =
 export default function ProjectDetail({ project }: { project: Project }) {
   const router = useRouter()
   const { t } = useTranslation()
+  const [selectedImage, setSelectedImage] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!selectedImage) return
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedImage(null)
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [selectedImage])
+
   const statusIcon = project.status === 'Terminé' ? <FaCheckCircle /> : <FaClock />
   const statusLabel = project.status === 'Terminé' ? t('projects.status_done') : t('projects.status_active')
 
@@ -200,6 +217,114 @@ export default function ProjectDetail({ project }: { project: Project }) {
               ))}
             </div>
           </motion.div>
+        )}
+
+        {/* Images */}
+        {project.images && project.images.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.45, duration: 0.5 }}
+          >
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Images</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {project.images.map((img, i) => (
+                <div key={i} className="rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedImage(img)}
+                    className="group block w-full text-left"
+                  >
+                    <img
+                      src={img}
+                      alt={`Image ${i + 1}`}
+                      className="w-full h-48 object-cover transition-transform duration-200 group-hover:scale-105"
+                    />
+                  </button>
+                  <div className="p-3 bg-gray-50 dark:bg-gray-900 flex items-center justify-between gap-3">
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Aperçu rapide
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={img}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                      >
+                        <FaExternalLinkAlt />
+                        Ouvrir
+                      </a>
+                      {project.id !== 'imuchat' ? (
+                        <a
+                          href={img}
+                          download
+                          className="inline-flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                        >
+                          <FaExternalLinkAlt />
+                          Télécharger
+                        </a>
+                      ) : (
+                        <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
+                          Téléchargement désactivé
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        {selectedImage && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+            role="dialog"
+            aria-modal="true"
+            onClick={() => setSelectedImage(null)}
+          >
+            <div
+              className="relative max-w-5xl w-full max-h-full overflow-hidden rounded-3xl bg-white dark:bg-gray-950 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedImage(null)}
+                className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow-sm transition hover:bg-white dark:bg-gray-900/90 dark:text-white"
+                aria-label="Fermer"
+              >
+                ✕
+              </button>
+              <img
+                src={selectedImage}
+                alt="Aperçu du projet"
+                className="w-full max-h-[80vh] object-contain bg-black"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-gray-50 dark:bg-gray-900">
+                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Aperçu en grand</span>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={selectedImage}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-300 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200"
+                  >
+                    Ouvrir dans un nouvel onglet
+                  </a>
+                  {project.id !== 'imuchat' ? (
+                    <a
+                      href={selectedImage}
+                      download
+                      className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-300 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200"
+                    >
+                      Télécharger
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+          </div>
         )}
 
         <motion.div

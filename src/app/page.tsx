@@ -12,7 +12,7 @@ import CustomCursor from '@/components/ui/CustomCursor'
 
 export default function Home() {
   return (
-    <main className="relative">
+    <main className="relative custom-cursor-enabled">
       <Loader />
       <CustomCursor />
       <Navbar />
