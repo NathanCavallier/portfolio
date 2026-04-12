@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/photo.jpg',
+        url: '/portfolio-preview.png',
         width: 1200,
         height: 630,
-        alt: 'Nathan Imogo — Développeur Full-Stack',
+        alt: 'Portfolio preview — Nathan Imogo',
       },
     ],
   },
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Nathan Imogo — Développeur Full-Stack',
     description: 'Portfolio de Nathan Imogo — React.js · Next.js · Node.js · IA',
-    images: ['/photo.jpg'],
+    images: ['/portfolio-preview.png'],
   },
   robots: {
     index: true,

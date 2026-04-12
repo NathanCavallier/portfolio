@@ -232,5 +232,17 @@
     "form_sending": "Sending...",
     "form_success": "Message sent successfully!",
     "form_error": "An error occurred. Please try again."
+  },
+  "promo": {
+    "section_label": "// Share",
+    "title": "Spread the",
+    "title_accent": "portfolio",
+    "description": "Boost your visibility by sharing this portfolio on LinkedIn, Twitter or directly with a recruiter.",
+    "copy_button": "Copy link",
+    "copied_message": "Link copied!",
+    "twitter": "Share on Twitter",
+    "linkedin": "Share on LinkedIn",
+    "preview_label": "Site preview",
+    "share_text": "Check out Nathan Imogo's portfolio — Full-Stack Developer. https://portfolio.imogo.org"
   }
 }

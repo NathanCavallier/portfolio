@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/sections/Hero'
 import About from '@/components/sections/About'
+import Promotion from '@/components/sections/Promotion'
 import Projects from '@/components/sections/Projects'
 import Skills from '@/components/sections/Skills'
 import Parcours from '@/components/sections/Parcours'
@@ -17,6 +18,7 @@ export default function Home() {
       <CustomCursor />
       <Navbar />
       <Hero />
+      <Promotion />
       <About />
       <Projects />
       <Skills />
