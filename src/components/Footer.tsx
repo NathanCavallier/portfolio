@@ -6,8 +6,7 @@ export default function Footer() {
     <footer className="border-t border-border py-10">
       <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          <span className="font-display font-bold text-accent">N</span>
-          <span className="font-display font-bold text-accent">athan Imogo</span>
+          <span className="font-display font-bold text-accent">Nathan Imogo</span>
           <span className="text-muted font-mono text-xs ml-2">Full-Stack Developer</span>
         </div>
 

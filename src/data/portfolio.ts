@@ -60,57 +60,6 @@ export const projects = [
     codeSnippets: [] as CodeSnippet[],
   },
   {
-    id: 'alice',
-    title: 'Alice 3100',
-    subtitle: 'Assistant IA personnel',
-    description:
-      'Assistante IA avec animation Live2D, modules de créativité et développement, gestion de réunions, communication et scheduling sur réseaux sociaux.',
-    longDescription:
-      'Alice 3100 est une assistante IA personnelle combinant un avatar Live2D interactif avec des modules spécialisés : créativité (génération de contenu), développement (aide au code), gestion de réunions et scheduling réseaux sociaux. Elle utilise des modèles de langage avancés pour comprendre le contexte et fournir des réponses pertinentes.',
-    stack: ['Next.js', 'TypeScript', 'Python', 'IA / LLM', 'Live2D'],
-    status: 'En cours',
-    type: 'personnel' as const,
-    link: null,
-    github: "https://github.com/NathanCavallier/alice_ai",
-    featured: true,
-    color: '#a78bfa',
-    challenges: [
-      'Intégration fluide du rendu Live2D avec React',
-      'Orchestration de multiples agents IA spécialisés',
-      'Latence minimale pour une interaction naturelle',
-    ],
-    features: [
-      'Avatar Live2D avec lip-sync et expressions',
-      'Modules créativité, dev et planning',
-      'Mémoire contextuelle entre sessions',
-      'Interface conversationnelle naturelle',
-    ],
-    year: '2025-2026',
-    codeSnippets: [
-      {
-        label: 'Lip-sync & Emotion engine',
-        language: 'typescript',
-        code: `// Mapping voyelle → forme de bouche pour lip-sync Live2D
-const CHAR_TO_MOUTH: Record<string, { form: number; open: number }> = {
-  'a': { form: 1, open: 1 },
-  'e': { form: 1, open: 0.7 },
-  'i': { form: 1, open: 0.4 },
-  'o': { form: -1, open: 1 },
-  'u': { form: -1, open: 0.4 },
-};
-
-interface DisplayMessage {
-  id: string;
-  sender: 'user' | 'alice';
-  text: string;
-  timestamp: Date;
-  isSending?: boolean;
-  error?: boolean;
-}`,
-      },
-    ] as CodeSnippet[],
-  },
-  {
     id: 'robot-dashboard',
     title: 'Robot Mobile Dashboard',
     subtitle: 'IoT & IA embarquée',
@@ -172,6 +121,57 @@ label, confidence = predict_trash("photo.jpg", model,
 
 export const RobotContext =
   createContext<RobotContextType | undefined>(undefined);`,
+      },
+    ] as CodeSnippet[],
+  },
+  {
+    id: 'alice',
+    title: 'Alice 3100',
+    subtitle: 'Assistant IA personnel',
+    description:
+      'Assistante IA avec animation Live2D, modules de créativité et développement, gestion de réunions, communication et scheduling sur réseaux sociaux.',
+    longDescription:
+      'Alice 3100 est une assistante IA personnelle combinant un avatar Live2D interactif avec des modules spécialisés : créativité (génération de contenu), développement (aide au code), gestion de réunions et scheduling réseaux sociaux. Elle utilise des modèles de langage avancés pour comprendre le contexte et fournir des réponses pertinentes.',
+    stack: ['Next.js', 'TypeScript', 'Python', 'IA / LLM', 'Live2D'],
+    status: 'En cours',
+    type: 'personnel' as const,
+    link: null,
+    github: "https://github.com/NathanCavallier/alice_ai",
+    featured: true,
+    color: '#a78bfa',
+    challenges: [
+      'Intégration fluide du rendu Live2D avec React',
+      'Orchestration de multiples agents IA spécialisés',
+      'Latence minimale pour une interaction naturelle',
+    ],
+    features: [
+      'Avatar Live2D avec lip-sync et expressions',
+      'Modules créativité, dev et planning',
+      'Mémoire contextuelle entre sessions',
+      'Interface conversationnelle naturelle',
+    ],
+    year: '2025-2026',
+    codeSnippets: [
+      {
+        label: 'Lip-sync & Emotion engine',
+        language: 'typescript',
+        code: `// Mapping voyelle → forme de bouche pour lip-sync Live2D
+const CHAR_TO_MOUTH: Record<string, { form: number; open: number }> = {
+  'a': { form: 1, open: 1 },
+  'e': { form: 1, open: 0.7 },
+  'i': { form: 1, open: 0.4 },
+  'o': { form: -1, open: 1 },
+  'u': { form: -1, open: 0.4 },
+};
+
+interface DisplayMessage {
+  id: string;
+  sender: 'user' | 'alice';
+  text: string;
+  timestamp: Date;
+  isSending?: boolean;
+  error?: boolean;
+}`,
       },
     ] as CodeSnippet[],
   },

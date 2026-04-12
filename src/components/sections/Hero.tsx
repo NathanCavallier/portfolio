@@ -89,18 +89,18 @@ export default function Hero() {
 
           {/* Visual card */}
           <motion.div {...fadeUp(0.28)} className="flex justify-center lg:justify-end">
-            <div className="relative w-72 h-80 lg:w-80 lg:h-96">
+            <div className="relative w-72 h-90 lg:w-80 lg:h-106">
               <div className="absolute inset-0 glass rounded-3xl border border-accent/20 glow-accent" />
 
               <div className="relative h-full flex flex-col items-center justify-center gap-6 p-8">
                 {/* Avatar */}
-                <div className="w-32 h-32 rounded-full border-2 border-accent/40 bg-accent/10 flex items-center justify-center overflow-hidden">
+                <div> {/** Cadre photo circulaire */}
                   <Image
                     src="/photo.jpg"
                     alt="Nathan Imogo"
                     width={200}
                     height={200}
-                    className="object-cover w-full h-full"
+                    className="rounded-full border-4 border-accent/30 glow-accent"
                     priority
                   />
                 </div>
