@@ -645,16 +645,16 @@ export const experiences = [
 
 export const education = [
   {
+    degree: 'Bachelor Concepteur Développeur d\'Applications',
+    school: 'CESI École d\'Ingénieurs Campus de Nancy',
+    period: '2026 — 2027',
+    level: 'Bac +3',
+  },
+  {
     degree: 'BUT Développement Web, Mobile & Desktop',
     school: 'IUT de Metz — Campus Saulcy',
     period: '2025 — 2026',
     level: 'Bac +2',
-  },
-  {
-    degree: 'Bachelor Développeur Full Stack',
-    school: 'Mewo Campus Métiers',
-    period: '2026 — 2027',
-    level: 'Bac +3',
   },
   {
     degree: 'DUT Génie Électrique & Informatique Industrielle',

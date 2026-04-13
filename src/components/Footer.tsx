@@ -11,7 +11,7 @@ export default function Footer() {
         </div>
 
         <p className="text-xs font-mono text-muted text-center">
-          Fait avec Next.js · Firebase · <FaCoffee className="inline mr-1" /> · Metz, France
+          Fait avec Next.js | Firebase | <FaCoffee className="inline mr-1" /> | Metz, France
         </p>
 
         <div className="flex items-center gap-4">

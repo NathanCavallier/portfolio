@@ -9,9 +9,13 @@ export const metadata: Metadata = {
   keywords: ['développeur full-stack', 'React', 'Next.js', 'Node.js', 'Metz', 'stage', 'alternance'],
   authors: [{ name: 'Nathan Imogo' }],
   metadataBase: new URL('https://portfolio.imogo.org'),
+  icons: {
+    icon: '/thumbnail.png',
+    apple: '/thumbnail.png',
+  },
   openGraph: {
-    title: 'Nathan Imogo — Développeur Full-Stack',
-    description: 'Portfolio de Nathan Imogo — React.js · Next.js · Node.js · IA',
+    title: 'Nathan Imogo | Développeur Full-Stack',
+    description: 'Portfolio de Nathan Imogo — React.js | Next.js | Node.js | IA',
     url: 'https://portfolio.imogo.org',
     siteName: 'Nathan Imogo Portfolio',
     locale: 'fr_FR',
