@@ -13,7 +13,7 @@ export const profile = {
   phone: '+33 7 53 61 24 71',
   linkedin: 'https://www.linkedin.com/in/nathan-imogo',
   github: 'https://github.com/NathanCavallier',
-  seeking: ['Stage — du 15 Juin au 7 Août 2026 (10 semaines)', 'Alternance — Septembre 2026 (2 semaines/1 semaine ou 4j/1j)'],
+  seeking: ['Stage — du 15 Juin au 7 Août 2026 (10 semaines)', 'Alternance — Septembre 2026 (3 semaines en entreprise / 1 semaine formation (ou 4j/1j))'],
 }
 
 export const about = {
