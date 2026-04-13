@@ -3,7 +3,7 @@ import './globals.css'
 import Providers from '@/components/providers/Providers'
 
 export const metadata: Metadata = {
-  title: 'Nathan Imogo — Développeur Full-Stack',
+  title: 'Nathan Imogo | Développeur Full-Stack',
   description:
     'Portfolio de Nathan Imogo, développeur Full-Stack spécialisé en React.js, Next.js, Node.js et IA embarquée. En recherche de stage et alternance.',
   keywords: ['développeur full-stack', 'React', 'Next.js', 'Node.js', 'Metz', 'stage', 'alternance'],
