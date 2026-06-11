@@ -1,0 +1,10 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /admin
+
+# Host
+Host: https://portfolio.imogo.org
+
+# Sitemaps
+Sitemap: https://portfolio.imogo.org/sitemap.xml
