@@ -1,62 +1,104 @@
-'use client'
+"use client";
 
-import { useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { profile } from '@/data/portfolio'
-import { sendContactMessage } from '@/lib/contact'
-import FadeUp from '@/components/ui/FadeUp'
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { profile } from "@/data/portfolio";
+import { sendContactMessage } from "@/lib/contact";
+import FadeUp from "@/components/ui/FadeUp";
 // imports des icones pour les contacts (email, téléphone, localisation, LinkedIn)
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin } from 'react-icons/fa'
+import {
+  FaEnvelope,
+  FaLinkedin,
+  FaMapMarkerAlt,
+  FaPhone,
+} from "react-icons/fa";
 
 export default function Contact() {
-  const { t } = useTranslation()
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
-  const [selectedCV, setSelectedCV] = useState<string | null>(null)
+  const { t } = useTranslation();
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
+  const [selectedCV, setSelectedCV] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!selectedCV) return
+    if (!selectedCV) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setSelectedCV(null)
+      if (event.key === "Escape") {
+        setSelectedCV(null);
       }
-    }
+    };
 
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [selectedCV])
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [selectedCV]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value })
-  }
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setStatus('sending')
-    const result = await sendContactMessage(form)
-    setStatus(result.success ? 'success' : 'error')
-    if (result.success) setForm({ name: '', email: '', subject: '', message: '' })
-  }
+    e.preventDefault();
+    setStatus("sending");
+    const result = await sendContactMessage(form);
+    setStatus(result.success ? "success" : "error");
+    if (result.success) {
+      setForm({ name: "", email: "", subject: "", message: "" });
+    }
+  };
 
   const contactInfo = [
-    { icon: <FaEnvelope />, labelKey: 'contact.email_label', value: profile.email, href: `mailto:${profile.email}` },
-    { icon: <FaPhone />, labelKey: 'contact.phone_label', value: profile.phone, href: `tel:${profile.phone}` },
-    { icon: <FaMapMarkerAlt />, labelKey: 'contact.location_label', value: profile.location, href: null },
-    { icon: <FaLinkedin />, labelKey: 'contact.linkedin_label', value: 'nathan-imogo', href: profile.linkedin },
-  ]
+    {
+      icon: <FaEnvelope />,
+      labelKey: "contact.email_label",
+      value: profile.email,
+      href: `mailto:${profile.email}`,
+    },
+    {
+      icon: <FaPhone />,
+      labelKey: "contact.phone_label",
+      value: profile.phone,
+      href: `tel:${profile.phone}`,
+    },
+    {
+      icon: <FaMapMarkerAlt />,
+      labelKey: "contact.location_label",
+      value: profile.location,
+      href: null,
+    },
+    {
+      icon: <FaLinkedin />,
+      labelKey: "contact.linkedin_label",
+      value: "nathan-imogo",
+      href: profile.linkedin,
+    },
+  ];
 
-  const inputClass = 'w-full px-4 py-3 rounded-xl border border-border/50 bg-bg-card text-foreground text-sm font-body placeholder:text-muted/50 focus:outline-none focus:border-accent/50 focus:bg-bg-hover transition-all'
+  const inputClass =
+    "w-full px-4 py-3 rounded-xl border border-border/50 bg-bg-card text-foreground text-sm font-body placeholder:text-muted/50 focus:outline-none focus:border-accent/50 focus:bg-bg-hover transition-all";
 
   return (
     <section id="contact" className="py-24 bg-bg-card/30">
       <div className="max-w-6xl mx-auto px-6">
         <FadeUp className="mb-16 space-y-3">
-          <p className="text-muted font-mono text-sm uppercase tracking-widest">{t('contact.section_label')}</p>
+          <p className="text-muted font-mono text-sm uppercase tracking-widest">
+            {t("contact.section_label")}
+          </p>
           <h2 className="font-display text-4xl md:text-5xl font-extrabold text-foreground">
-            {t('contact.title')} <span className="gradient-text">{t('contact.title_accent')}</span>
+            {t("contact.title")}{" "}
+            <span className="gradient-text">{t("contact.title_accent")}</span>
           </h2>
-          <p className="text-muted max-w-md leading-relaxed">{t('contact.description')}</p>
+          <p className="text-muted max-w-md leading-relaxed">
+            {t("contact.description")}
+          </p>
         </FadeUp>
 
         <div className="grid lg:grid-cols-2 gap-12">
@@ -64,19 +106,33 @@ export default function Contact() {
           <FadeUp delay={0.1} className="space-y-8">
             <div className="space-y-4">
               {contactInfo.map(({ icon, labelKey, value, href }) => (
-                <div key={labelKey} className="flex items-center gap-4 p-4 rounded-2xl border border-border/50 bg-bg-card group hover:border-accent/20 transition-colors">
+                <div
+                  key={labelKey}
+                  className="flex items-center gap-4 p-4 rounded-2xl border border-border/50 bg-bg-card group hover:border-accent/20 transition-colors"
+                >
                   <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent font-mono text-sm flex-shrink-0">
                     {icon}
                   </div>
                   <div>
-                    <p className="text-xs font-mono text-muted">{t(labelKey)}</p>
-                    {href ? (
-                      <a href={href} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-foreground hover:text-accent transition-colors">
-                        {value}
-                      </a>
-                    ) : (
-                      <p className="text-sm font-medium text-foreground">{value}</p>
-                    )}
+                    <p className="text-xs font-mono text-muted">
+                      {t(labelKey)}
+                    </p>
+                    {href
+                      ? (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm font-medium text-foreground hover:text-accent transition-colors"
+                        >
+                          {value}
+                        </a>
+                      )
+                      : (
+                        <p className="text-sm font-medium text-foreground">
+                          {value}
+                        </p>
+                      )}
                   </div>
                 </div>
               ))}
@@ -84,15 +140,24 @@ export default function Contact() {
 
             {/* CV download */}
             <div className="p-6 rounded-2xl border border-gold/30 bg-gold/5 space-y-3">
-              <p className="font-display font-bold text-foreground">{t('contact.cv_title')}</p>
+              <p className="font-display font-bold text-foreground">
+                {t("contact.cv_title")}
+              </p>
               <div className="flex flex-col gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <a href="/Nathan_CV_Developpeur_informatique_fullstack.pdf" download className="flex items-center gap-2 text-sm font-mono text-gold hover:text-foreground transition-colors">
-                    {t('contact.cv_alt')}
+                  <a
+                    href="/Nathan_CV_Developpeur_informatique_fullstack_mewo.pdf"
+                    download
+                    className="flex items-center gap-2 text-sm font-mono text-gold hover:text-foreground transition-colors"
+                  >
+                    {t("contact.cv_alt")}
                   </a>
                   <button
                     type="button"
-                    onClick={() => setSelectedCV('/Nathan_CV_Developpeur_informatique_fullstack.pdf')}
+                    onClick={() =>
+                      setSelectedCV(
+                        "/Nathan_CV_Developpeur_informatique_fullstack_mewo.pdf",
+                      )}
                     className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-3 py-2 text-sm font-mono text-gold transition hover:bg-gold/10"
                   >
                     Aperçu
@@ -107,38 +172,82 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono text-muted mb-2">{t('contact.form_name')}</label>
-                  <input name="name" value={form.name} onChange={handleChange} required placeholder={t('contact.form_name_ph')} className={inputClass} />
+                  <label className="block text-xs font-mono text-muted mb-2">
+                    {t("contact.form_name")}
+                  </label>
+                  <input
+                    name="name"
+                    value={form.name}
+                    onChange={handleChange}
+                    required
+                    placeholder={t("contact.form_name_ph")}
+                    className={inputClass}
+                  />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-muted mb-2">{t('contact.form_email')}</label>
-                  <input name="email" type="email" value={form.email} onChange={handleChange} required placeholder={t('contact.form_email_ph')} className={inputClass} />
+                  <label className="block text-xs font-mono text-muted mb-2">
+                    {t("contact.form_email")}
+                  </label>
+                  <input
+                    name="email"
+                    type="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    required
+                    placeholder={t("contact.form_email_ph")}
+                    className={inputClass}
+                  />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-muted mb-2">{t('contact.form_subject')}</label>
-                <input name="subject" value={form.subject} onChange={handleChange} required placeholder={t('contact.form_subject_ph')} className={inputClass} />
+                <label className="block text-xs font-mono text-muted mb-2">
+                  {t("contact.form_subject")}
+                </label>
+                <input
+                  name="subject"
+                  value={form.subject}
+                  onChange={handleChange}
+                  required
+                  placeholder={t("contact.form_subject_ph")}
+                  className={inputClass}
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-muted mb-2">{t('contact.form_message')}</label>
-                <textarea name="message" value={form.message} onChange={handleChange} required rows={5} placeholder={t('contact.form_message_ph')} className={`${inputClass} resize-none`} />
+                <label className="block text-xs font-mono text-muted mb-2">
+                  {t("contact.form_message")}
+                </label>
+                <textarea
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  required
+                  rows={5}
+                  placeholder={t("contact.form_message_ph")}
+                  className={`${inputClass} resize-none`}
+                />
               </div>
 
               <button
                 type="submit"
-                disabled={status === 'sending'}
+                disabled={status === "sending"}
                 className="w-full py-4 bg-accent text-bg font-display font-bold rounded-xl hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {status === 'sending' ? t('contact.form_sending') : t('contact.form_submit')}
+                {status === "sending"
+                  ? t("contact.form_sending")
+                  : t("contact.form_submit")}
               </button>
 
-              {status === 'success' && (
-                <p className="text-sm text-emerald-400 font-mono text-center">{t('contact.form_success')}</p>
+              {status === "success" && (
+                <p className="text-sm text-emerald-400 font-mono text-center">
+                  {t("contact.form_success")}
+                </p>
               )}
-              {status === 'error' && (
-                <p className="text-sm text-red-400 font-mono text-center">{t('contact.form_error')}</p>
+              {status === "error" && (
+                <p className="text-sm text-red-400 font-mono text-center">
+                  {t("contact.form_error")}
+                </p>
               )}
             </form>
           </FadeUp>
@@ -169,7 +278,9 @@ export default function Contact() {
               className="h-[80vh] w-full bg-gray-100 dark:bg-gray-900"
             />
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-gray-50 dark:bg-gray-900">
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Aperçu du CV</span>
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                Aperçu du CV
+              </span>
               <div className="flex items-center gap-2">
                 <a
                   href={selectedCV}
@@ -192,5 +303,5 @@ export default function Contact() {
         </div>
       )}
     </section>
-  )
+  );
 }

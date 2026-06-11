@@ -89,7 +89,7 @@ export default function Hero() {
                 {t("hero.cta_contact")}
               </a>
               <a
-                href="/Nathan_CV_Developpeur_informatique_fullstack.pdf"
+                href="/Nathan_CV_Developpeur_informatique_fullstack_mewo.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 border border-gold/40 text-gold font-display font-medium rounded-xl hover:bg-gold/10 transition-all text-sm"
