@@ -5,12 +5,14 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { experiences, education } from '@/data/portfolio'
 import FadeUp from '@/components/ui/FadeUp'
+import entry from 'next/dist/server/typescript/rules/entry';
 
 const typeColors: Record<string, string> = {
   projet: 'bg-accent text-bg',
   pro: 'bg-purple-400 text-bg',
   stage: 'bg-gold text-bg',
   alternance: 'bg-emerald-400 text-bg',
+  entrepreneurial: 'bg-blue-400 text-bg',
 }
 
 export default function Parcours() {
@@ -23,6 +25,7 @@ export default function Parcours() {
       pro: t('journey.type_pro'),
       stage: t('journey.type_stage'),
       alternance: t('journey.type_alternance'),
+      entrepreneurial: t('journey.type_entrepreneurial'),
     }
     return map[type] ?? type
   }
@@ -160,7 +163,7 @@ export default function Parcours() {
             {/* Availability card */}
             <FadeUp delay={0.2} className="mt-6 p-6 rounded-2xl border border-accent/30 bg-accent/5">
               <p className="font-mono text-xs text-accent uppercase tracking-widest mb-2">{t('journey.availability_label')}</p>
-              <p className="font-display font-bold text-foreground mb-1">{t('journey.availability_stage')}</p>
+              {/* <p className="font-display font-bold text-foreground mb-1">{t('journey.availability_stage')}</p> */}
               <p className="font-display font-bold text-foreground mb-3">{t('journey.availability_alt')}</p>
               <p className="text-xs text-muted font-mono">{t('journey.availability_rhythm')}</p>
             </FadeUp>

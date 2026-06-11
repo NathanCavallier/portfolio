@@ -87,24 +87,12 @@ export default function Contact() {
               <p className="font-display font-bold text-foreground">{t('contact.cv_title')}</p>
               <div className="flex flex-col gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <a href="/Nathan_CV_Stage_Developpeur.pdf" download className="flex items-center gap-2 text-sm font-mono text-gold hover:text-foreground transition-colors">
-                    {t('contact.cv_stage')}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCV('/Nathan_CV_Stage_Developpeur.pdf')}
-                    className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-3 py-2 text-sm font-mono text-gold transition hover:bg-gold/10"
-                  >
-                    Aperçu
-                  </button>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <a href="/Nathan_CV_Alternance_Developpeur.pdf" download className="flex items-center gap-2 text-sm font-mono text-gold hover:text-foreground transition-colors">
+                  <a href="/Nathan_CV_Developpeur_informatique_fullstack.pdf" download className="flex items-center gap-2 text-sm font-mono text-gold hover:text-foreground transition-colors">
                     {t('contact.cv_alt')}
                   </a>
                   <button
                     type="button"
-                    onClick={() => setSelectedCV('/Nathan_CV_Alternance_Developpeur.pdf')}
+                    onClick={() => setSelectedCV('/Nathan_CV_Developpeur_informatique_fullstack.pdf')}
                     className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-3 py-2 text-sm font-mono text-gold transition hover:bg-gold/10"
                   >
                     Aperçu

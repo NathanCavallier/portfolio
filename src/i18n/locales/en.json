@@ -11,7 +11,7 @@
   "hero": {
     "badge": "Available — Internship & Work-study 2026",
     "role": "Full-Stack Developer",
-    "tagline": "I build web, mobile and AI applications — from idea to deployment.",
+    "tagline": "I build web, mobile and AI applications, from idea to deployment.",
     "cta_projects": "View my projects",
     "cta_contact": "Get in touch",
     "cta_cv": "Resume",
@@ -22,7 +22,7 @@
     "seeking_stage_label": "Seeking Internship",
     "seeking_alt_label": "Seeking Work-study",
     "seeking_stage": "Internship — June 15 to August 07 2026 (10 weeks)",
-    "seeking_alt": "Work-study — September 2026 (3 weeks in company / 1 week training or 4d/1d rhythm)"
+    "seeking_alt": "Work-study : September 2026 (4 days in company / 1 day training)"
   },
   "projects": {
     "section_label": "// Projects",
@@ -165,7 +165,7 @@
     "view_project": "View project",
     "source_code": "Source code",
     "not_found": "Project not found",
-    "back_link": "← Back to projects"
+    "back_link": "Back to projects"
   },
   "skills": {
     "section_label": "// Expertise",
@@ -185,12 +185,13 @@
     "education": "Education",
     "availability_label": "Availability",
     "availability_stage": "Internship — June to August 2026",
-    "availability_alt": "Work-study — September 2026",
-    "availability_rhythm": "Work-study schedule: 3 weeks in company / 1 week training (or 4d/1d)",
+    "availability_alt": "Work-study : September 2026",
+    "availability_rhythm": "Work-study schedule: 4 days in company / 1 day training",
     "type_projet": "Project",
     "type_pro": "Professional",
     "type_stage": "Internship",
     "type_alternance": "Work-study",
+    "type_entrepreneurial": "Entrepreneurial",
     "missions": "Missions",
     "detail_stack": "Tech stack",
     "result": "Result"
@@ -226,7 +227,7 @@
     "form_message": "Message",
     "form_name_ph": "Your name",
     "form_email_ph": "your@email.com",
-    "form_subject_ph": "Internship / work-study proposal...",
+    "form_subject_ph": "Work-study proposal...",
     "form_message_ph": "Describe your offer or project...",
     "form_submit": "Send message",
     "form_sending": "Sending...",

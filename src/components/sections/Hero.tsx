@@ -1,20 +1,20 @@
-'use client'
+"use client";
 
-import Image from 'next/image'
-import { motion } from 'framer-motion'
-import { useTranslation } from 'react-i18next'
-import { profile } from '@/data/portfolio'
-import AnimatedCounter from '@/components/ui/AnimatedCounter'
-import { FaCode, FaDownload, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa'
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
+import { profile } from "@/data/portfolio";
+import AnimatedCounter from "@/components/ui/AnimatedCounter";
+import { FaCode, FaDownload, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
-})
+});
 
 export default function Hero() {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-grid">
@@ -27,15 +27,18 @@ export default function Hero() {
           {/* Text */}
           <div className="space-y-8">
             {/* Status badge */}
-            <motion.div {...fadeUp(0)} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-accent/30 bg-accent/5 text-accent text-xs font-mono">
+            <motion.div
+              {...fadeUp(0)}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-accent/30 bg-accent/5 text-accent text-xs font-mono"
+            >
               <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-              {t('hero.badge')}
+              {t("hero.badge")}
             </motion.div>
 
             {/* Heading */}
             <motion.div {...fadeUp(0.12)} className="space-y-2">
               <p className="text-muted font-mono text-sm tracking-widest uppercase">
-                {t('hero.role')}
+                {t("hero.role")}
               </p>
               <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-extrabold leading-none tracking-tight">
                 <span className="block text-foreground">Nathan</span>
@@ -43,13 +46,23 @@ export default function Hero() {
               </h1>
             </motion.div>
 
-            <motion.p {...fadeUp(0.22)} className="text-lg text-muted leading-relaxed max-w-lg font-body">
-              {t('hero.tagline')}
+            <motion.p
+              {...fadeUp(0.22)}
+              className="text-lg text-muted leading-relaxed max-w-lg font-body"
+            >
+              {t("hero.tagline")}
             </motion.p>
 
             {/* Stack pills */}
             <motion.div {...fadeUp(0.32)} className="flex flex-wrap gap-2">
-              {['React.js', 'Next.js', 'Node.js', 'TypeScript', 'React Native', 'AI'].map((tech) => (
+              {[
+                "React.js",
+                "Next.js",
+                "Node.js",
+                "TypeScript",
+                "React Native",
+                "AI",
+              ].map((tech) => (
                 <span
                   key={tech}
                   className="px-3 py-1 text-xs font-mono text-accent/80 border border-accent/20 rounded-full bg-accent/5"
@@ -66,35 +79,39 @@ export default function Hero() {
                 className="px-6 py-3 bg-accent text-bg font-display font-bold rounded-xl hover:bg-accent/90 transition-colors text-sm shadow-lg shadow-accent/20"
               >
                 <FaCode className="inline mr-1" />
-                {t('hero.cta_projects')}
+                {t("hero.cta_projects")}
               </a>
               <a
                 href="#contact"
                 className="px-6 py-3 border border-border/50 text-foreground font-display font-medium rounded-xl hover:border-accent/50 hover:bg-accent/5 transition-all text-sm"
               >
                 <FaEnvelope className="inline mr-1" />
-                {t('hero.cta_contact')}
+                {t("hero.cta_contact")}
               </a>
               <a
-                href="/Nathan_CV_Stage_Developpeur.pdf"
+                href="/Nathan_CV_Developpeur_informatique_fullstack.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 border border-gold/40 text-gold font-display font-medium rounded-xl hover:bg-gold/10 transition-all text-sm"
               >
                 <FaDownload className="inline mr-1" />
-                {t('hero.cta_cv')}
+                {t("hero.cta_cv")}
               </a>
             </motion.div>
           </div>
 
           {/* Visual card */}
-          <motion.div {...fadeUp(0.28)} className="flex justify-center lg:justify-end">
+          <motion.div
+            {...fadeUp(0.28)}
+            className="flex justify-center lg:justify-end"
+          >
             <div className="relative w-72 h-90 lg:w-80 lg:h-106">
               <div className="absolute inset-0 glass rounded-3xl border border-accent/20 glow-accent" />
 
               <div className="relative h-full flex flex-col items-center justify-center gap-6 p-8">
                 {/* Avatar */}
-                <div> {/** Cadre photo circulaire */}
+                <div>
+                  {/** Cadre photo circulaire */}
                   <Image
                     src="/photo.jpg"
                     alt="Nathan Imogo"
@@ -106,23 +123,34 @@ export default function Hero() {
                 </div>
 
                 <div className="text-center space-y-1">
-                  <p className="font-display font-bold text-foreground text-lg">{profile.name}</p>
-                  <p className="text-muted text-sm font-mono">{t('hero.role')}</p>
+                  <p className="font-display font-bold text-foreground text-lg">
+                    {profile.name}
+                  </p>
+                  <p className="text-muted text-sm font-mono">
+                    {t("hero.role")}
+                  </p>
                 </div>
 
                 {/* Mini stats */}
                 <div className="w-full grid grid-cols-2 gap-3">
                   {[
-                    { label: t('hero.stat_projects'), target: 7, suffix: '+' },
-                    { label: t('hero.stat_years'), target: 4, suffix: '+' },
-                    { label: t('hero.stat_stack'), target: 10, suffix: '+' },
-                    { label: t('hero.stat_languages'), text: 'FR/EN' },
+                    { label: t("hero.stat_projects"), target: 4, suffix: "+" },
+                    { label: t("hero.stat_years"), target: 4, suffix: "+" },
+                    { label: t("hero.stat_stack"), target: 10, suffix: "+" },
+                    { label: t("hero.stat_languages"), text: "FR/EN" },
                   ].map(({ label, target, suffix, text }) => (
-                    <div key={label} className="flex flex-col items-center p-3 rounded-xl bg-border/5 border border-border/10">
+                    <div
+                      key={label}
+                      className="flex flex-col items-center p-3 rounded-xl bg-border/5 border border-border/10"
+                    >
                       <span className="font-display font-bold text-accent text-lg">
-                        {text ?? <AnimatedCounter target={target!} suffix={suffix} />}
+                        {text ?? (
+                          <AnimatedCounter target={target!} suffix={suffix} />
+                        )}
                       </span>
-                      <span className="text-muted text-xs font-mono">{label}</span>
+                      <span className="text-muted text-xs font-mono">
+                        {label}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -138,23 +166,42 @@ export default function Hero() {
         </div>
 
         {/* Seeking banner */}
-        <motion.div {...fadeUp(0.52)} className="mt-20 grid md:grid-cols-2 gap-4">
+        <motion.div
+          {...fadeUp(0.52)}
+          className="mt-20 grid md:grid-cols-2 gap-4"
+        >
           {[
-            { label: t('hero.seeking_stage_label'), value: t('hero.seeking_stage'), accent: true },
-            { label: t('hero.seeking_alt_label'), value: t('hero.seeking_alt'), accent: false },
+            //{ label: t('hero.seeking_stage_label'), value: t('hero.seeking_stage'), accent: true },
+            {
+              label: t("hero.seeking_alt_label"),
+              value: t("hero.seeking_alt"),
+              accent: false,
+            },
           ].map(({ label, value, accent }) => (
             <div
               key={label}
               className={`flex items-center gap-3 p-4 rounded-2xl border ${
-                accent ? 'border-accent/30 bg-accent/5' : 'border-gold/30 bg-gold/5'
+                accent
+                  ? "border-accent/30 bg-accent/5"
+                  : "border-gold/30 bg-gold/5"
               }`}
             >
-              <div className={`w-2 h-2 rounded-full flex-shrink-0 ${accent ? 'bg-accent' : 'bg-gold'}`} />
+              <div
+                className={`w-2 h-2 rounded-full flex-shrink-0 ${
+                  accent ? "bg-accent" : "bg-gold"
+                }`}
+              />
               <div>
-                <p className={`text-xs font-mono uppercase tracking-widest ${accent ? 'text-accent' : 'text-gold'}`}>
+                <p
+                  className={`text-xs font-mono uppercase tracking-widest ${
+                    accent ? "text-accent" : "text-gold"
+                  }`}
+                >
                   {label}
                 </p>
-                <p className="text-foreground text-sm font-display font-medium mt-0.5">{value}</p>
+                <p className="text-foreground text-sm font-display font-medium mt-0.5">
+                  {value}
+                </p>
               </div>
             </div>
           ))}
@@ -167,5 +214,5 @@ export default function Hero() {
         <div className="w-px h-12 bg-gradient-to-b from-muted to-transparent animate-pulse" />
       </div>
     </section>
-  )
+  );
 }

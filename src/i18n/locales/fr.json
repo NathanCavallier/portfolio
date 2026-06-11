@@ -9,12 +9,12 @@
     "cta": "Me contacter"
   },
   "hero": {
-    "badge": "Disponible — Stage & Alternance 2026",
+    "badge": "Disponible pour Alternance 2026",
     "role": "Développeur Full-Stack",
-    "tagline": "Je conçois des applications web, mobiles et IA — de l'idée au déploiement.",
+    "tagline": "Je conçois des applications web, mobiles et IA, en partant de l'idée au déploiement.",
     "cta_projects": "Voir mes projets",
     "cta_contact": "Me contacter",
-    "cta_cv": "CV Stage",
+    "cta_cv": "CV Alternance Full-Stack",
     "stat_projects": "Projets",
     "stat_years": "Ans de dev",
     "stat_stack": "Stack",
@@ -22,7 +22,7 @@
     "seeking_stage_label": "Recherche de Stage",
     "seeking_alt_label": "Recherche d'Alternance",
     "seeking_stage": "Stage — Du 15 Juin au 07 Août 2026 (10 semaines)",
-    "seeking_alt": "Alternance — Septembre 2026 (3 semaines en entreprise / 1 semaine de formation ou rythme 4j/1j)"
+    "seeking_alt": "Alternance : Septembre 2026 (rythme 4 jours en entreprise / 1 jour en formation)"
   },
   "projects": {
     "section_label": "// Réalisations",
@@ -184,13 +184,14 @@
     "experiences": "Expériences",
     "education": "Formations",
     "availability_label": "Disponibilité",
-    "availability_stage": "Stage — Juin à Août 2026",
-    "availability_alt": "Alternance — Septembre 2026",
-    "availability_rhythm": "Rythme d'alternance : 3 semaines en entreprise / 1 semaine formation (ou 4j/1j)",
+    "availability_stage": "Stage : Juin à Août 2026",
+    "availability_alt": "Alternance : Septembre 2026",
+    "availability_rhythm": "Rythme d'alternance : 4 jours en entreprise / 1 jour en formation",
     "type_projet": "Projet",
     "type_pro": "Professionnel",
     "type_stage": "Stage",
     "type_alternance": "Alternance",
+    "type_entrepreneurial": "Entrepreneurial",
     "missions": "Missions",
     "detail_stack": "Stack technique",
     "result": "Résultat"
@@ -199,14 +200,14 @@
     "section_label": "// Qui suis-je",
     "title": "À",
     "title_accent": "Propos",
-    "text": "Passionné par la tech depuis toujours, je code parce que j'aime transformer des idées en produits concrets que les gens utilisent vraiment. Ce qui me différencie ? Je pense produit avant de penser code — l'utilisateur d'abord, la stack ensuite. Je suis autant à l'aise à prototyper une interface qu'à architecturer un backend. Et quand je ne code pas, je dessine des univers narratifs ou j'explore les dernières avancées en IA.",
+    "text": "Passionné par la tech depuis toujours, je code parce que j'aime transformer des idées en produits concrets que les gens utilisent vraiment. Ce qui me différencie ? Je pense produit avant de penser code : l'utilisateur d'abord, la stack ensuite. Je suis autant à l'aise à prototyper une interface qu'à architecturer un backend. Et quand je ne code pas, je dessine des univers narratifs ou j'explore les dernières avancées en IA.",
     "signature": "— Nathan"
   },
   "hobbies": {
     "section_label": "// Au-delà du code",
     "title": "Ma",
     "title_accent": "Personnalité",
-    "description": "Ce qui me définit au-delà des lignes de code — les passions qui nourrissent ma créativité."
+    "description": "Ce qui me définit au-delà des lignes de code et les passions qui nourrissent ma créativité."
   },
   "contact": {
     "section_label": "// Parlons",

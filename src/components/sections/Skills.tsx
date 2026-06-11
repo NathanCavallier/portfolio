@@ -37,7 +37,7 @@ export default function Skills() {
               transition={{ duration: 0.55, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="rounded-2xl border border-border/50 bg-bg-card p-6 space-y-4"
             >
-              <div className={`font-mono text-xs uppercase tracking-widest ${color}`}>
+              <div className={`font-mono text-xs uppercase tracking-widest ${color} flex items-center gap-2`}>
                 {icon} {t(labelKey)}
               </div>
               <ul className="space-y-2">
