@@ -12,11 +12,11 @@ export const profile = {
   location: "Metz, France",
   email: "nathan.imogo@outlook.fr",
   phone: "+33 7 53 61 24 71",
-  ateliers360: "https://ateliers360.fr",
   linkedin: "https://www.linkedin.com/in/nathan-imogo",
   github: "https://github.com/NathanCavallier",
   seeking: [
-    "Alternance : Septembre 2026 (4 jours en entreprise / 1 jour en formation)",
+    "Stage : Janvier/Février 2027 (3 à 6 mois)",
+    "Alternance : Septembre/Octobre 2026 (4 jours en entreprise / 1 jour en formation)",
   ],
 };
 
@@ -62,227 +62,168 @@ export const skills = {
 
 export const projects = [
   {
-    id: "ateliers360",
-    title: "Ateliers 360",
-    subtitle: "Sciences, numérique et innovation pour tous",
+    id: "ticket-manager",
+    title: "Gestionnaire de Tickets",
+    subtitle: "Application Symfony",
     description:
-      "Structure éducative proposant des ateliers, formations et projets en sciences, programmation, robotique, électronique, intelligence artificielle et culture numérique pour les établissements scolaires, associations, collectivités et particuliers.",
+      "Plateforme de gestion de tickets d'erreurs avec workflow de validation, tests fonctionnels et gestion des flux utilisateurs.",
     longDescription:
-      "Ateliers 360 est un projet éducatif et technologique ayant pour mission de rendre les sciences et le numérique accessibles à tous grâce à une pédagogie active basée sur l'expérimentation, la création et la manipulation. Fondé par Nathan Imogo, diplômé en Génie Électrique et Informatique Industrielle (GEII) et passionné par la transmission des connaissances, le projet propose des ateliers adaptés aux écoles, collèges, lycées, structures jeunesse, associations et collectivités. Les participants découvrent la programmation, la robotique, l'électronique, l'intelligence artificielle, la chimie, la physique et la fabrication numérique à travers des projets concrets favorisant la curiosité, la créativité, l'esprit critique et le travail collaboratif.",
-    stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Firebase",
-      "Arduino",
-      "Python",
-      "Node.js",
-    ],
-    status: "En cours",
-    type: "entrepreneurial" as const,
-    link: "https://ateliers360.fr",
-    github: null,
-    featured: true,
-    color: "#f59e0b", // orange
-    challenges: [
-      "Rendre accessibles des concepts scientifiques et technologiques parfois complexes à des publics variés",
-      "Concevoir des ateliers pratiques adaptés à différents âges et niveaux scolaires",
-      "Développer une offre pédagogique évolutive tout en maintenant une forte qualité d'accompagnement",
-      "Construire des partenariats durables avec les établissements scolaires, associations et collectivités",
-    ],
-    features: [
-      "Ateliers de programmation (Scratch, Python, développement web)",
-      "Initiation à la robotique et à l'électronique avec Arduino et capteurs",
-      "Découverte de l'intelligence artificielle et des objets connectés",
-      "Expériences scientifiques en chimie et physique",
-      "Projets interdisciplinaires et escape games pédagogiques",
-      "Suivi pédagogique et ressources adaptées aux participants",
-      "Interventions mobiles dans les établissements et structures partenaires",
-      "Formations, conférences et actions de sensibilisation au numérique",
-    ],
-    year: "2025-2026",
-    codeSnippets: [] as CodeSnippet[],
-    images: [
-      "/projects/ateliers360/logo_ateliers360_transparent.png",
-    ],
-  },
-  {
-    id: "cards-game",
-    title: "Jeu de Cartes Multi-Games",
-    subtitle: "Bataille, Belote, Tarot avec IA",
-    description:
-      "Application web de jeu de cartes intégrant plusieurs jeux classiques français avec un joueur IA, interface moderne et système de paramètres.",
-    longDescription:
-      "Projet personnel de développement d'une plateforme de jeu de cartes en ligne. L'application supporte trois jeux : la Bataille, la Belote et le Tarot, chacun avec ses règles spécifiques. Un joueur IA intelligent permet de jouer seul, et l'interface utilisateur est conçue pour une expérience fluide. Le backend est développé en TypeScript avec Deno, et le frontend utilise JavaScript vanilla avec une architecture modulaire.",
-    stack: ["TypeScript", "Deno", "JavaScript", "HTML", "CSS"],
-    status: "En pause",
+      "Application web de gestion de tickets développée avec Symfony dans le cadre d'un projet scolaire. Elle permet le suivi complet du cycle de vie des bugs : création, assignation à un technicien, résolution et validation. Le système inclut des workflows de validation multi-étapes, des entités Doctrine avec lifecycle callbacks, et une suite de tests fonctionnels assurant la stabilité.",
+    stack: ["Symfony", "PHP", "MySQL", "Doctrine", "Twig"],
+    status: "Terminé",
     type: "scolaire" as const,
     link: null,
     github: null,
-    featured: true,
-    color: "#3b82f6",
+    featured: false,
+    color: "#f5c842",
     challenges: [
-      "Implémentation des règles complexes de chaque jeu (Belote, Tarot)",
-      "Développement d'un joueur IA performant pour tous les jeux",
-      "Architecture modulaire pour supporter plusieurs jeux",
+      "Conception d'un workflow de validation multi-étapes robuste",
+      "Gestion des permissions et rôles utilisateurs (RBAC)",
+      "Écriture de tests fonctionnels couvrant tous les scénarios critiques",
     ],
     features: [
-      "Trois jeux intégrés : Bataille, Belote, Tarot",
-      "Joueur IA avec différents niveaux de difficulté",
-      "Interface utilisateur responsive et moderne",
-      "Système de paramètres et sauvegarde des parties",
-      "Architecture backend/frontend séparée",
+      "Dashboard avec métriques et filtres avancés",
+      "Workflow de validation configurable",
+      "Notifications email automatiques",
+      "Export des rapports en CSV",
     ],
-    year: "2025",
+    year: "2024",
     codeSnippets: [
       {
-        label: "Règles de la Belote — calcul des points",
-        language: "typescript",
-        code: `export class BeloteRules implements GameRules {
+        label: "Entité Ticket — Doctrine ORM",
+        language: "php",
+        code: `#[HasLifecycleCallbacks]
+#[ORM\\Entity(repositoryClass: TicketRepository::class)]
+#[Broadcast]
+class Ticket
+{
+    #[ORM\\Id]
+    #[ORM\\GeneratedValue]
+    #[ORM\\Column]
+    private ?int $id = null;
 
-  calculateScore(hand: Card[], trumpSuit: Suit): number {
+    #[ORM\\Column(length: 255)]
+    private ?string $etat = "En attente";
 
-    let score = 0;
+    #[ORM\\ManyToOne(inversedBy: 'tickets')]
+    #[ORM\\JoinColumn(nullable: false)]
+    private Client $client;
 
-    for (const card of hand) {
+    #[ORM\\ManyToOne(inversedBy: 'tickets')]
+    #[ORM\\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    private ?Technicien $technicien;
 
-      if (card.suit === trumpSuit) {
-
-        score += this.trumpValues[card.rank];
-
-      } else {
-
-        score += this.normalValues[card.rank];
-
-      }
-
+    #[PrePersist]
+    public function prePersistCall() {
+        $this->createdAt = new \\DateTime('now');
     }
-
-    return score;
-
-  }
-
-  // Atouts: 7=0, 8=0, 9=14, 10=10, V=20, D=3, R=4, As=11
-
-  private trumpValues = { '7': 0, '8': 0, '9': 14, '10': 10, 'V': 20, 'D': 3, 'R': 4, 'A': 11 };
-
-  private normalValues = { '7': 0, '8': 0, '9': 0, '10': 10, 'V': 2, 'D': 3, 'R': 4, 'A': 11 };
-
-}`,
-      },
-      {
-        label: "Joueur IA — logique de jeu",
-        language: "typescript",
-        code: `export class IAPlayer extends Player {
-
-  playCard(possibleCards: Card[], gameState: GameState): Card {
-
-    // Logique simple : jouer la carte la plus forte possible
-
-    const sorted = possibleCards.sort((a, b) => this.cardValue(b) - this.cardValue(a));
-
-    return sorted[0];
-
-  }
-
-  private cardValue(card: Card): number {
-
-    const rankOrder = ['7', '8', '9', '10', 'V', 'D', 'R', 'A'];
-
-    return rankOrder.indexOf(card.rank);
-
-  }
-
-}`,
-      },
-      {
-        label: "Gestion des parties — sauvegarde",
-        language: "typescript",
-        code: `export class GameSession {
-
-  constructor(private storage: StorageService) {}
-
-  async saveSession(session: SessionData): Promise<void> {
-
-    await this.storage.save('game_session.json', session);
-
-  }
-
-  async loadSession(): Promise<SessionData | null> {
-
-    return await this.storage.load('game_session.json');
-
-  }
-
 }`,
       },
     ] as CodeSnippet[],
-    images: [
-      "/projects/cards-game/home_page.png",
-      "/projects/cards-game/settings_page.png",
-      "/projects/cards-game/config_page.png",
-      "/projects/cards-game/diagramme_classes_1.png",
-      "/projects/cards-game/diagramme_classes_2.png",
-    ],
   },
   {
-    id: "site-histoires-enfants",
-    title: "Histoires pour Enfants",
-    subtitle: "Site interactif d'histoires personnalisées",
+    id: "ecommerce",
+    title: "Airneis E-commerce",
+    subtitle: "Web & Mobile",
     description:
-      "Plateforme web pour enfants permettant de découvrir, créer et gérer des histoires personnalisées avec favoris, historique et berceuses.",
+      "Site et application e-commerce complète avec panier, checkout sécurisé, panel admin et application mobile React Native.",
     longDescription:
-      "Site web conçu pour les enfants, offrant une expérience immersive de lecture et création d'histoires. Le site comprend plusieurs sections : accueil, historique des lectures, favoris, création de nouvelles histoires, lecture, berceuses et corbeille. Développé avec un design moderne utilisant Figma pour la conception, le site est actuellement en développement avec une architecture simple en HTML, CSS et JavaScript.",
-    stack: ["HTML", "CSS", "JavaScript", "Figma"],
-    status: "En pause",
-    type: "personnel" as const,
+      "Plateforme e-commerce complète développée dans le cadre d'un projet scolaire avec Django pour le backend et React/React Native pour le frontend. L'application offre une expérience d'achat fluide sur web et mobile avec catalogue produits, panier persistant, système de paiement, et un panel d'administration complet pour la gestion des commandes.",
+    stack: ["Django", "React", "React Native", "MySQL"],
+    status: "Terminé",
+    type: "scolaire" as const,
     link: null,
-    github: null,
-    featured: true,
-    color: "#f59e0b",
+    github: "https://github.com/NNA-ali/airneis-ecommerce-site",
+    featured: false,
+    color: "#34d399",
     challenges: [
-      "Conception d'une interface adaptée aux enfants",
-      "Gestion de l'état des histoires (favoris, historique)",
-      "Intégration de fonctionnalités interactives simples",
+      "Unification de l'expérience utilisateur entre web et mobile",
+      "Optimisation des performances du panier et du checkout",
+      "Tests de charge et gestion de la concurrence sur le stock",
     ],
     features: [
-      "Section accueil avec navigation intuitive",
-      "Gestion des favoris et historique des lectures",
-      "Création de nouvelles histoires personnalisées",
-      "Lecteur d'histoires avec berceuses intégrées",
-      "Corbeille pour gérer les histoires supprimées",
+      "Catalogue produits avec recherche et filtres",
+      "Panier persistant et checkout sécurisé",
+      "Panel admin pour gestion des commandes",
+      "Application mobile native avec React Native",
     ],
-    year: "2025-2026",
+    year: "2024",
     codeSnippets: [
       {
-        label: "Navigation entre pages",
+        label: "Ajout au panier — API call",
         language: "javascript",
-        code: `function navigateTo(page) {
+        code: `export const addToCart = async (
+  product_id, user_id, qty, price,
+  shipping_amount, current_address, color, size, cart_id
+) => {
+  const formData = new FormData();
+  formData.append('product', product_id);
+  formData.append('user', user_id);
+  formData.append('qty', qty);
+  formData.append('price', price);
+  formData.append('shipping_amount', shipping_amount);
+  formData.append('country', current_address);
+  formData.append('size', size);
+  formData.append('color', color);
+  formData.append('cart_id', cart_id);
 
-  const pages = ['home', 'history', 'favorites', 'new-story', 'reading', 'lullaby', 'trash'];
-
-  pages.forEach(p => {
-
-    document.getElementById(\`\${p}-page\`).style.display = 'none';
-
+  const response = await apiInstance.post('cart-view/', formData);
+  Toast.fire({ icon: 'success', title: 'Added To Cart' });
+};`,
+      },
+    ] as CodeSnippet[],
+  },
+  {
+    id: "docshare",
+    title: "Plateforme Documentaire",
+    subtitle: "Partage & comptes utilisateurs",
+    description:
+      "Système de gestion de projets et partage de documents avec gestion des rôles utilisateurs via WordPress et l'API REST.",
+    longDescription:
+      "Plateforme de gestion de projets et de documents construite sur WordPress avec une couche personnalisée utilisant l'API REST, développée lors d'un stage chez Padem (ONG, Luxembourg). Le système inclut la gestion multi-rôles (administrateur, coordinateur, chef de projet, partenaire, comptable, consultant), l'upload et le partage de documents avec permissions fines, et des modules de visioconférence et réunions.",
+    stack: ["WordPress", "PHP", "JavaScript", "REST API"],
+    status: "Terminé",
+    type: "pro" as const,
+    link: null,
+    github: "https://github.com/NathanCavallier/pademLabCode",
+    featured: false,
+    color: "#f97316",
+    challenges: [
+      "Extension de WordPress au-delà de son usage classique blog/CMS",
+      "Sécurisation de l'upload et du partage de fichiers",
+      "Gestion multi-rôles avec permissions hiérarchiques",
+    ],
+    features: [
+      "Upload et prévisualisation de documents",
+      "Gestion multi-rôles (admin, coordinateur, chef de projet, etc.)",
+      "Modules visioconférence et réunions intégrés",
+      "Historique des accès et téléchargements",
+    ],
+    year: "2023-2024",
+    codeSnippets: [
+      {
+        label: "Vérification des rôles utilisateurs",
+        language: "javascript",
+        code: `function checkIfUserIsAdmin() {
+  fetch(users_list.urls.Administrateur, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' }
+  })
+  .then(response => response.json())
+  .then(data => {
+    const emails = data.map(item => item.chief_email);
+    if (emails.includes(userEmail)) {
+      userRole = 'Administrateur';
+      document.getElementById('userRoleToDispaly')
+        .style.backgroundColor =
+          users_list.bacground_colors.Administrateur;
+    } else {
+      checkIfUserIsCoordinator(); // chaîne de vérification
+    }
   });
-
-  document.getElementById(\`\${page}-page\`).style.display = 'block';
-
-  updateNavigation(page);
-
 }`,
       },
     ] as CodeSnippet[],
-    images: [
-      "/projects/site-histoires-enfants/home_page.png",
-      "/projects/site-histoires-enfants/history_page.png",
-      "/projects/site-histoires-enfants/favorites_page.png",
-      "/projects/site-histoires-enfants/new_story_page.png",
-      "/projects/site-histoires-enfants/reading_page.png",
-      "/projects/site-histoires-enfants/lullaby_page.png",
-      "/projects/site-histoires-enfants/trash_page.png",
-    ],
   },
   {
     id: "robot-dashboard",
