@@ -9,7 +9,7 @@
     "cta": "Get in touch"
   },
   "hero": {
-    "badge": "Available — Internship & Work-study 2026",
+    "badge": "Available — Internship & Work-study 2026 & 2027",
     "role": "Full-Stack Developer",
     "tagline": "I build web, mobile and AI applications, from idea to deployment.",
     "cta_projects": "View my projects",
@@ -19,10 +19,12 @@
     "stat_years": "Yrs coding",
     "stat_stack": "Stack",
     "stat_languages": "Languages",
+    "stat_tools": "Tools",
+    "stat_experience": "Experience",
     "seeking_stage_label": "Seeking Internship",
     "seeking_alt_label": "Seeking Work-study",
-    "seeking_stage": "Internship — June 15 to August 07 2026 (10 weeks)",
-    "seeking_alt": "Work-study : September 2026 (4 days in company / 1 day training)"
+    "seeking_stage": "Internship —  January/February 2027 (3 to 6 months)",
+    "seeking_alt": "Work-study : September/October 2026 (4 days in company / 1 day training)"
   },
   "projects": {
     "section_label": "// Projects",
@@ -184,7 +186,7 @@
     "experiences": "Experience",
     "education": "Education",
     "availability_label": "Availability",
-    "availability_stage": "Internship — June to August 2026",
+    "availability_stage": "Internship — January/February 2027 (3 to 6 months)",
     "availability_alt": "Work-study : September 2026",
     "availability_rhythm": "Work-study schedule: 4 days in company / 1 day training",
     "type_projet": "Project",
@@ -219,7 +221,7 @@
     "location_label": "Location",
     "linkedin_label": "LinkedIn",
     "cv_title": "Download my CVs",
-    "cv_stage": "Internship Resume (Jun–Aug 2026)",
+    "cv_stage": "Internship Resume (Jan./Feb. 2027)",
     "cv_alt": "Work-study Resume (Sep. 2026)",
     "form_name": "Name",
     "form_email": "Email",

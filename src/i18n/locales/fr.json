@@ -9,7 +9,7 @@
     "cta": "Me contacter"
   },
   "hero": {
-    "badge": "Disponible pour Alternance 2026",
+    "badge": "Disponible pour Alternance 2026 & 2027",
     "role": "Développeur Full-Stack",
     "tagline": "Je conçois des applications web, mobiles et IA, en partant de l'idée au déploiement.",
     "cta_projects": "Voir mes projets",
@@ -19,10 +19,12 @@
     "stat_years": "Ans de dev",
     "stat_stack": "Stack",
     "stat_languages": "Langues",
+    "stat_tools": "Outils",
+    "stat_experience": "Expériences",
     "seeking_stage_label": "Recherche de Stage",
     "seeking_alt_label": "Recherche d'Alternance",
-    "seeking_stage": "Stage — Du 15 Juin au 07 Août 2026 (10 semaines)",
-    "seeking_alt": "Alternance : Septembre 2026 (rythme 4 jours en entreprise / 1 jour en formation)"
+    "seeking_stage": "Stage — Janvier/Février 2027 (3 à 6 mois)",
+    "seeking_alt": "Alternance : Septembre/Octobre 2026 (rythme 4 jours en entreprise / 1 jour en formation)"
   },
   "projects": {
     "section_label": "// Réalisations",
@@ -184,7 +186,7 @@
     "experiences": "Expériences",
     "education": "Formations",
     "availability_label": "Disponibilité",
-    "availability_stage": "Stage : Juin à Août 2026",
+    "availability_stage": "Stage : Janvier/Février 2027 (3 à 6 mois)",
     "availability_alt": "Alternance : Septembre 2026",
     "availability_rhythm": "Rythme d'alternance : 4 jours en entreprise / 1 jour en formation",
     "type_projet": "Projet",
@@ -219,8 +221,8 @@
     "location_label": "Localisation",
     "linkedin_label": "LinkedIn",
     "cv_title": "Télécharger mes CVs",
-    "cv_stage": "↓ CV Stage (Juin–Août 2026)",
-    "cv_alt": "↓ CV Alternance (Sept. 2026)",
+    "cv_stage": "CV Stage (Janv./Fév. 2027)",
+    "cv_alt": "CV Alternance (Sept. 2026)",
     "form_name": "Nom",
     "form_email": "Email",
     "form_subject": "Sujet",

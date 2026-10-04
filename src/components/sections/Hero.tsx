@@ -171,7 +171,13 @@ export default function Hero() {
           className="mt-20 grid md:grid-cols-2 gap-4"
         >
           {[
-            //{ label: t('hero.seeking_stage_label'), value: t('hero.seeking_stage'), accent: true },
+            // Stage
+            {
+              label: t("hero.seeking_stage_label"),
+              value: t("hero.seeking_stage"),
+              accent: true,
+            },
+            // Alternance
             {
               label: t("hero.seeking_alt_label"),
               value: t("hero.seeking_alt"),
