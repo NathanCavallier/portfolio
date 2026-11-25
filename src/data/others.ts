@@ -127,7 +127,7 @@ interface DisplayMessage {
         year: "2025",
         codeSnippets: [
             {
-                label: "Règles de la Belote — calcul des points",
+                label: "Règles de la Belote | calcul des points",
                 language: "typescript",
                 code: `export class BeloteRules implements GameRules {
 
@@ -162,7 +162,7 @@ interface DisplayMessage {
 }`,
             },
             {
-                label: "Joueur IA — logique de jeu",
+                label: "Joueur IA | logique de jeu",
                 language: "typescript",
                 code: `export class IAPlayer extends Player {
 
@@ -187,7 +187,7 @@ interface DisplayMessage {
 }`,
             },
             {
-                label: "Gestion des parties — sauvegarde",
+                label: "Gestion des parties | sauvegarde",
                 language: "typescript",
                 code: `export class GameSession {
 

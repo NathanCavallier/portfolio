@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: '/portfolio-preview.png',
         width: 1200,
         height: 630,
-        alt: 'Portfolio preview — Nathan Imogo',
+        alt: 'Portfolio preview | Nathan Imogo',
       },
     ],
   },

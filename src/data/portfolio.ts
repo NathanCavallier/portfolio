@@ -216,7 +216,7 @@ interface DisplayMessage {
     year: "2024",
     codeSnippets: [
       {
-        label: "Entité Ticket — Doctrine ORM",
+        label: "Entité Ticket | Doctrine ORM",
         language: "php",
         code: `#[HasLifecycleCallbacks]
 #[ORM\\Entity(repositoryClass: TicketRepository::class)]
@@ -276,7 +276,7 @@ class Ticket
     year: "2024",
     codeSnippets: [
       {
-        label: "Ajout au panier — API call",
+        label: "Ajout au panier | API call",
         language: "javascript",
         code: `export const addToCart = async (
   product_id, user_id, qty, price,
@@ -335,7 +335,7 @@ class Ticket
     year: "2025",
     codeSnippets: [
       {
-        label: "Prédiction IA — tri des déchets",
+        label: "Prédiction IA | tri des déchets",
         language: "python",
         code:
           `def predict_trash(image_path: str, model, class_names: list, img_size: int):
@@ -354,7 +354,7 @@ label, confidence = predict_trash("photo.jpg", model,
     ['papier', 'plastique', 'verre', 'metal', 'autres'], 224)`,
       },
       {
-        label: "Context React — état du robot",
+        label: "Context React | état du robot",
         language: "typescript",
         code: `interface RobotContextType {
   robotState: RobotState | null;
@@ -405,7 +405,7 @@ export const experiences: Experience[] = [
     id: "ateliers360",
     role: "Fondateur & Développeur Full-Stack",
     org: "Ateliers 360",
-    period: "2025 — Présent",
+    period: "2025 | Présent",
     location: "Metz, France",
     description:
       "Création d'Ateliers 360, une plateforme et structure éducative dédiée à la vulgarisation scientifique, à la robotique, à l'intelligence artificielle et au numérique à travers des ateliers pratiques et des projets interdisciplinaires.",
@@ -434,7 +434,7 @@ export const experiences: Experience[] = [
     id: "fusion-jeunesse",
     role: "Coordonnateur Robotique & IA",
     org: "Fusion Jeunesse (ONG)",
-    period: "Fév. — Juin 2025",
+    period: "Fév. | Juin 2025",
     location: "Saint-Avold",
     description:
       "Coordination de projets en robotique et intelligence artificielle pour un public jeune.",
@@ -451,7 +451,7 @@ export const experiences: Experience[] = [
     id: "padem",
     role: "Stagiaire en développement web WordPress",
     org: "PADEM (ONG)",
-    period: "Oct. 2023 — Mai 2024",
+    period: "Oct. 2023 | Mai 2024",
     location: "Luxembourg",
     description:
       "Conception et développement de PADEM Lab, une plateforme de suivi de projets pour les équipes de l’ONG et leurs partenaires.",
@@ -471,7 +471,7 @@ export const experiences: Experience[] = [
     id: "vr-time",
     role: "Alternant Communication Digitale",
     org: "Vr-Time (Centre de loisirs)",
-    period: "Sept. 2021 — Mars 2022",
+    period: "Sept. 2021 | Mars 2022",
     location: "Augny",
     description:
       "Gestion de la communication digitale et création de contenus pour un centre de réalité virtuelle.",
@@ -489,7 +489,7 @@ export const experiences: Experience[] = [
     id: "vitesco",
     role: "Stagiaire Développeur Informatique",
     org: "Vitesco Technologies",
-    period: "Juil. — Août 2020",
+    period: "Juil. | Août 2020",
     location: "Faulquemont",
     description:
       "Développement et maintenance d’une application C# en environnement industriel.",
@@ -506,7 +506,7 @@ export const experiences: Experience[] = [
     id: "leclerc",
     role: "Employé commercial – vendeur",
     org: "E. Leclerc",
-    period: "Juil. — Août 2019",
+    period: "Juil. | Août 2019",
     location: "Saint-Dié-des-Vosges",
     description: "Vente et relation client en grande distribution.",
     type: "pro",

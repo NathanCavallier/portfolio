@@ -130,7 +130,7 @@ export default function Parcours() {
                       {exp.org}
                     </p>
                     <p className="text-sm text-muted">
-                      {exp.location && `${exp.location} — `}
+                      {exp.location && `${exp.location} | `}
                       {exp.description}
                     </p>
                   </button>

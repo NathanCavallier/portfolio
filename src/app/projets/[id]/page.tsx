@@ -12,7 +12,7 @@ export function generateMetadata({ params }: { params: { id: string } }) {
   const project = projects.find((p) => p.id === params.id)
   if (!project) return { title: 'Projet introuvable' }
   return {
-    title: `${project.title} — Nathan Imogo`,
+    title: `${project.title} | Nathan Imogo`,
     description: project.description,
   }
 }

@@ -28,7 +28,7 @@
     "section_label": "// Réalisations",
     "title": "Mes",
     "title_accent": "Projets",
-    "description": "Des applications web, mobiles et IA conçues avec soin — du prototype au produit déployé.",
+    "description": "Des applications web, mobiles et IA conçues avec soin, du prototype au produit déployé.",
     "view": "Voir le projet",
     "view_details": "Voir le détail",
     "show_all": "Voir tous les projets ({{count}})",
@@ -230,7 +230,7 @@
     "title": "À",
     "title_accent": "Propos",
     "text": "Ma formation en génie électrique et informatique industrielle m’a amené vers le développement logiciel. Je travaille avec TypeScript, Node.js, C#/.NET et SQL, et je m’appuie sur les tests automatisés pour vérifier les parcours utilisateurs. Au Luxembourg, j’ai conçu PADEM Lab, une plateforme WordPress qui rassemble le suivi des projets et les documents d’une ONG.",
-    "signature": "— Nathan"
+    "signature": "Nathan Imogo – Développeur full-stack junior"
   },
   "hobbies": {
     "section_label": "// Au-delà du code",

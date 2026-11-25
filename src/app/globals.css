@@ -151,7 +151,7 @@ body::before {
   }
 }
 
-/* ─── Custom cursor — hide default only on homepage pointer devices ── */
+/* ─── Custom cursor | hide default only on homepage pointer devices ── */
 @media (pointer: fine) {
   .custom-cursor-enabled * {
     cursor: none !important;

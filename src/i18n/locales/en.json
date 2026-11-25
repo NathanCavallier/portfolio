@@ -28,7 +28,7 @@
     "section_label": "// Projects",
     "title": "My",
     "title_accent": "Projects",
-    "description": "Web, mobile and AI applications crafted with care — from prototype to production.",
+    "description": "Web, mobile and AI applications crafted with care, from prototype to production.",
     "view": "View project",
     "view_details": "View details",
     "show_all": "View all projects ({{count}})",
@@ -410,13 +410,13 @@
     "title": "About",
     "title_accent": "Me",
     "text": "My background in electrical engineering and industrial computing led me to software development. I work with TypeScript, Node.js, C#/.NET, and SQL, using automated tests to check user flows. In Luxembourg, I built PADEM Lab, a WordPress platform that brings an NGO’s project tracking and documents together.",
-    "signature": "— Nathan"
+    "signature": "Nathan Imogo - Junior Full-Stack Developer"
   },
   "hobbies": {
     "section_label": "// Beyond the code",
     "title": "My",
     "title_accent": "Personality",
-    "description": "What defines me beyond the lines of code — the passions that fuel my creativity."
+    "description": "What defines me beyond the lines of code: the passions that fuel my creativity."
   },
   "contact": {
     "section_label": "// Let's talk",
