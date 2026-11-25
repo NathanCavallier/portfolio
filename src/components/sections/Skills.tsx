@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { skills } from '@/data/portfolio'
 import FadeUp from '@/components/ui/FadeUp'
 // imports icones pour les catégories de skills
-import { FaCode, FaDatabase, FaMobileAlt, FaServer } from 'react-icons/fa'
+import { FaCode, FaDatabase, FaServer, FaWordpress } from 'react-icons/fa'
 
 export default function Skills() {
   const { t } = useTranslation()
@@ -13,8 +13,8 @@ export default function Skills() {
   const categories = [
     { labelKey: 'skills.cat_frontend', key: 'frontend' as const, icon: <FaCode />, color: 'text-accent' },
     { labelKey: 'skills.cat_backend', key: 'backend' as const, icon: <FaServer />, color: 'text-purple-400' },
-    { labelKey: 'skills.cat_mobile', key: 'mobile' as const, icon: <FaMobileAlt />, color: 'text-emerald-400' },
     { labelKey: 'skills.cat_data', key: 'data' as const, icon: <FaDatabase />, color: 'text-orange-400' },
+    { labelKey: 'skills.cat_wordpress', key: 'wordpress' as const, icon: <FaWordpress />, color: 'text-emerald-400' },
   ]
 
   return (
@@ -47,7 +47,7 @@ export default function Skills() {
                     className="text-sm text-foreground/80 font-body flex items-center gap-2"
                   >
                     <span className={`w-1 h-1 rounded-full flex-shrink-0 ${color.replace('text-', 'bg-')}`} />
-                    {skill}
+                    {t(`skills.labels.${skill}`, { defaultValue: skill })}
                   </li>
                 ))}
               </ul>
@@ -76,8 +76,8 @@ export default function Skills() {
         <FadeUp delay={0.3} className="mt-6 grid sm:grid-cols-2 gap-4">
           {skills.languages.map(({ lang, level }) => (
             <div key={lang} className="flex items-center justify-between p-4 rounded-2xl border border-border/50 bg-bg-card">
-              <span className="font-display font-semibold text-foreground">{lang}</span>
-              <span className="text-sm font-mono text-accent">{level}</span>
+              <span className="font-display font-semibold text-foreground">{t(`skills.labels.${lang}`, { defaultValue: lang })}</span>
+              <span className="text-sm font-mono text-accent">{t(`skills.labels.${level}`, { defaultValue: level })}</span>
             </div>
           ))}
         </FadeUp>

@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { education, experiences } from "@/data/portfolio";
 import FadeUp from "@/components/ui/FadeUp";
-import entry from "next/dist/server/typescript/rules/entry";
 
 const typeColors: Record<string, string> = {
   projet: "bg-accent text-bg",
@@ -15,9 +15,29 @@ const typeColors: Record<string, string> = {
   entrepreneurial: "bg-blue-400 text-bg",
 };
 
+const visibleExperiences = experiences.filter(
+  ({ type }) => type !== "stage" && type !== "alternance",
+);
+
 export default function Parcours() {
   const { t } = useTranslation();
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const localizedExperiences = visibleExperiences.map((experience) => {
+    if (!experience.projectId) return experience;
+
+    const key = `journey.project_experiences.${experience.projectId}`;
+    return {
+      ...experience,
+      role: t(`${key}.role`, { defaultValue: experience.role }),
+      period: t(`${key}.period`, { defaultValue: experience.period }),
+      description: t(`${key}.description`, { defaultValue: experience.description }),
+      missions: t(`${key}.missions`, {
+        returnObjects: true,
+        defaultValue: experience.missions,
+      }) as string[],
+      result: t(`${key}.result`, { defaultValue: experience.result }),
+    };
+  });
 
   const typeLabel = (type: string) => {
     const map: Record<string, string> = {
@@ -55,7 +75,7 @@ export default function Parcours() {
             </h3>
             <div className="space-y-0 relative">
               <div className="absolute left-3 top-2 bottom-2 w-px bg-gradient-to-b from-accent/40 via-accent/10 to-transparent" />
-              {experiences.map((exp, i) => (
+              {localizedExperiences.map((exp, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, x: -20 }}
@@ -85,6 +105,7 @@ export default function Parcours() {
 
                   <button
                     type="button"
+                    aria-expanded={expandedIndex === i}
                     onClick={() => toggleExpand(i)}
                     className="w-full text-left space-y-2 cursor-pointer group"
                   >
@@ -171,6 +192,14 @@ export default function Parcours() {
                               {exp.result}
                             </p>
                           </div>
+                          {exp.projectId && (
+                            <Link
+                              href={`/projets/${exp.projectId}`}
+                              className="inline-flex text-sm font-semibold text-accent hover:underline"
+                            >
+                              {t("journey.case_study")}
+                            </Link>
+                          )}
                         </div>
                       </motion.div>
                     )}
@@ -225,14 +254,8 @@ export default function Parcours() {
               <p className="font-mono text-xs text-accent uppercase tracking-widest mb-2">
                 {t("journey.availability_label")}
               </p>
-              <p className="font-display font-bold text-foreground mb-1">
-                {t("journey.availability_stage")}
-              </p>
-              <p className="font-display font-bold text-foreground mb-3">
-                {t("journey.availability_alt")}
-              </p>
-              <p className="text-xs text-muted font-mono">
-                {t("journey.availability_rhythm")}
+              <p className="font-display font-bold text-foreground">
+                {t("hero.search_region")}
               </p>
             </FadeUp>
           </div>

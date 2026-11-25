@@ -9,22 +9,20 @@
     "cta": "Get in touch"
   },
   "hero": {
-    "badge": "Available — Internship & Work-study 2026 & 2027",
-    "role": "Full-Stack Developer",
-    "tagline": "I build web, mobile and AI applications, from idea to deployment.",
+    "badge": "Seeking IT roles",
+    "role": "Junior Full-Stack Developer",
+    "tagline": "I build web applications and APIs. I investigate bugs, automate tasks, and document solutions.",
     "cta_projects": "View my projects",
     "cta_contact": "Get in touch",
-    "cta_cv": "Resume",
+    "cta_cv": "View my CV (French)",
     "stat_projects": "Projects",
     "stat_years": "Yrs coding",
     "stat_stack": "Stack",
     "stat_languages": "Languages",
     "stat_tools": "Tools",
     "stat_experience": "Experience",
-    "seeking_stage_label": "Seeking Internship",
-    "seeking_alt_label": "Seeking Work-study",
-    "seeking_stage": "Internship —  January/February 2027 (3 to 6 months)",
-    "seeking_alt": "Work-study : September/October 2026 (4 days in company / 1 day training)"
+    "cta_padem": "Explore PADEM Lab",
+    "search_region": "Grand Est, France and Luxembourg"
   },
   "projects": {
     "section_label": "// Projects",
@@ -123,19 +121,25 @@
         ]
       },
       "docshare": {
-        "subtitle": "Project management & documents",
-        "description": "Project management and document sharing system with multi-role management via WordPress and the REST API.",
-        "longDescription": "A project management and document sharing platform built on WordPress with a custom layer using the REST API, developed during an internship at Padem (NGO, Luxembourg). The system includes multi-role management (admin, coordinator, project manager, partner, accountant, consultant), document upload and sharing with fine-grained permissions, and video conferencing and meeting modules.",
+        "subtitle": "Collaborative WordPress platform",
+        "description": "Built for an international NGO, PADEM Lab gives teams and partners one place to track projects, share documents, and communicate.",
+        "longDescription": "PADEM’s teams tracked projects across several tools, while documents and conversations were scattered across folders and email. During my internship in Luxembourg, I gathered requirements with the team, designed the user flows and mockups, and built PADEM Lab to bring that work together in WordPress.",
         "features": [
-          "Document upload and preview",
-          "Multi-role management (admin, coordinator, project manager, etc.)",
-          "Integrated video conferencing and meeting modules",
-          "Access and download history"
+          "Dashboard and dedicated spaces for projects, discussions, members, and resources.",
+          "Views and access tailored to five roles. Administrator, project manager, consultant, accountant, and partner.",
+          "Document sharing and organization into folders.",
+          "Sign-in, registration, and password reset flows."
         ],
         "challenges": [
-          "Extending WordPress beyond its classic blog/CMS usage",
-          "Securing file upload and sharing",
-          "Multi-role management with hierarchical permissions"
+          "Adapt the Lativ theme with child themes and role-based views.",
+          "Connect the JavaScript interface to custom REST APIs in PHP to create, view, edit, and delete projects and manage roles and files.",
+          "Configure WP User Manager, FileBird, Shared Files, Popup Maker, GTranslate, and miniOrange, and resolve plugin conflicts."
+        ],
+        "delivery": "I tracked priorities on a Kanban board and adjusted features in regular check-ins with my internship supervisor. I contributed to the functional specification and wrote onboarding guides, including one for the Projects tab. PADEM’s leadership invited me to continue developing the platform after the internship.",
+        "images": [
+          "Projects workspace",
+          "Sign-in screen",
+          "Registration screen"
         ]
       },
       "ever-prisoners": {
@@ -167,17 +171,39 @@
     "view_project": "View project",
     "source_code": "Source code",
     "not_found": "Project not found",
-    "back_link": "Back to projects"
+    "back_link": "Back to projects",
+    "delivery": "Project management and onboarding",
+    "gallery": "Project screenshots",
+    "image_number": "Screenshot {{number}}",
+    "open_image": "Open",
+    "close_image": "Close preview",
+    "open_image_tab": "Open in a new tab",
+    "download_image": "Download",
+    "download_disabled": "Download unavailable"
   },
   "skills": {
     "section_label": "// Expertise",
     "title": "Technical",
     "title_accent": "Skills",
-    "cat_frontend": "Frontend",
+    "cat_frontend": "Frontend and mobile",
     "cat_backend": "Backend",
-    "cat_mobile": "Mobile",
     "cat_data": "Data & DevOps",
-    "cat_tools": "Software & Tools"
+    "cat_tools": "Tools, testing and workflows",
+    "cat_wordpress": "WordPress",
+    "labels": {
+      "Thèmes enfants": "Child themes",
+      "Intégration de plugins": "Plugin integration",
+      "Rôles et permissions": "Roles and permissions",
+      "API REST WordPress": "WordPress REST API",
+      "Symfony (notions)": "Symfony (basics)",
+      "Django (notions)": "Django (basics)",
+      "Docker (en cours)": "Docker (learning)",
+      "CI/CD (en cours)": "CI/CD (learning)",
+      "Français": "French",
+      "Anglais": "English",
+      "Natif": "Native",
+      "Technique et professionnel": "Technical and professional"
+    }
   },
   "journey": {
     "section_label": "// History",
@@ -185,10 +211,7 @@
     "title_accent": "Journey",
     "experiences": "Experience",
     "education": "Education",
-    "availability_label": "Availability",
-    "availability_stage": "Internship — January/February 2027 (3 to 6 months)",
-    "availability_alt": "Work-study : September 2026",
-    "availability_rhythm": "Work-study schedule: 4 days in company / 1 day training",
+    "availability_label": "Job search",
     "type_projet": "Project",
     "type_pro": "Professional",
     "type_stage": "Internship",
@@ -196,13 +219,28 @@
     "type_entrepreneurial": "Entrepreneurial",
     "missions": "Missions",
     "detail_stack": "Tech stack",
-    "result": "Result"
+    "result": "Result",
+    "case_study": "Read the PADEM Lab case study",
+    "project_experiences": {
+      "docshare": {
+        "role": "WordPress Development Intern",
+        "period": "Oct. 2023 – May 2024",
+        "description": "Designed and built PADEM Lab, a project tracking platform for the NGO’s teams and partners.",
+        "missions": [
+          "Gathered requirements with the team, contributed to the specification, and created mockups in Canva.",
+          "Developed Lativ child themes and tailored views and access to five user roles.",
+          "Configured plugins and built PHP REST APIs for the JavaScript interface.",
+          "Prioritized work with Kanban, fixed bugs, and wrote onboarding guides."
+        ],
+        "result": "PADEM’s leadership invited me to continue developing the platform after the internship."
+      }
+    }
   },
   "about": {
     "section_label": "// Who am I",
     "title": "About",
     "title_accent": "Me",
-    "text": "Passionate about tech since day one, I code because I love turning ideas into real products that people actually use. What sets me apart? I think product before code — user first, stack second. I'm equally comfortable prototyping an interface or architecting a backend. And when I'm not coding, I create narrative universes or explore the latest advances in AI.",
+    "text": "My background in electrical engineering and industrial computing led me to software development. I work with TypeScript, Node.js, C#/.NET, and SQL, using automated tests to check user flows. In Luxembourg, I built PADEM Lab, a WordPress platform that brings an NGO’s project tracking and documents together.",
     "signature": "— Nathan"
   },
   "hobbies": {
@@ -215,26 +253,29 @@
     "section_label": "// Let's talk",
     "title": "Get in",
     "title_accent": "Touch",
-    "description": "Looking for a passionate developer for an internship or work-study? Write to me.",
+    "description": "Hiring in Grand Est, France, or Luxembourg? Let’s discuss roles in software development, application support, or automation.",
     "email_label": "Email",
     "phone_label": "Phone",
-    "location_label": "Location",
     "linkedin_label": "LinkedIn",
-    "cv_title": "Download my CVs",
-    "cv_stage": "Internship Resume (Jan./Feb. 2027)",
-    "cv_alt": "Work-study Resume (Sep. 2026)",
+    "cv_title": "Junior Development and Application Support CV (French)",
     "form_name": "Name",
     "form_email": "Email",
     "form_subject": "Subject",
     "form_message": "Message",
     "form_name_ph": "Your name",
     "form_email_ph": "your@email.com",
-    "form_subject_ph": "Work-study proposal...",
+    "form_subject_ph": "Job title or subject",
     "form_message_ph": "Describe your offer or project...",
     "form_submit": "Send message",
     "form_sending": "Sending...",
     "form_success": "Message sent successfully!",
-    "form_error": "An error occurred. Please try again."
+    "form_error": "An error occurred. Please try again.",
+    "cv_download": "Download CV",
+    "cv_preview": "Preview",
+    "cv_preview_title": "CV preview",
+    "cv_close": "Close CV preview",
+    "cv_open": "Open in a new tab",
+    "search_region_label": "Target locations"
   },
   "promo": {
     "section_label": "// Share",
@@ -246,6 +287,6 @@
     "twitter": "Share on Twitter",
     "linkedin": "Share on LinkedIn",
     "preview_label": "Site preview",
-    "share_text": "Check out Nathan Imogo's portfolio — Full-Stack Developer. https://portfolio.imogo.org"
+    "share_text": "Nathan Imogo, a junior full-stack developer, is seeking IT roles in Grand Est, France, and Luxembourg. https://portfolio.imogo.org"
   }
 }

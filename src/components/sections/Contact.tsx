@@ -70,8 +70,8 @@ export default function Contact() {
     },
     {
       icon: <FaMapMarkerAlt />,
-      labelKey: "contact.location_label",
-      value: profile.location,
+      labelKey: "contact.search_region_label",
+      value: t("hero.search_region"),
       href: null,
     },
     {
@@ -146,21 +146,18 @@ export default function Contact() {
               <div className="flex flex-col gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <a
-                    href="/Nathan_CV_Developpeur_informatique_fullstack_mewo.pdf"
+                    href={profile.cv}
                     download
                     className="flex items-center gap-2 text-sm font-mono text-gold hover:text-foreground transition-colors"
                   >
-                    {t("contact.cv_alt")}
+                    {t("contact.cv_download")}
                   </a>
                   <button
                     type="button"
-                    onClick={() =>
-                      setSelectedCV(
-                        "/Nathan_CV_Developpeur_informatique_fullstack_mewo.pdf",
-                      )}
+                    onClick={() => setSelectedCV(profile.cv)}
                     className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-3 py-2 text-sm font-mono text-gold transition hover:bg-gold/10"
                   >
-                    Aperçu
+                    {t("contact.cv_preview")}
                   </button>
                 </div>
               </div>
@@ -258,6 +255,7 @@ export default function Contact() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           role="dialog"
           aria-modal="true"
+          aria-labelledby="cv-preview-title"
           onClick={() => setSelectedCV(null)}
         >
           <div
@@ -268,18 +266,18 @@ export default function Contact() {
               type="button"
               onClick={() => setSelectedCV(null)}
               className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow-sm transition hover:bg-white dark:bg-gray-900/90 dark:text-white"
-              aria-label="Fermer"
+              aria-label={t("contact.cv_close")}
             >
               ✕
             </button>
             <iframe
               src={selectedCV}
-              title="Aperçu du CV"
+              title={t("contact.cv_preview_title")}
               className="h-[80vh] w-full bg-gray-100 dark:bg-gray-900"
             />
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-gray-50 dark:bg-gray-900">
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Aperçu du CV
+              <span id="cv-preview-title" className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                {t("contact.cv_preview_title")}
               </span>
               <div className="flex items-center gap-2">
                 <a
@@ -288,14 +286,14 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-300 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200"
                 >
-                  Ouvrir dans un nouvel onglet
+                  {t("contact.cv_open")}
                 </a>
                 <a
                   href={selectedCV}
                   download
                   className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-300 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200"
                 >
-                  Télécharger
+                  {t("contact.cv_download")}
                 </a>
               </div>
             </div>

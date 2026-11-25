@@ -9,22 +9,20 @@
     "cta": "Me contacter"
   },
   "hero": {
-    "badge": "Disponible pour Alternance 2026 & 2027",
-    "role": "Développeur Full-Stack",
-    "tagline": "Je conçois des applications web, mobiles et IA, en partant de l'idée au déploiement.",
+    "badge": "En recherche d’emploi en IT",
+    "role": "Développeur full-stack junior",
+    "tagline": "Je développe des applications web et des API. J’analyse les anomalies, automatise des tâches et documente les solutions.",
     "cta_projects": "Voir mes projets",
     "cta_contact": "Me contacter",
-    "cta_cv": "CV Alternance Full-Stack",
+    "cta_cv": "Voir mon CV",
     "stat_projects": "Projets",
     "stat_years": "Ans de dev",
     "stat_stack": "Stack",
     "stat_languages": "Langues",
     "stat_tools": "Outils",
     "stat_experience": "Expériences",
-    "seeking_stage_label": "Recherche de Stage",
-    "seeking_alt_label": "Recherche d'Alternance",
-    "seeking_stage": "Stage — Janvier/Février 2027 (3 à 6 mois)",
-    "seeking_alt": "Alternance : Septembre/Octobre 2026 (rythme 4 jours en entreprise / 1 jour en formation)"
+    "cta_padem": "Découvrir PADEM Lab",
+    "search_region": "Grand Est et Luxembourg"
   },
   "projects": {
     "section_label": "// Réalisations",
@@ -123,19 +121,25 @@
         ]
       },
       "docshare": {
-        "subtitle": "Gestion de projets & documents",
-        "description": "Système de gestion de projets et partage de documents avec gestion multi-rôles via WordPress et l'API REST.",
-        "longDescription": "Plateforme de gestion de projets et de documents construite sur WordPress avec une couche personnalisée utilisant l'API REST, développée lors d'un stage chez Padem (ONG, Luxembourg). Le système inclut la gestion multi-rôles (administrateur, coordinateur, chef de projet, partenaire, comptable, consultant), l'upload et le partage de documents, et des modules de visioconférence et réunions.",
+        "subtitle": "Plateforme collaborative WordPress",
+        "description": "Conçue pour une ONG internationale, PADEM Lab centralise le suivi des projets, les documents et les échanges entre les équipes et leurs partenaires.",
+        "longDescription": "Les équipes de PADEM suivaient leurs projets avec plusieurs outils, et les documents et échanges se dispersaient entre les dossiers et les e-mails. Lors de mon stage au Luxembourg, j’ai analysé les besoins avec l’équipe, conçu les parcours et les maquettes, puis développé PADEM Lab pour réunir ces usages dans un espace WordPress commun.",
         "features": [
-          "Upload et prévisualisation de documents",
-          "Gestion multi-rôles (admin, coordinateur, chef de projet, etc.)",
-          "Modules visioconférence et réunions intégrés",
-          "Historique des accès et téléchargements"
+          "Tableau de bord et espaces dédiés aux projets, discussions, membres et ressources.",
+          "Accès et affichage adaptés à cinq rôles. Administrateur, chef de projet, consultant, comptable et partenaire.",
+          "Partage de documents et classement des ressources dans des dossiers.",
+          "Parcours de connexion, d’inscription et de réinitialisation du mot de passe."
         ],
         "challenges": [
-          "Extension de WordPress au-delà de son usage classique blog/CMS",
-          "Sécurisation de l'upload et du partage de fichiers",
-          "Gestion multi-rôles avec permissions hiérarchiques"
+          "Adapter le thème Lativ avec des thèmes enfants et des vues dynamiques selon le rôle.",
+          "Relier l’interface JavaScript à des API REST en PHP pour créer, consulter, modifier et supprimer les projets, ainsi que pour gérer les rôles et les fichiers.",
+          "Configurer WP User Manager, FileBird, Shared Files, Popup Maker, GTranslate et miniOrange, puis résoudre les conflits entre extensions."
+        ],
+        "delivery": "J’ai suivi les priorités sur un tableau Kanban et ajusté les fonctionnalités avec ma tutrice lors des points réguliers. J’ai contribué au cahier des charges et rédigé des guides de prise en main, dont un guide pour l’onglet Projets. Les responsables de PADEM m’ont proposé de poursuivre le développement après le stage.",
+        "images": [
+          "Espace Projets",
+          "Écran de connexion",
+          "Écran d’inscription"
         ]
       },
       "ever-prisoners": {
@@ -167,17 +171,25 @@
     "view_project": "Voir le projet",
     "source_code": "Code source",
     "not_found": "Projet introuvable",
-    "back_link": "← Retour aux projets"
+    "back_link": "← Retour aux projets",
+    "delivery": "Suivi du projet et prise en main",
+    "gallery": "Captures du projet",
+    "image_number": "Capture {{number}}",
+    "open_image": "Ouvrir",
+    "close_image": "Fermer l’aperçu",
+    "open_image_tab": "Ouvrir dans un nouvel onglet",
+    "download_image": "Télécharger",
+    "download_disabled": "Téléchargement désactivé"
   },
   "skills": {
     "section_label": "// Expertise",
     "title": "Compétences",
     "title_accent": "Techniques",
-    "cat_frontend": "Frontend",
+    "cat_frontend": "Frontend et mobile",
     "cat_backend": "Backend",
-    "cat_mobile": "Mobile",
     "cat_data": "Data & DevOps",
-    "cat_tools": "Logiciels & Outils"
+    "cat_tools": "Outils, tests et méthodes",
+    "cat_wordpress": "WordPress"
   },
   "journey": {
     "section_label": "// Historique",
@@ -185,10 +197,7 @@
     "title_accent": "Parcours",
     "experiences": "Expériences",
     "education": "Formations",
-    "availability_label": "Disponibilité",
-    "availability_stage": "Stage : Janvier/Février 2027 (3 à 6 mois)",
-    "availability_alt": "Alternance : Septembre 2026",
-    "availability_rhythm": "Rythme d'alternance : 4 jours en entreprise / 1 jour en formation",
+    "availability_label": "Recherche d’emploi",
     "type_projet": "Projet",
     "type_pro": "Professionnel",
     "type_stage": "Stage",
@@ -196,13 +205,14 @@
     "type_entrepreneurial": "Entrepreneurial",
     "missions": "Missions",
     "detail_stack": "Stack technique",
-    "result": "Résultat"
+    "result": "Résultat",
+    "case_study": "Voir l’étude de cas PADEM Lab"
   },
   "about": {
     "section_label": "// Qui suis-je",
     "title": "À",
     "title_accent": "Propos",
-    "text": "Passionné par la tech depuis toujours, je code parce que j'aime transformer des idées en produits concrets que les gens utilisent vraiment. Ce qui me différencie ? Je pense produit avant de penser code : l'utilisateur d'abord, la stack ensuite. Je suis autant à l'aise à prototyper une interface qu'à architecturer un backend. Et quand je ne code pas, je dessine des univers narratifs ou j'explore les dernières avancées en IA.",
+    "text": "Ma formation en génie électrique et informatique industrielle m’a amené vers le développement logiciel. Je travaille avec TypeScript, Node.js, C#/.NET et SQL, et je m’appuie sur les tests automatisés pour vérifier les parcours utilisateurs. Au Luxembourg, j’ai conçu PADEM Lab, une plateforme WordPress qui rassemble le suivi des projets et les documents d’une ONG.",
     "signature": "— Nathan"
   },
   "hobbies": {
@@ -215,26 +225,29 @@
     "section_label": "// Parlons",
     "title": "Prendre",
     "title_accent": "Contact",
-    "description": "Vous cherchez un développeur passionné pour un stage ou une alternance ? Écrivez-moi.",
+    "description": "Vous recrutez dans le Grand Est ou au Luxembourg ? Échangeons sur un poste en développement logiciel, en support applicatif ou en automatisation.",
     "email_label": "Email",
     "phone_label": "Téléphone",
-    "location_label": "Localisation",
     "linkedin_label": "LinkedIn",
-    "cv_title": "Télécharger mes CVs",
-    "cv_stage": "CV Stage (Janv./Fév. 2027)",
-    "cv_alt": "CV Alternance (Sept. 2026)",
+    "cv_title": "CV Développement junior et support applicatif",
     "form_name": "Nom",
     "form_email": "Email",
     "form_subject": "Sujet",
     "form_message": "Message",
     "form_name_ph": "Votre nom",
     "form_email_ph": "votre@email.com",
-    "form_subject_ph": "Proposition de stage / alternance...",
+    "form_subject_ph": "Intitulé du poste ou objet du message",
     "form_message_ph": "Décrivez votre offre ou votre projet...",
     "form_submit": "Envoyer le message",
     "form_sending": "Envoi...",
     "form_success": "Message envoyé avec succès !",
-    "form_error": "Une erreur est survenue. Réessayez."
+    "form_error": "Une erreur est survenue. Réessayez.",
+    "cv_download": "Télécharger le CV",
+    "cv_preview": "Aperçu",
+    "cv_preview_title": "Aperçu du CV",
+    "cv_close": "Fermer l’aperçu du CV",
+    "cv_open": "Ouvrir dans un nouvel onglet",
+    "search_region_label": "Zones de recherche"
   },
   "promo": {
     "section_label": "// Partage",
@@ -246,6 +259,6 @@
     "twitter": "Partager sur Twitter",
     "linkedin": "Partager sur LinkedIn",
     "preview_label": "Aperçu du site",
-    "share_text": "Découvrez le portfolio de Nathan Imogo — développeur Full-Stack. https://portfolio.imogo.org"
+    "share_text": "Nathan Imogo, développeur full-stack junior, recherche un emploi dans le Grand Est ou au Luxembourg. https://portfolio.imogo.org"
   }
 }

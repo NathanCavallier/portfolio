@@ -22,6 +22,7 @@ interface Project {
   color: string
   challenges: string[]
   features: string[]
+  delivery?: string
   year: string
   codeSnippets?: CodeSnippet[]
   images?: string[]
@@ -58,6 +59,10 @@ export default function ProjectDetail({ project }: { project: Project }) {
   const longDesc = t(`projects.items.${project.id}.longDescription`, { defaultValue: project.longDescription })
   const features = t(`projects.items.${project.id}.features`, { returnObjects: true, defaultValue: project.features }) as string[]
   const challenges = t(`projects.items.${project.id}.challenges`, { returnObjects: true, defaultValue: project.challenges }) as string[]
+  const imageCaption = (index: number) =>
+    t(`projects.items.${project.id}.images.${index}`, {
+      defaultValue: t('project_detail.image_number', { number: index + 1 }),
+    })
 
   const tc = typeColors[project.type]
   const typeLabel = t(`projects.type_${project.type}`, { defaultValue: project.type })
@@ -187,6 +192,15 @@ export default function ProjectDetail({ project }: { project: Project }) {
           </div>
         </motion.div>
 
+        {project.delivery && (
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{t('project_detail.delivery')}</h2>
+            <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-lg">
+              {t(`projects.items.${project.id}.delivery`, { defaultValue: project.delivery })}
+            </p>
+          </div>
+        )}
+
         {/* Code Snippets */}
         {project.codeSnippets && project.codeSnippets.length > 0 && (
           <motion.div
@@ -226,7 +240,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45, duration: 0.5 }}
           >
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Images</h2>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{t('project_detail.gallery')}</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {project.images.map((img, i) => (
                 <div key={i} className="rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
@@ -237,15 +251,15 @@ export default function ProjectDetail({ project }: { project: Project }) {
                   >
                     <img
                       src={img}
-                      alt={`Image ${i + 1}`}
+                      alt={imageCaption(i)}
                       className="w-full h-48 object-cover transition-transform duration-200 group-hover:scale-105"
                     />
                   </button>
-                  <div className="p-3 bg-gray-50 dark:bg-gray-900 flex items-center justify-between gap-3">
+                  <div className="p-3 bg-gray-50 dark:bg-gray-900 space-y-2">
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Aperçu rapide
+                      {imageCaption(i)}
                     </span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-3">
                       <a
                         href={img}
                         target="_blank"
@@ -253,7 +267,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                         className="inline-flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
                       >
                         <FaExternalLinkAlt />
-                        Ouvrir
+                        {t('project_detail.open_image')}
                       </a>
                       {project.id !== 'imuchat' ? (
                         <a
@@ -262,11 +276,11 @@ export default function ProjectDetail({ project }: { project: Project }) {
                           className="inline-flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
                         >
                           <FaExternalLinkAlt />
-                          Télécharger
+                          {t('project_detail.download_image')}
                         </a>
                       ) : (
                         <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
-                          Téléchargement désactivé
+                          {t('project_detail.download_disabled')}
                         </span>
                       )}
                     </div>
@@ -282,6 +296,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
             role="dialog"
             aria-modal="true"
+            aria-labelledby="project-image-title"
             onClick={() => setSelectedImage(null)}
           >
             <div
@@ -292,17 +307,19 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 type="button"
                 onClick={() => setSelectedImage(null)}
                 className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow-sm transition hover:bg-white dark:bg-gray-900/90 dark:text-white"
-                aria-label="Fermer"
+                aria-label={t('project_detail.close_image')}
               >
                 ✕
               </button>
               <img
                 src={selectedImage}
-                alt="Aperçu du projet"
+                alt={imageCaption(project.images?.indexOf(selectedImage) ?? 0)}
                 className="w-full max-h-[80vh] object-contain bg-black"
               />
               <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-gray-50 dark:bg-gray-900">
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Aperçu en grand</span>
+                <span id="project-image-title" className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  {imageCaption(project.images?.indexOf(selectedImage) ?? 0)}
+                </span>
                 <div className="flex items-center gap-2">
                   <a
                     href={selectedImage}
@@ -310,7 +327,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-300 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200"
                   >
-                    Ouvrir dans un nouvel onglet
+                    {t('project_detail.open_image_tab')}
                   </a>
                   {project.id !== 'imuchat' ? (
                     <a
@@ -318,7 +335,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                       download
                       className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-300 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200"
                     >
-                      Télécharger
+                      {t('project_detail.download_image')}
                     </a>
                   ) : null}
                 </div>

@@ -6,26 +6,31 @@ export interface CodeSnippet {
 
 export const profile = {
   name: "Nathan Imogo",
-  title: "Développeur Full-Stack",
+  title: "Développeur full-stack junior",
   tagline:
-    "Je conçois des applications web, mobiles et IA — de l'idée au déploiement.",
+    "Je développe des applications web et des API. J’analyse les anomalies, automatise des tâches et documente les solutions.",
   location: "Metz, France",
   email: "nathan.imogo@outlook.fr",
   phone: "+33 7 53 61 24 71",
   linkedin: "https://www.linkedin.com/in/nathan-imogo",
   github: "https://github.com/NathanCavallier",
-  seeking: [
-    "Stage : Janvier/Février 2027 (3 à 6 mois)",
-    "Alternance : Septembre/Octobre 2026 (4 jours en entreprise / 1 jour en formation)",
-  ],
+  cv: "/Nathan_Imogo_CV_Developpeur_Junior_Support_Applicatif.pdf",
 };
 
 export const about = {
   text:
-    "Passionné par la tech depuis toujours, je code parce que j'aime transformer des idées en produits concrets que les gens utilisent vraiment. Ce qui me différencie ? Je pense produit avant de penser code — l'utilisateur d'abord, la stack ensuite. Je suis autant à l'aise à prototyper une interface qu'à architecturer un backend. Et quand je ne code pas, je dessine des univers narratifs ou j'explore les dernières avancées en IA.",
+    "Ma formation en génie électrique et informatique industrielle m’a amené vers le développement logiciel. Je travaille avec TypeScript, Node.js, C#/.NET et SQL, et je m’appuie sur les tests automatisés pour vérifier les parcours utilisateurs. Au Luxembourg, j’ai conçu PADEM Lab, une plateforme WordPress qui rassemble le suivi des projets et les documents d’une ONG.",
 };
 
 export const skills = {
+  wordpress: [
+    "WordPress",
+    "PHP",
+    "Thèmes enfants",
+    "Intégration de plugins",
+    "Rôles et permissions",
+    "API REST WordPress",
+  ],
   frontend: [
     "React.js",
     "Next.js",
@@ -34,6 +39,8 @@ export const skills = {
     "Vue.js",
     "HTML / CSS",
     "Tailwind CSS",
+    "React Native",
+    "Flutter/Dart",
   ],
   backend: [
     "Node.js",
@@ -43,24 +50,60 @@ export const skills = {
     "Django (notions)",
     "REST API",
   ],
-  mobile: ["React Native", "Flutter/Dart"],
   data: [
     "Firebase",
     "MySQL",
+    "PostgreSQL",
+    "Supabase",
     "SQLite",
     "MongoDB",
     "Docker (en cours)",
     "Git",
     "CI/CD (en cours)",
   ],
-  tools: ["Visual Studio", "VS Code", "Xcode", "GitHub", "Figma"],
+  tools: ["Jest", "Playwright", "Jira", "Kanban", "phpMyAdmin", "Canva", "Visual Studio", "VS Code", "Xcode", "GitHub", "Figma"],
   languages: [{ lang: "Français", level: "Natif" }, {
     lang: "Anglais",
-    level: "Conversationnel & Technique",
+    level: "Technique et professionnel",
   }],
 };
 
 export const projects = [
+  {
+    id: "docshare",
+    title: "PADEM Lab",
+    subtitle: "Plateforme collaborative WordPress",
+    description:
+      "Conçue pour une ONG internationale, PADEM Lab centralise le suivi des projets, les documents et les échanges entre les équipes et leurs partenaires.",
+    longDescription:
+      "Les équipes de PADEM suivaient leurs projets avec plusieurs outils, et les documents et échanges se dispersaient entre les dossiers et les e-mails. Lors de mon stage au Luxembourg, j’ai analysé les besoins avec l’équipe, conçu les parcours et les maquettes, puis développé PADEM Lab pour réunir ces usages dans un espace WordPress commun.",
+    stack: ["WordPress", "PHP", "JavaScript", "MySQL", "API REST", "Canva"],
+    status: "Terminé",
+    type: "pro" as const,
+    link: null,
+    github: "https://github.com/NathanCavallier/pademLabCode",
+    featured: true,
+    color: "#29a6a7",
+    challenges: [
+      "Adapter le thème Lativ avec des thèmes enfants et des vues dynamiques selon le rôle.",
+      "Relier l’interface JavaScript à des API REST en PHP pour créer, consulter, modifier et supprimer les projets, ainsi que pour gérer les rôles et les fichiers.",
+      "Configurer WP User Manager, FileBird, Shared Files, Popup Maker, GTranslate et miniOrange, puis résoudre les conflits entre extensions.",
+    ],
+    features: [
+      "Tableau de bord et espaces dédiés aux projets, discussions, membres et ressources.",
+      "Accès et affichage adaptés à cinq rôles. Administrateur, chef de projet, consultant, comptable et partenaire.",
+      "Partage de documents et classement des ressources dans des dossiers.",
+      "Parcours de connexion, d’inscription et de réinitialisation du mot de passe.",
+    ],
+    delivery:
+      "J’ai suivi les priorités sur un tableau Kanban et ajusté les fonctionnalités avec ma tutrice lors des points réguliers. J’ai contribué au cahier des charges et rédigé des guides de prise en main, dont un guide pour l’onglet Projets. Les responsables de PADEM m’ont proposé de poursuivre le développement après le stage.",
+    year: "2023-2024",
+    images: [
+      "/projects/padem/projects.png",
+      "/projects/padem/login.png",
+      "/projects/padem/signup.png",
+    ],
+  },
   {
     id: "alice",
     title: "Alice 3100",
@@ -225,58 +268,6 @@ class Ticket
     ] as CodeSnippet[],
   },
   {
-    id: "docshare",
-    title: "Plateforme Documentaire",
-    subtitle: "Partage & comptes utilisateurs",
-    description:
-      "Système de gestion de projets et partage de documents avec gestion des rôles utilisateurs via WordPress et l'API REST.",
-    longDescription:
-      "Plateforme de gestion de projets et de documents construite sur WordPress avec une couche personnalisée utilisant l'API REST, développée lors d'un stage chez Padem (ONG, Luxembourg). Le système inclut la gestion multi-rôles (administrateur, coordinateur, chef de projet, partenaire, comptable, consultant), l'upload et le partage de documents avec permissions fines, et des modules de visioconférence et réunions.",
-    stack: ["WordPress", "PHP", "JavaScript", "REST API"],
-    status: "Terminé",
-    type: "pro" as const,
-    link: null,
-    github: "https://github.com/NathanCavallier/pademLabCode",
-    featured: false,
-    color: "#f97316",
-    challenges: [
-      "Extension de WordPress au-delà de son usage classique blog/CMS",
-      "Sécurisation de l'upload et du partage de fichiers",
-      "Gestion multi-rôles avec permissions hiérarchiques",
-    ],
-    features: [
-      "Upload et prévisualisation de documents",
-      "Gestion multi-rôles (admin, coordinateur, chef de projet, etc.)",
-      "Modules visioconférence et réunions intégrés",
-      "Historique des accès et téléchargements",
-    ],
-    year: "2023-2024",
-    codeSnippets: [
-      {
-        label: "Vérification des rôles utilisateurs",
-        language: "javascript",
-        code: `function checkIfUserIsAdmin() {
-  fetch(users_list.urls.Administrateur, {
-    method: 'GET',
-    headers: { 'Content-Type': 'application/json' }
-  })
-  .then(response => response.json())
-  .then(data => {
-    const emails = data.map(item => item.chief_email);
-    if (emails.includes(userEmail)) {
-      userRole = 'Administrateur';
-      document.getElementById('userRoleToDispaly')
-        .style.backgroundColor =
-          users_list.bacground_colors.Administrateur;
-    } else {
-      checkIfUserIsCoordinator(); // chaîne de vérification
-    }
-  });
-}`,
-      },
-    ] as CodeSnippet[],
-  },
-  {
     id: "robot-dashboard",
     title: "Robot Mobile Dashboard",
     subtitle: "IoT & IA embarquée",
@@ -409,22 +400,23 @@ export const experiences = [
     result: "Plusieurs projets menés à terme avec succès par les élèves.",
   },
   {
-    role: "Stage Développeur Web",
-    org: "Padem (ONG)",
+    role: "Stagiaire en développement web WordPress",
+    org: "PADEM (ONG)",
     period: "Oct. 2023 — Mai 2024",
     location: "Luxembourg",
     description:
-      "Développement web full-stack dans un environnement international francophone.",
+      "Conception et développement de PADEM Lab, une plateforme de suivi de projets pour les équipes de l’ONG et leurs partenaires.",
     type: "stage",
+    projectId: "docshare",
     missions: [
-      "Développement de la plateforme documentaire avec gestion multi-rôles",
-      "Intégration de modules visioconférence et réunions via l'API REST WordPress",
-      "Refonte de l'interface utilisateur pour améliorer l'UX",
-      "Mise en place de la vérification des rôles et permissions utilisateurs",
+      "Analyser les besoins avec l’équipe, préparer le cahier des charges et réaliser les maquettes sur Canva.",
+      "Développer des thèmes enfants de Lativ et adapter l’affichage et les accès à cinq rôles utilisateurs.",
+      "Configurer les extensions et développer des API REST en PHP utilisées par l’interface JavaScript.",
+      "Suivre les priorités en Kanban, corriger les anomalies et rédiger les guides de prise en main.",
     ],
-    stack: ["PHP", "WordPress", "JavaScript", "MySQL", "REST API"],
+    stack: ["WordPress", "PHP", "JavaScript", "MySQL", "API REST"],
     result:
-      "Plateforme de gestion de projets livrée et utilisée par l'équipe internationale.",
+      "Les responsables de PADEM m’ont proposé de poursuivre le développement après le stage.",
   },
   {
     role: "Alternant Communication Digitale",

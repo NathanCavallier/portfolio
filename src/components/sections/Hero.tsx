@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { profile } from "@/data/portfolio";
@@ -29,10 +30,13 @@ export default function Hero() {
             {/* Status badge */}
             <motion.div
               {...fadeUp(0)}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-accent/30 bg-accent/5 text-accent text-xs font-mono"
+              className="inline-flex items-start gap-2 px-4 py-2 rounded-xl border border-accent/30 bg-accent/5 text-accent"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-              {t("hero.badge")}
+              <FaMapMarkerAlt aria-hidden="true" className="mt-0.5 shrink-0" />
+              <div>
+                <p className="text-sm font-semibold">{t("hero.badge")}</p>
+                <p className="text-sm text-foreground">{t("hero.search_region")}</p>
+              </div>
             </motion.div>
 
             {/* Heading */}
@@ -56,12 +60,12 @@ export default function Hero() {
             {/* Stack pills */}
             <motion.div {...fadeUp(0.32)} className="flex flex-wrap gap-2">
               {[
-                "React.js",
-                "Next.js",
-                "Node.js",
                 "TypeScript",
-                "React Native",
-                "AI",
+                "Node.js",
+                "React",
+                "C# / .NET",
+                "SQL",
+                "API REST",
               ].map((tech) => (
                 <span
                   key={tech}
@@ -89,7 +93,7 @@ export default function Hero() {
                 {t("hero.cta_contact")}
               </a>
               <a
-                href="/Nathan_CV_Developpeur_informatique_fullstack_mewo.pdf"
+                href={profile.cv}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 border border-gold/40 text-gold font-display font-medium rounded-xl hover:bg-gold/10 transition-all text-sm"
@@ -165,52 +169,13 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Seeking banner */}
-        <motion.div
-          {...fadeUp(0.52)}
-          className="mt-20 grid md:grid-cols-2 gap-4"
-        >
-          {[
-            // Stage
-            {
-              label: t("hero.seeking_stage_label"),
-              value: t("hero.seeking_stage"),
-              accent: true,
-            },
-            // Alternance
-            {
-              label: t("hero.seeking_alt_label"),
-              value: t("hero.seeking_alt"),
-              accent: false,
-            },
-          ].map(({ label, value, accent }) => (
-            <div
-              key={label}
-              className={`flex items-center gap-3 p-4 rounded-2xl border ${
-                accent
-                  ? "border-accent/30 bg-accent/5"
-                  : "border-gold/30 bg-gold/5"
-              }`}
-            >
-              <div
-                className={`w-2 h-2 rounded-full flex-shrink-0 ${
-                  accent ? "bg-accent" : "bg-gold"
-                }`}
-              />
-              <div>
-                <p
-                  className={`text-xs font-mono uppercase tracking-widest ${
-                    accent ? "text-accent" : "text-gold"
-                  }`}
-                >
-                  {label}
-                </p>
-                <p className="text-foreground text-sm font-display font-medium mt-0.5">
-                  {value}
-                </p>
-              </div>
-            </div>
-          ))}
+        <motion.div {...fadeUp(0.52)} className="mt-12">
+          <Link
+            href="/projets/docshare"
+            className="inline-flex rounded-xl border border-accent/30 bg-accent/5 px-4 py-3 text-sm font-display font-semibold text-accent transition-colors hover:border-accent/60 hover:bg-accent/10"
+          >
+            {t("hero.cta_padem")}
+          </Link>
         </motion.div>
       </div>
 

@@ -1,12 +1,16 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import Providers from '@/components/providers/Providers'
+import { profile } from '@/data/portfolio'
+
+const title = `${profile.name} | ${profile.title}`
+const description =
+  'Nathan Imogo, développeur full-stack junior à Metz, recherche un emploi en développement logiciel, support applicatif ou automatisation dans le Grand Est et au Luxembourg.'
 
 export const metadata: Metadata = {
-  title: 'Nathan Imogo | Développeur Full-Stack',
-  description:
-    'Portfolio de Nathan Imogo, développeur Full-Stack spécialisé en React.js, Next.js, Node.js et IA embarquée. En recherche de stage et alternance.',
-  keywords: ['développeur full-stack', 'React', 'Next.js', 'Node.js', 'Metz', 'stage', 'alternance'],
+  title,
+  description,
+  keywords: ['développeur junior', 'développeur full-stack', 'support applicatif', 'automatisation', 'Metz', 'Grand Est', 'Luxembourg'],
   authors: [{ name: 'Nathan Imogo' }],
   metadataBase: new URL('https://portfolio.imogo.org'),
   icons: {
@@ -14,8 +18,8 @@ export const metadata: Metadata = {
     apple: '/thumbnail.png',
   },
   openGraph: {
-    title: 'Nathan Imogo | Développeur Full-Stack',
-    description: 'Portfolio de Nathan Imogo — React.js | Next.js | Node.js | IA',
+    title,
+    description,
     url: 'https://portfolio.imogo.org',
     siteName: 'Nathan Imogo Portfolio',
     locale: 'fr_FR',
@@ -31,8 +35,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nathan Imogo — Développeur Full-Stack',
-    description: 'Portfolio de Nathan Imogo — React.js · Next.js · Node.js · IA',
+    title,
+    description,
     images: ['/portfolio-preview.png'],
   },
   robots: {
