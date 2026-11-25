@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { skills } from '@/data/portfolio'
 import FadeUp from '@/components/ui/FadeUp'
 // imports icones pour les catégories de skills
-import { FaCode, FaDatabase, FaServer, FaWordpress } from 'react-icons/fa'
+import { FaCode, FaDatabase, FaServer, FaTools, FaWordpress } from 'react-icons/fa'
 
 export default function Skills() {
   const { t } = useTranslation()
@@ -57,8 +57,9 @@ export default function Skills() {
 
         {/* Tools row */}
         <FadeUp delay={0.2} className="mt-6 rounded-2xl border border-border/50 bg-bg-card p-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted mb-4">
-            ⬡ {t('skills.cat_tools')}
+          <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted mb-4">
+            <FaTools aria-hidden="true" />
+            {t('skills.cat_tools')}
           </p>
           <div className="flex flex-wrap gap-3">
             {skills.tools.map((tool) => (

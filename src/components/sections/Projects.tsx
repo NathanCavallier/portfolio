@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
+import { FaFileAlt } from 'react-icons/fa'
 import { projects } from '@/data/portfolio'
 import FadeUp from '@/components/ui/FadeUp'
 import Link from 'next/link'
@@ -105,7 +106,8 @@ export default function Projects() {
                     href={`/projets/${project.id}`}
                     className="inline-flex items-center gap-2 text-sm font-display font-medium text-accent hover:underline mt-2"
                   >
-                    {t('projects.view_details', { defaultValue: 'Voir le détail →' })}
+                    <FaFileAlt aria-hidden="true" />
+                    {t('projects.view_details')}
                   </Link>
                 </div>
               </motion.div>
@@ -151,9 +153,10 @@ export default function Projects() {
                 </div>
                 <Link
                   href={`/projets/${project.id}`}
-                  className="text-xs font-display font-medium text-accent hover:underline"
+                  className="inline-flex items-center gap-2 text-xs font-display font-medium text-accent hover:underline"
                 >
-                  {t('projects.view_details', { defaultValue: 'Voir le détail →' })}
+                  <FaFileAlt aria-hidden="true" />
+                  {t('projects.view_details')}
                 </Link>
               </motion.div>
             ))}

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FaArrowLeft, FaExternalLinkAlt, FaCalendarAlt, FaCheckCircle, FaClock, FaCode } from 'react-icons/fa'
+import { FaArrowLeft, FaBolt, FaCalendarAlt, FaCheckCircle, FaClock, FaCode, FaExternalLinkAlt, FaTimes } from 'react-icons/fa'
 import type { CodeSnippet } from '@/data/portfolio'
 
 interface Project {
@@ -183,9 +183,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 key={i}
                 className="flex items-start gap-3 p-4 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800"
               >
-                <span className="mt-0.5 text-lg shrink-0" style={{ color: project.color }}>
-                  ⚡
-                </span>
+                <FaBolt className="mt-1 shrink-0" style={{ color: project.color }} aria-hidden="true" />
                 <span className="text-gray-700 dark:text-gray-300">{challenge}</span>
               </div>
             ))}
@@ -309,7 +307,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow-sm transition hover:bg-white dark:bg-gray-900/90 dark:text-white"
                 aria-label={t('project_detail.close_image')}
               >
-                ✕
+                <FaTimes aria-hidden="true" />
               </button>
               <img
                 src={selectedImage}

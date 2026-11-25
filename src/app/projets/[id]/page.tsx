@@ -1,4 +1,5 @@
 import { projects } from '@/data/portfolio'
+import { FaArrowLeft } from 'react-icons/fa'
 import ProjectDetail from './ProjectDetail'
 
 export function generateStaticParams() {
@@ -23,8 +24,9 @@ export default function ProjectPage({ params }: { params: { id: string } }) {
       <div className="min-h-screen flex items-center justify-center bg-white dark:bg-gray-950">
         <div className="text-center">
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Projet introuvable</h1>
-          <a href="/#projets" className="text-blue-500 hover:underline">
-            ← Retour aux projets
+          <a href="/#projets" className="inline-flex items-center gap-2 text-blue-500 hover:underline">
+            <FaArrowLeft aria-hidden="true" />
+            Retour aux projets
           </a>
         </div>
       </div>

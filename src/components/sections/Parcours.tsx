@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { FaBriefcase, FaChevronDown, FaGraduationCap } from "react-icons/fa";
 import { education, experiences } from "@/data/portfolio";
 import FadeUp from "@/components/ui/FadeUp";
 
@@ -71,7 +72,8 @@ export default function Parcours() {
           {/* Experiences */}
           <div>
             <h3 className="font-display font-bold text-foreground text-xl mb-8 flex items-center gap-2">
-              <span className="text-accent">▸</span> {t("journey.experiences")}
+              <FaBriefcase className="text-accent" aria-hidden="true" />
+              {t("journey.experiences")}
             </h3>
             <div className="space-y-0 relative">
               <div className="absolute left-3 top-2 bottom-2 w-px bg-gradient-to-b from-accent/40 via-accent/10 to-transparent" />
@@ -120,13 +122,12 @@ export default function Parcours() {
                       <span className="text-xs font-mono text-muted">
                         {exp.period}
                       </span>
-                      <span
+                      <FaChevronDown
+                        aria-hidden="true"
                         className={`ml-auto text-xs text-muted transition-transform duration-200 ${
                           expandedIndex === i ? "rotate-180" : ""
                         }`}
-                      >
-                        ▾
-                      </span>
+                      />
                     </div>
                     <h4 className="font-display font-bold text-foreground group-hover:text-accent transition-colors">
                       {exp.role}
@@ -212,7 +213,8 @@ export default function Parcours() {
           {/* Education */}
           <div>
             <h3 className="font-display font-bold text-foreground text-xl mb-8 flex items-center gap-2">
-              <span className="text-gold">▸</span> {t("journey.education")}
+              <FaGraduationCap className="text-gold" aria-hidden="true" />
+              {t("journey.education")}
             </h3>
             <div className="space-y-4">
               {education.map((edu, i) => (
@@ -226,22 +228,17 @@ export default function Parcours() {
                     delay: i * 0.1,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="p-6 rounded-2xl border border-border/50 bg-bg-card hover:border-gold/30 transition-colors group"
+                  className="p-6 space-y-1 rounded-2xl border border-border/50 bg-bg-card hover:border-gold/30 transition-colors"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="space-y-1">
-                      <span className="text-xs font-mono text-gold uppercase tracking-widest">
-                        {edu.level}
-                      </span>
-                      <h4 className="font-display font-bold text-foreground leading-tight">
-                        {edu.degree}
-                      </h4>
-                      <p className="text-sm text-muted">{edu.school}</p>
-                    </div>
-                    <span className="flex-shrink-0 text-xs font-mono text-muted whitespace-nowrap">
-                      {edu.period}
-                    </span>
-                  </div>
+                  <h4 className="font-display font-bold text-foreground leading-tight">
+                    {edu.degree}
+                  </h4>
+                  <p className="text-sm text-foreground/80">{edu.school}</p>
+                  <p className="text-sm text-muted">
+                    <span className="whitespace-nowrap">{edu.period}</span>
+                    {" | "}
+                    {edu.location}
+                  </p>
                 </motion.div>
               ))}
             </div>

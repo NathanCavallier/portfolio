@@ -455,21 +455,21 @@ export const experiences = [
 
 export const education = [
   {
-    degree: "Bachelor Concepteur Développeur d'Applications",
-    school: "Mewo Campus Métiers | Metz",
-    period: "2026 — 2027",
-    level: "Bac +3",
-  },
-  {
-    degree: "BUT Développement Web, Mobile & Desktop",
-    school: "IUT de Metz | Campus Saulcy",
+    degree: "Licence (BUT) : Développement Web, Mobile et Desktop",
+    school: "IUT de Metz - Campus Saulcy",
     period: "2025 - 2026",
-    level: "Bac +2",
+    location: "Metz, France",
   },
   {
-    degree: "DUT Génie Électrique & Informatique Industrielle",
+    degree: "Bachelor Développeur Full Stack (en stage)",
+    school: "Mewo Campus Métiers",
+    period: "2023 - 2024",
+    location: "Metz, France",
+  },
+  {
+    degree: "Licence (DUT) : Génie Électrique et Informatique Industrielle",
     school: "IUT de Saint-Dié",
-    period: "2018 — 2020",
-    level: "Bac +2",
+    period: "2018 - 2020",
+    location: "Saint-Dié-des-Vosges, France",
   },
 ];
