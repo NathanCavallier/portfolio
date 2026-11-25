@@ -23,50 +23,82 @@ export const about = {
 };
 
 export const skills = {
-  wordpress: [
-    "WordPress",
-    "PHP",
-    "Thèmes enfants",
-    "Intégration de plugins",
-    "Rôles et permissions",
-    "API REST WordPress",
+  programming: ["C#", "C", "Python", "JavaScript", "TypeScript", "PHP", "SQL", "HTML5", "CSS3"],
+  frontend: ["React.js", "Vue.js", "JavaScript", "TypeScript", "HTML5", "CSS3", "Next.js", "Tailwind CSS"],
+  backend: [".NET", "ASP.NET Core", "Node.js", "Symfony", "API REST", "Django (notions)"],
+  mobileDesktop: ["React Native", "WPF", "Windows Forms (WinForms)", "C#/.NET", "Flutter/Dart"],
+  databases: ["MySQL", "PostgreSQL", "MongoDB", "SQLite", "SQL", "Bases de données relationnelles et NoSQL"],
+  cloud: ["Microsoft Azure", "Google Cloud", "Firebase", "Supabase"],
+  devops: ["Docker", "Git", "GitHub", "GitLab", "CI/CD (en cours)"],
+  dataBi: ["Python", "SQL", "Microsoft Power BI", "Bases de données"],
+  ai: ["IA générative", "Machine Learning", "LLM", "RAG", "Intégration applicative de l’IA"],
+  systems: ["Windows", "Windows Server", "Linux", "TCP/IP", "VMware", "VirtualBox"],
+  cybersecurity: ["Sécurité applicative", "Authentification JWT", "Autorisation OAuth 2.0"],
+  softwareEngineering: [
+    "Algorithmique",
+    "Conception logicielle",
+    "Architecture applicative",
+    "Analyse fonctionnelle",
+    "Débogage",
+    "Maintenance corrective",
+    "Documentation technique",
   ],
-  frontend: [
-    "React.js",
-    "Next.js",
-    "TypeScript",
-    "JavaScript",
-    "Vue.js",
-    "HTML / CSS",
-    "Tailwind CSS",
-    "React Native",
-    "Flutter/Dart",
+  qa: [
+    "Tests unitaires",
+    "Tests d’intégration",
+    "Tests E2E",
+    "Tests fonctionnels",
+    "Validation logicielle",
+    "Postman",
+    "Swagger",
+    "Jest",
+    "Playwright",
   ],
-  backend: [
-    "Node.js",
-    ".NET Framework",
-    "PHP",
-    "Symfony (notions)",
-    "Django (notions)",
-    "REST API",
+  itSupport: [
+    "Analyse d’incidents applicatifs",
+    "Troubleshooting",
+    "Ticketing",
+    "Résolution d’anomalies",
+    "Documentation utilisateur",
   ],
-  data: [
-    "Firebase",
-    "MySQL",
-    "PostgreSQL",
-    "Supabase",
-    "SQLite",
-    "MongoDB",
-    "Docker (en cours)",
-    "Git",
-    "CI/CD (en cours)",
+  industrialIot: [
+    "Génie électrique",
+    "Électronique",
+    "Automatisme",
+    "Robotique",
+    "Arduino",
+    "Raspberry Pi",
+    "Systèmes embarqués",
+    "IoT",
+    "MATLAB",
+    "Simulink",
   ],
-  tools: ["Jest", "Playwright", "Jira", "Kanban", "phpMyAdmin", "Canva", "Visual Studio", "VS Code", "Xcode", "GitHub", "Figma"],
-  languages: [{ lang: "Français", level: "Natif" }, {
-    lang: "Anglais",
-    level: "Technique et professionnel",
-  }],
+  erp: ["SAP", "SAP S/4HANA", "ABAP", "Processus métiers"],
+  tools: ["Visual Studio", "Visual Studio Code", "Postman", "Swagger", "phpMyAdmin", "Canva", "Xcode", "Figma"],
+  projectManagement: [
+    "Jira",
+    "Trello",
+    "Kanban",
+    "Analyse des besoins métiers",
+    "Coordination de projets techniques",
+    "Gestion de projet entrepreneurial",
+  ],
+  transferable: [
+    "Anglais technique",
+    "Autonomie",
+    "Rigueur",
+    "Esprit d’analyse",
+    "Polyvalence",
+    "Capacité d’apprentissage",
+    "Travail en équipe",
+  ],
+  wordpress: ["WordPress", "PHP", "Thèmes enfants", "Intégration de plugins", "Rôles et permissions", "API REST WordPress"],
 };
+
+export const spokenLanguages = [
+  { lang: "Français", level: "Natif" },
+  { lang: "Anglais", level: "Technique et professionnel" },
+];
 
 export const projects = [
   {
@@ -354,8 +386,23 @@ export const RobotContext =
 
 export type ProjectType = typeof projects[number]["type"];
 
-export const experiences = [
+interface Experience {
+  id: string;
+  role: string;
+  org: string;
+  period: string;
+  location?: string;
+  description: string;
+  type: "projet" | "pro" | "stage" | "alternance" | "entrepreneurial";
+  projectId?: string;
+  missions: string[];
+  stack?: string[];
+  result?: string;
+}
+
+export const experiences: Experience[] = [
   {
+    id: "ateliers360",
     role: "Fondateur & Développeur Full-Stack",
     org: "Ateliers 360",
     period: "2025 — Présent",
@@ -384,6 +431,7 @@ export const experiences = [
       "Développement d'une offre éducative complète combinant pédagogie, innovation technologique et accompagnement des publics scolaires et associatifs.",
   },
   {
+    id: "fusion-jeunesse",
     role: "Coordonnateur Robotique & IA",
     org: "Fusion Jeunesse (ONG)",
     period: "Fév. — Juin 2025",
@@ -400,6 +448,7 @@ export const experiences = [
     result: "Plusieurs projets menés à terme avec succès par les élèves.",
   },
   {
+    id: "padem",
     role: "Stagiaire en développement web WordPress",
     org: "PADEM (ONG)",
     period: "Oct. 2023 — Mai 2024",
@@ -419,6 +468,7 @@ export const experiences = [
       "Les responsables de PADEM m’ont proposé de poursuivre le développement après le stage.",
   },
   {
+    id: "vr-time",
     role: "Alternant Communication Digitale",
     org: "Vr-Time (Centre de loisirs)",
     period: "Sept. 2021 — Mars 2022",
@@ -436,20 +486,114 @@ export const experiences = [
       "Croissance de la visibilité en ligne et augmentation de la fréquentation.",
   },
   {
+    id: "vitesco",
     role: "Stagiaire Développeur Informatique",
     org: "Vitesco Technologies",
     period: "Juil. — Août 2020",
     location: "Faulquemont",
     description:
-      "Première immersion professionnelle en développement informatique industriel.",
+      "Développement et maintenance d’une application C# en environnement industriel.",
     type: "stage",
     missions: [
-      "Découverte de l'environnement de développement industriel",
-      "Participation au développement d'outils internes",
-      "Tests et documentation technique",
+      "Développer et maintenir des outils internes en C#.",
+      "Tester l’application et analyser les anomalies.",
+      "Rédiger le manuel d’utilisation.",
     ],
     stack: ["C#", ".NET", "Outils internes"],
-    result: "Première expérience formatrice en environnement industriel.",
+    result: "Une application testée et documentée pour ses utilisateurs.",
+  },
+  {
+    id: "leclerc",
+    role: "Employé commercial – vendeur",
+    org: "E. Leclerc",
+    period: "Juil. — Août 2019",
+    location: "Saint-Dié-des-Vosges",
+    description: "Vente et relation client en grande distribution.",
+    type: "pro",
+    missions: ["Vente et service aux clients."],
+  },
+  {
+    id: "robot-dashboard",
+    role: "Robot mobile et tableau de bord temps réel",
+    org: "Projet académique",
+    period: "2025",
+    description: "Développement d’un tableau de bord pour superviser un robot mobile équipé de capteurs, de caméras et d’une pince.",
+    type: "projet",
+    projectId: "robot-dashboard",
+    missions: [
+      "Développer l’interface Next.js et le serveur Express.",
+      "Relier le tableau de bord et le robot par WebSocket.",
+      "Intégrer un module de classification d’images en Python.",
+    ],
+    stack: ["Next.js", "TypeScript", "Node.js", "WebSocket", "ESP32", "Python", "TensorFlow", "Arduino"],
+  },
+  {
+    id: "ticket-manager",
+    role: "Gestionnaire de tickets",
+    org: "Projet académique",
+    period: "2024",
+    description: "Application Symfony pour suivre les incidents, du signalement à la résolution et à la validation.",
+    type: "projet",
+    projectId: "ticket-manager",
+    missions: [
+      "Concevoir les parcours utilisateurs et les états des tickets.",
+      "Vérifier les flux et les cas d’erreur avec des tests fonctionnels.",
+    ],
+    stack: ["Symfony", "PHP", "Doctrine", "MySQL"],
+  },
+  {
+    id: "ecommerce",
+    role: "Airneis – E-commerce web et mobile",
+    org: "Projet académique",
+    period: "2024",
+    description: "Développement et validation d’une plateforme e-commerce avec des parcours d’achat sur le web et sur mobile.",
+    type: "projet",
+    projectId: "ecommerce",
+    missions: [
+      "Vérifier les parcours d’achat et le fonctionnement du frontend et du backend.",
+      "Analyser les anomalies et contribuer à la stabilité de l’application.",
+    ],
+    stack: ["Django", "React", "React Native", "MySQL"],
+  },
+  {
+    id: "portfolio",
+    role: "Portfolio professionnel",
+    org: "Projet personnel",
+    period: "En ligne",
+    description: "Site bilingue qui présente mes expériences, les études de cas et mes coordonnées.",
+    type: "projet",
+    missions: [
+      "Structurer les données et générer des pages de projet avec Next.js.",
+      "Mettre en place une navigation responsive et les traductions françaises et anglaises.",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase"],
+  },
+  {
+    id: "alice",
+    role: "Alice 3100 – Assistante IA",
+    org: "Projet personnel",
+    period: "En développement",
+    description: "Application personnelle qui explore les interactions avec des modèles d’IA et un avatar animé.",
+    type: "projet",
+    projectId: "alice",
+    missions: [
+      "Développer l’interface Next.js et intégrer un avatar Live2D.",
+      "Explorer les interactions avec les modèles d’IA à travers une API et une interface conversationnelle.",
+    ],
+    stack: ["Next.js", "TypeScript", "Express", "MongoDB", "Live2D"],
+  },
+  {
+    id: "imutask",
+    role: "ImuTask – Application web",
+    org: "Projet entrepreneurial",
+    period: "En développement",
+    description: "Application web en cours de développement avec des API et des interactions en temps réel.",
+    type: "entrepreneurial",
+    missions: [
+      "Développer l’application en Next.js et TypeScript.",
+      "Vérifier les parcours et les intégrations avec Jest et Playwright.",
+    ],
+    stack: ["Next.js", "TypeScript", "API REST", "Jest", "Playwright"],
   },
 ];
 

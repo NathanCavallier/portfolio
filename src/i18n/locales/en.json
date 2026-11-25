@@ -182,27 +182,80 @@
     "download_disabled": "Download unavailable"
   },
   "skills": {
-    "section_label": "// Expertise",
+    "section_label": "// Dev & IT",
     "title": "Technical",
     "title_accent": "Skills",
-    "cat_frontend": "Frontend and mobile",
-    "cat_backend": "Backend",
-    "cat_data": "Data & DevOps",
-    "cat_tools": "Tools, testing and workflows",
-    "cat_wordpress": "WordPress",
     "labels": {
       "Thèmes enfants": "Child themes",
       "Intégration de plugins": "Plugin integration",
       "Rôles et permissions": "Roles and permissions",
       "API REST WordPress": "WordPress REST API",
-      "Symfony (notions)": "Symfony (basics)",
       "Django (notions)": "Django (basics)",
-      "Docker (en cours)": "Docker (learning)",
       "CI/CD (en cours)": "CI/CD (learning)",
       "Français": "French",
       "Anglais": "English",
       "Natif": "Native",
-      "Technique et professionnel": "Technical and professional"
+      "Technique et professionnel": "Technical and professional",
+      "Bases de données relationnelles et NoSQL": "Relational and NoSQL databases",
+      "Bases de données": "Databases",
+      "IA générative": "Generative AI",
+      "Intégration applicative de l’IA": "AI application integration",
+      "Sécurité applicative": "Application security",
+      "Authentification JWT": "JWT authentication",
+      "Autorisation OAuth 2.0": "OAuth 2.0 authorization",
+      "Algorithmique": "Algorithms",
+      "Conception logicielle": "Software design",
+      "Architecture applicative": "Application architecture",
+      "Analyse fonctionnelle": "Functional analysis",
+      "Débogage": "Debugging",
+      "Maintenance corrective": "Corrective maintenance",
+      "Documentation technique": "Technical documentation",
+      "Tests unitaires": "Unit tests",
+      "Tests d’intégration": "Integration tests",
+      "Tests E2E": "End-to-end tests (E2E)",
+      "Tests fonctionnels": "Functional testing",
+      "Validation logicielle": "Software validation",
+      "Analyse d’incidents applicatifs": "Application incident analysis",
+      "Résolution d’anomalies": "Bug resolution",
+      "Documentation utilisateur": "User documentation",
+      "Génie électrique": "Electrical engineering",
+      "Électronique": "Electronics",
+      "Automatisme": "Automation",
+      "Robotique": "Robotics",
+      "Systèmes embarqués": "Embedded systems",
+      "Processus métiers": "Business processes",
+      "Analyse des besoins métiers": "Business requirements analysis",
+      "Coordination de projets techniques": "Technical project coordination",
+      "Gestion de projet entrepreneurial": "Entrepreneurial project management",
+      "Anglais technique": "Technical English",
+      "Autonomie": "Independent work",
+      "Rigueur": "Attention to detail",
+      "Esprit d’analyse": "Analytical thinking",
+      "Polyvalence": "Adaptability",
+      "Capacité d’apprentissage": "Learning ability",
+      "Travail en équipe": "Teamwork"
+    },
+    "categories": {
+      "programming": "Programming languages",
+      "frontend": "Front-end development",
+      "backend": "Back-end development",
+      "mobileDesktop": "Mobile and desktop development",
+      "databases": "Databases",
+      "cloud": "Cloud computing and BaaS",
+      "devops": "DevOps and version control",
+      "dataBi": "Data and business intelligence",
+      "ai": "Artificial intelligence",
+      "systems": "Systems and networking",
+      "cybersecurity": "Cybersecurity",
+      "softwareEngineering": "Software engineering",
+      "qa": "Software quality (QA)",
+      "itSupport": "IT support",
+      "industrialIot": "Industrial computing and IoT",
+      "erp": "ERP (learning)",
+      "tools": "Development tools",
+      "projectManagement": "Project management",
+      "transferable": "Transferable skills",
+      "wordpress": "WordPress"
     }
   },
   "journey": {
@@ -220,9 +273,124 @@
     "missions": "Missions",
     "detail_stack": "Tech stack",
     "result": "Result",
-    "case_study": "Read the PADEM Lab case study",
-    "project_experiences": {
-      "docshare": {
+    "case_study": "View project details",
+    "entries": {
+      "ateliers360": {
+        "role": "Founder and Full-Stack Developer",
+        "period": "2025 – Present",
+        "description": "Founded Ateliers 360, an educational organization and platform offering practical workshops in science, robotics, AI, and digital skills.",
+        "missions": [
+          "Develop the Ateliers 360 website and tools for workshop management and educational resources.",
+          "Design an architecture that can support more participants and groups over time.",
+          "Create learning materials and course activities.",
+          "Organize and lead science and technology workshops.",
+          "Handle communications, partnerships, and business development.",
+          "Build digital tools to plan and follow up on workshops."
+        ],
+        "result": "Developed a program of technology workshops for schools and community organizations."
+      },
+      "fusion-jeunesse": {
+        "role": "Robotics and AI Project Coordinator",
+        "org": "Fusion Jeunesse (NGO)",
+        "period": "Feb. – June 2025",
+        "description": "Coordinated robotics and AI projects for young people.",
+        "missions": [
+          "Coordinate robotics and AI workshops for middle and high school students.",
+          "Design interactive learning materials.",
+          "Support teams through each stage of their projects."
+        ],
+        "result": "Students completed several robotics and AI projects."
+      },
+      "vr-time": {
+        "role": "Digital Communications Apprentice",
+        "org": "VR-Time (Leisure Center)",
+        "period": "Sep. 2021 – Mar. 2022",
+        "description": "Managed digital communications and created content for a virtual reality center.",
+        "missions": [
+          "Create visual and written content for social media.",
+          "Manage marketing campaigns and social media communities.",
+          "Update and maintain the website."
+        ],
+        "result": "Increased online visibility and attendance."
+      },
+      "vitesco": {
+        "role": "Software Development Intern",
+        "period": "July – Aug. 2020",
+        "description": "Developed and maintained a C# application in an industrial setting.",
+        "missions": [
+          "Develop and maintain internal tools in C#.",
+          "Test the application and investigate bugs.",
+          "Write the user manual."
+        ],
+        "result": "Delivered a tested application with user documentation."
+      },
+      "leclerc": {
+        "role": "Retail Sales Associate",
+        "period": "July – Aug. 2019",
+        "description": "Sales and customer service in retail.",
+        "missions": [
+          "Assist customers and support store sales."
+        ]
+      },
+      "robot-dashboard": {
+        "role": "Mobile Robot and Real-Time Dashboard",
+        "org": "Academic project",
+        "description": "Built a dashboard to monitor a mobile robot with sensors, cameras, and a gripper.",
+        "missions": [
+          "Develop the Next.js interface and Express server.",
+          "Connect the dashboard and robot over WebSocket.",
+          "Integrate a Python image classification module."
+        ]
+      },
+      "ticket-manager": {
+        "role": "Issue Tracker",
+        "org": "Academic project",
+        "description": "Built a Symfony application for tracking incidents from reporting through resolution and validation.",
+        "missions": [
+          "Design user flows and ticket states.",
+          "Use functional tests to check workflows and error cases."
+        ]
+      },
+      "ecommerce": {
+        "role": "Airneis – Web and Mobile E-commerce",
+        "org": "Academic project",
+        "description": "Developed and tested an e-commerce platform with web and mobile checkout flows.",
+        "missions": [
+          "Verify checkout flows and front-end and back-end behavior.",
+          "Analyze bugs and help improve application stability."
+        ]
+      },
+      "portfolio": {
+        "role": "Professional Portfolio",
+        "org": "Personal project",
+        "period": "Live",
+        "description": "A bilingual site with my experience, case studies, and contact details.",
+        "missions": [
+          "Structure the content and generate project pages with Next.js.",
+          "Implement responsive navigation and French and English translations."
+        ]
+      },
+      "alice": {
+        "role": "Alice 3100 – AI Assistant",
+        "org": "Personal project",
+        "period": "In development",
+        "description": "Personal application exploring interactions with AI models through an animated avatar.",
+        "missions": [
+          "Develop the Next.js interface and integrate a Live2D avatar.",
+          "Explore interactions with AI models through an API and a chat interface."
+        ]
+      },
+      "imutask": {
+        "role": "ImuTask – Web Application",
+        "org": "Entrepreneurial project",
+        "period": "In development",
+        "description": "A web application in development with APIs and real-time interactions.",
+        "missions": [
+          "Build the application with Next.js and TypeScript.",
+          "Test user flows and integrations with Jest and Playwright."
+        ]
+      },
+      "padem": {
         "role": "WordPress Development Intern",
         "period": "Oct. 2023 – May 2024",
         "description": "Designed and built PADEM Lab, a project tracking platform for the NGO’s teams and partners.",
@@ -232,7 +400,8 @@
           "Configured plugins and built PHP REST APIs for the JavaScript interface.",
           "Prioritized work with Kanban, fixed bugs, and wrote onboarding guides."
         ],
-        "result": "PADEM’s leadership invited me to continue developing the platform after the internship."
+        "result": "PADEM’s leadership invited me to continue developing the platform after the internship.",
+        "org": "PADEM (NGO)"
       }
     }
   },

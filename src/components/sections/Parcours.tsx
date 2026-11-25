@@ -17,26 +17,25 @@ const typeColors: Record<string, string> = {
 };
 
 const visibleExperiences = experiences.filter(
-  ({ type }) => type !== "stage" && type !== "alternance",
+  ({ id, projectId }) => id !== "imuchat" && projectId !== "imuchat",
 );
 
 export default function Parcours() {
   const { t } = useTranslation();
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const localizedExperiences = visibleExperiences.map((experience) => {
-    if (!experience.projectId) return experience;
-
-    const key = `journey.project_experiences.${experience.projectId}`;
+    const key = `journey.entries.${experience.id}`;
     return {
       ...experience,
       role: t(`${key}.role`, { defaultValue: experience.role }),
+      org: t(`${key}.org`, { defaultValue: experience.org }),
       period: t(`${key}.period`, { defaultValue: experience.period }),
       description: t(`${key}.description`, { defaultValue: experience.description }),
       missions: t(`${key}.missions`, {
         returnObjects: true,
         defaultValue: experience.missions,
       }) as string[],
-      result: t(`${key}.result`, { defaultValue: experience.result }),
+      result: experience.result && t(`${key}.result`, { defaultValue: experience.result }),
     };
   });
 
@@ -49,10 +48,6 @@ export default function Parcours() {
       entrepreneurial: t("journey.type_entrepreneurial"),
     };
     return map[type] ?? type;
-  };
-
-  const toggleExpand = (i: number) => {
-    setExpandedIndex(expandedIndex === i ? null : i);
   };
 
   return (
@@ -70,22 +65,21 @@ export default function Parcours() {
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Experiences */}
-          <div>
-            <h3 className="font-display font-bold text-foreground text-xl mb-8 flex items-center gap-2">
+          <section aria-labelledby="experience-heading">
+            <h3 id="experience-heading" className="font-display font-bold text-foreground text-xl mb-8 flex items-center gap-2">
               <FaBriefcase className="text-accent" aria-hidden="true" />
               {t("journey.experiences")}
             </h3>
             <div className="space-y-0 relative">
               <div className="absolute left-3 top-2 bottom-2 w-px bg-gradient-to-b from-accent/40 via-accent/10 to-transparent" />
-              {localizedExperiences.map((exp, i) => (
+              {localizedExperiences.map((exp) => (
                 <motion.div
-                  key={i}
+                  key={exp.id}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{
                     duration: 0.5,
-                    delay: i * 0.1,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className="relative pl-10 pb-8 last:pb-0"
@@ -93,22 +87,22 @@ export default function Parcours() {
                   {/* Dot */}
                   <div
                     className={`absolute left-0 top-1 w-6 h-6 rounded-full border bg-bg flex items-center justify-center transition-colors ${
-                      expandedIndex === i
+                      expandedId === exp.id
                         ? "border-accent bg-accent/10"
                         : "border-accent/40"
                     }`}
                   >
                     <div
                       className={`w-2 h-2 rounded-full transition-colors ${
-                        expandedIndex === i ? "bg-accent" : "bg-accent/60"
+                        expandedId === exp.id ? "bg-accent" : "bg-accent/60"
                       }`}
                     />
                   </div>
 
                   <button
                     type="button"
-                    aria-expanded={expandedIndex === i}
-                    onClick={() => toggleExpand(i)}
+                    aria-expanded={expandedId === exp.id}
+                    onClick={() => setExpandedId(expandedId === exp.id ? null : exp.id)}
                     className="w-full text-left space-y-2 cursor-pointer group"
                   >
                     <div className="flex flex-wrap items-center gap-2">
@@ -125,7 +119,7 @@ export default function Parcours() {
                       <FaChevronDown
                         aria-hidden="true"
                         className={`ml-auto text-xs text-muted transition-transform duration-200 ${
-                          expandedIndex === i ? "rotate-180" : ""
+                          expandedId === exp.id ? "rotate-180" : ""
                         }`}
                       />
                     </div>
@@ -135,14 +129,15 @@ export default function Parcours() {
                     <p className="text-sm font-medium text-accent/80">
                       {exp.org}
                     </p>
-                    <p className="text-xs text-muted">
-                      {exp.location} — {exp.description}
+                    <p className="text-sm text-muted">
+                      {exp.location && `${exp.location} — `}
+                      {exp.description}
                     </p>
                   </button>
 
                   {/* Accordion detail */}
                   <AnimatePresence>
-                    {expandedIndex === i && (
+                    {expandedId === exp.id && (
                       <motion.div
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
@@ -160,7 +155,7 @@ export default function Parcours() {
                               {exp.missions.map((m, j) => (
                                 <li
                                   key={j}
-                                  className="text-xs text-foreground/80 flex items-start gap-2"
+                                  className="text-sm text-foreground/80 flex items-start gap-2"
                                 >
                                   <span className="w-1 h-1 rounded-full bg-accent/60 flex-shrink-0 mt-1.5" />
                                   {m}
@@ -169,30 +164,34 @@ export default function Parcours() {
                             </ul>
                           </div>
                           {/* Stack */}
-                          <div>
-                            <p className="text-xs font-mono text-accent uppercase tracking-widest mb-2">
-                              {t("journey.detail_stack")}
-                            </p>
-                            <div className="flex flex-wrap gap-1.5">
-                              {exp.stack.map((s) => (
-                                <span
-                                  key={s}
-                                  className="text-xs font-mono px-2 py-0.5 rounded-full border border-accent/20 text-accent/80"
-                                >
-                                  {s}
-                                </span>
-                              ))}
+                          {exp.stack && (
+                            <div>
+                              <p className="text-xs font-mono text-accent uppercase tracking-widest mb-2">
+                                {t("journey.detail_stack")}
+                              </p>
+                              <div className="flex flex-wrap gap-1.5">
+                                {exp.stack.map((s) => (
+                                  <span
+                                    key={s}
+                                    className="text-xs font-mono px-2 py-0.5 rounded-full border border-accent/20 text-accent/80"
+                                  >
+                                    {s}
+                                  </span>
+                                ))}
+                              </div>
                             </div>
-                          </div>
+                          )}
                           {/* Result */}
-                          <div>
-                            <p className="text-xs font-mono text-accent uppercase tracking-widest mb-1">
-                              {t("journey.result")}
-                            </p>
-                            <p className="text-xs text-foreground/70">
-                              {exp.result}
-                            </p>
-                          </div>
+                          {exp.result && (
+                            <div>
+                              <p className="text-xs font-mono text-accent uppercase tracking-widest mb-1">
+                                {t("journey.result")}
+                              </p>
+                              <p className="text-sm text-foreground/70">
+                                {exp.result}
+                              </p>
+                            </div>
+                          )}
                           {exp.projectId && (
                             <Link
                               href={`/projets/${exp.projectId}`}
@@ -208,7 +207,7 @@ export default function Parcours() {
                 </motion.div>
               ))}
             </div>
-          </div>
+          </section>
 
           {/* Education */}
           <div>

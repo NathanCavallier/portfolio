@@ -182,14 +182,31 @@
     "download_disabled": "Téléchargement désactivé"
   },
   "skills": {
-    "section_label": "// Expertise",
+    "section_label": "// Dev & IT",
     "title": "Compétences",
     "title_accent": "Techniques",
-    "cat_frontend": "Frontend et mobile",
-    "cat_backend": "Backend",
-    "cat_data": "Data & DevOps",
-    "cat_tools": "Outils, tests et méthodes",
-    "cat_wordpress": "WordPress"
+    "categories": {
+      "programming": "Langages de programmation",
+      "frontend": "Développement front-end",
+      "backend": "Développement back-end",
+      "mobileDesktop": "Développement mobile et desktop",
+      "databases": "Bases de données",
+      "cloud": "Cloud computing et BaaS",
+      "devops": "DevOps et gestion de versions",
+      "dataBi": "Data et Business Intelligence",
+      "ai": "Intelligence artificielle",
+      "systems": "Systèmes et réseaux",
+      "cybersecurity": "Cybersécurité",
+      "softwareEngineering": "Génie logiciel",
+      "qa": "Qualité logicielle (QA)",
+      "itSupport": "Support IT",
+      "industrialIot": "Informatique industrielle et IoT",
+      "erp": "ERP (en cours d’acquisition)",
+      "tools": "Outils de développement",
+      "projectManagement": "Gestion de projets",
+      "transferable": "Compétences transversales",
+      "wordpress": "WordPress"
+    }
   },
   "journey": {
     "section_label": "// Historique",
@@ -206,7 +223,7 @@
     "missions": "Missions",
     "detail_stack": "Stack technique",
     "result": "Résultat",
-    "case_study": "Voir l’étude de cas PADEM Lab"
+    "case_study": "Voir la fiche projet"
   },
   "about": {
     "section_label": "// Qui suis-je",
