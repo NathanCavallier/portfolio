@@ -13,7 +13,7 @@
   --color-bg: 248 249 252;
   --color-bg-card: 255 255 255;
   --color-bg-hover: 241 245 249;
-  --color-accent: 14 116 144;
+  --color-accent: 194 65 12;
   --color-gold: 180 83 9;
   --color-border: 15 23 42;
   --color-muted: 100 116 139;
@@ -22,8 +22,8 @@
   --glass-bg: rgba(255, 255, 255, 0.75);
   --glass-border: rgba(15, 23, 42, 0.1);
   --scrollbar-track: #f1f5f9;
-  --scrollbar-thumb: rgba(14, 116, 144, 0.3);
-  --scrollbar-thumb-hover: rgba(14, 116, 144, 0.55);
+  --scrollbar-thumb: rgba(194, 65, 12, 0.3);
+  --scrollbar-thumb-hover: rgba(194, 65, 12, 0.55);
 }
 
 /* ─── Dark theme ─────────────────────────────────────────── */
@@ -31,7 +31,7 @@
   --color-bg: 8 8 16;
   --color-bg-card: 14 14 26;
   --color-bg-hover: 19 19 31;
-  --color-accent: 110 231 247;
+  --color-accent: 251 191 36;
   --color-gold: 245 200 66;
   --color-border: 255 255 255;
   --color-muted: 107 114 128;
@@ -40,8 +40,8 @@
   --glass-bg: rgba(14, 14, 26, 0.7);
   --glass-border: rgba(255, 255, 255, 0.07);
   --scrollbar-track: #080810;
-  --scrollbar-thumb: rgba(110, 231, 247, 0.25);
-  --scrollbar-thumb-hover: rgba(110, 231, 247, 0.5);
+  --scrollbar-thumb: rgba(251, 191, 36, 0.25);
+  --scrollbar-thumb-hover: rgba(251, 191, 36, 0.5);
 }
 
 * {
@@ -120,7 +120,7 @@ body::before {
   }
 
   .gradient-text {
-    background: linear-gradient(135deg, rgb(var(--color-accent)), #a78bfa);
+    background: linear-gradient(120deg, #fbbf24 4%, #fb923c 58%, #ef4444 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -175,4 +175,219 @@ body::before {
 
 .animate-loader-bar {
   animation: loader-bar 1.2s ease-out forwards;
+}
+
+.hero-konoha {
+  isolation: isolate;
+}
+
+.hero-konoha::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 82% 35%, rgb(245 158 11 / 0.1), transparent 36%),
+    radial-gradient(ellipse at 70% 68%, rgb(220 38 38 / 0.07), transparent 32%);
+}
+
+.hero-name-gradient {
+  background: linear-gradient(120deg, #fbbf24 4%, #fb923c 58%, #ef4444 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-action-primary {
+  background: linear-gradient(120deg, #fbbf24, #f97316 72%, #ef4444);
+  box-shadow: 0 12px 30px rgb(234 88 12 / 0.2);
+}
+
+.hero-action-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 14px 36px rgb(234 88 12 / 0.3);
+}
+
+.hero-profile-shell {
+  position: relative;
+}
+
+.hero-profile-shell::before,
+.hero-profile-shell::after {
+  content: '';
+  position: absolute;
+  border: 1px solid rgb(251 191 36 / 0.24);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-profile-shell::before {
+  width: 390px;
+  height: 390px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hero-profile-shell::after {
+  width: 430px;
+  height: 430px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-color: rgb(239 68 68 / 0.12);
+}
+
+.hero-portrait-card {
+  position: relative;
+  width: min(100%, 360px);
+  min-height: 570px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgb(251 191 36 / 0.52);
+  border-radius: 1.75rem;
+  background: rgb(var(--color-bg-card));
+  box-shadow:
+    0 24px 80px rgb(0 0 0 / 0.25),
+    0 0 42px rgb(245 158 11 / 0.12);
+}
+
+.hero-portrait-image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.hero-portrait-wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(115deg, rgb(245 158 11 / 0.1), transparent 55%);
+}
+
+.hero-portrait-label {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  background: rgb(10 13 20 / 0.62);
+  color: #fff7ed;
+  font-family: var(--font-dm-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  backdrop-filter: blur(10px);
+}
+
+.hero-chakra-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 12px rgb(251 191 36 / 0.9);
+}
+
+.hero-portrait-panel {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 1.25rem 1.25rem 1.1rem;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(var(--color-bg) / 0.76) 14%,
+    rgb(var(--color-bg) / 0.96) 36%,
+    rgb(var(--color-bg)) 100%
+  );
+}
+
+.hero-stat {
+  border: 1px solid rgb(251 191 36 / 0.16);
+  background: rgb(var(--color-bg-card) / 0.64);
+}
+
+.chakra-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.chakra-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 88% 18%, rgb(245 158 11 / 0.055), transparent 34%),
+    radial-gradient(ellipse at 8% 82%, rgb(220 38 38 / 0.035), transparent 32%);
+}
+
+.chakra-section > div > :first-child > p:first-child {
+  color: rgb(var(--color-accent));
+}
+
+.chakra-card {
+  border-color: rgb(245 158 11 / 0.2);
+  box-shadow: 0 10px 34px rgb(124 45 18 / 0.035);
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease;
+}
+
+.chakra-card:hover {
+  border-color: rgb(245 158 11 / 0.48);
+  box-shadow:
+    0 14px 36px rgb(124 45 18 / 0.08),
+    0 0 24px rgb(245 158 11 / 0.07);
+}
+
+.chakra-card-accent {
+  background: linear-gradient(90deg, transparent, #fbbf24, #ef4444, transparent);
+}
+
+.chakra-timeline {
+  background: linear-gradient(180deg, rgb(251 191 36 / 0.55), rgb(239 68 68 / 0.22), transparent);
+}
+
+.chakra-timeline-dot {
+  border-color: rgb(var(--color-accent) / 0.55);
+}
+
+.chakra-availability {
+  border-color: rgb(245 158 11 / 0.38);
+  background: linear-gradient(120deg, rgb(245 158 11 / 0.09), rgb(239 68 68 / 0.04));
+}
+
+@media (max-width: 1023px) {
+  .hero-profile-shell {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-profile-shell::before {
+    width: 330px;
+    height: 330px;
+  }
+
+  .hero-profile-shell::after {
+    width: 360px;
+    height: 360px;
+  }
+
+  .hero-portrait-card {
+    min-height: 520px;
+  }
+
+  .hero-portrait-panel {
+    padding: 1rem;
+  }
 }

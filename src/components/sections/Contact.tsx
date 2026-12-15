@@ -58,7 +58,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-24 bg-bg-card/30">
+    <section id="contact" className="chakra-section py-24 bg-bg-card/30">
       <div className="max-w-6xl mx-auto px-6">
         <FadeUp className="mb-16 space-y-3">
           <p className="text-muted font-mono text-sm uppercase tracking-widest">
@@ -78,7 +78,7 @@ export default function Contact() {
             {contactInfo.map(({ icon, labelKey, value, href }) => (
               <div
                 key={labelKey}
-                className="flex items-center gap-4 p-4 rounded-2xl border border-border/50 bg-bg-card hover:border-accent/20 transition-colors"
+                className="chakra-card flex items-center gap-4 p-4 rounded-2xl border border-border/50 bg-bg-card hover:border-accent/20 transition-colors"
               >
                 <span aria-hidden="true" className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-sm shrink-0">
                   {icon}
@@ -102,7 +102,7 @@ export default function Contact() {
             ))}
           </FadeUp>
 
-          <FadeUp delay={0.2} className="p-6 rounded-2xl border border-gold/30 bg-gold/5 space-y-3">
+          <FadeUp delay={0.2} className="chakra-card p-6 rounded-2xl border border-gold/30 bg-gold/5 space-y-3">
             <p className="font-display font-bold text-foreground">{t("contact.cv_title")}</p>
             <div className="flex flex-wrap items-center gap-3">
               <a

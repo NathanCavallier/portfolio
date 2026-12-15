@@ -27,7 +27,7 @@ export default function Promotion() {
   const linkedinUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`
 
   return (
-    <section className="py-24 bg-accent/5">
+    <section className="chakra-section py-24 bg-accent/5">
       <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1.2fr_0.9fr] gap-10 items-center">
         <FadeUp className="space-y-6">
           <div>
@@ -71,7 +71,7 @@ export default function Promotion() {
           </div>
         </FadeUp>
 
-        <FadeUp className="rounded-3xl overflow-hidden border border-border bg-bg-card shadow-lg">
+        <FadeUp className="chakra-card rounded-3xl overflow-hidden border border-border bg-bg-card shadow-lg">
           <div className="relative aspect-[16/9] w-full">
             <Image src="/portfolio-preview.png" alt={t('promo.preview_label')} fill className="object-cover" />
           </div>

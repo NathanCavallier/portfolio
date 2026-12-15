@@ -51,7 +51,7 @@ export default function Parcours() {
   };
 
   return (
-    <section id="parcours" className="py-24">
+    <section id="parcours" className="chakra-section py-24">
       <div className="max-w-6xl mx-auto px-6">
         <FadeUp className="mb-16 space-y-3">
           <p className="text-muted font-mono text-sm uppercase tracking-widest">
@@ -71,7 +71,7 @@ export default function Parcours() {
               {t("journey.experiences")}
             </h3>
             <div className="space-y-0 relative">
-              <div className="absolute left-3 top-2 bottom-2 w-px bg-gradient-to-b from-accent/40 via-accent/10 to-transparent" />
+              <div className="chakra-timeline absolute left-3 top-2 bottom-2 w-px bg-gradient-to-b from-accent/40 via-accent/10 to-transparent" />
               {localizedExperiences.map((exp) => (
                 <motion.div
                   key={exp.id}
@@ -86,7 +86,7 @@ export default function Parcours() {
                 >
                   {/* Dot */}
                   <div
-                    className={`absolute left-0 top-1 w-6 h-6 rounded-full border bg-bg flex items-center justify-center transition-colors ${
+                    className={`chakra-timeline-dot absolute left-0 top-1 w-6 h-6 rounded-full border bg-bg flex items-center justify-center transition-colors ${
                       expandedId === exp.id
                         ? "border-accent bg-accent/10"
                         : "border-accent/40"
@@ -227,7 +227,7 @@ export default function Parcours() {
                     delay: i * 0.1,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="p-6 space-y-1 rounded-2xl border border-border/50 bg-bg-card hover:border-gold/30 transition-colors"
+                  className="chakra-card p-6 space-y-1 rounded-2xl border border-border/50 bg-bg-card hover:border-gold/30 transition-colors"
                 >
                   <h4 className="font-display font-bold text-foreground leading-tight">
                     {edu.degree}
@@ -245,7 +245,7 @@ export default function Parcours() {
             {/* Availability card */}
             <FadeUp
               delay={0.2}
-              className="mt-6 p-6 rounded-2xl border border-accent/30 bg-accent/5"
+              className="chakra-availability mt-6 p-6 rounded-2xl border border-accent/30 bg-accent/5"
             >
               <p className="font-mono text-xs text-accent uppercase tracking-widest mb-2">
                 {t("journey.availability_label")}

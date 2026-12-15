@@ -40,7 +40,7 @@ export default function Skills() {
   const { t } = useTranslation()
 
   return (
-    <section id="competences" className="relative bg-bg-card/30 py-24">
+    <section id="competences" className="chakra-section relative bg-bg-card/30 py-24">
       <div className="max-w-6xl mx-auto px-6">
         <FadeUp className="mb-12 space-y-3">
           <p className="text-muted font-mono text-sm uppercase tracking-widest">{t('skills.section_label')}</p>
@@ -54,7 +54,7 @@ export default function Skills() {
             const Icon = categoryIcons[key]
 
             return (
-              <article key={key} className="rounded-2xl border border-border/50 bg-bg-card p-5">
+              <article key={key} className="chakra-card rounded-2xl border border-border/50 bg-bg-card p-5">
                 <h3 className="mb-4 flex items-start gap-2.5 font-display font-bold text-foreground">
                   <Icon aria-hidden="true" className="mt-1 shrink-0 text-accent" />
                   {t(`skills.categories.${key}`)}
@@ -73,7 +73,7 @@ export default function Skills() {
 
         <FadeUp className="mt-6 grid gap-4 sm:grid-cols-2">
           {spokenLanguages.map(({ lang, level }) => (
-            <div key={lang} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/50 bg-bg-card p-4">
+            <div key={lang} className="chakra-card flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/50 bg-bg-card p-4">
               <span className="font-display font-semibold text-foreground">{t(`skills.labels.${lang}`, { defaultValue: lang })}</span>
               <span className="text-sm text-accent">{t(`skills.labels.${level}`, { defaultValue: level })}</span>
             </div>

@@ -8,7 +8,7 @@ export default function About() {
   const { t } = useTranslation()
 
   return (
-    <section id="apropos" className="py-24 bg-bg-card/30">
+    <section id="apropos" className="chakra-section py-24 bg-bg-card/30">
       <div className="max-w-6xl mx-auto px-6">
         <FadeUp className="mb-12 space-y-3">
           <p className="text-muted font-mono text-sm uppercase tracking-widest">{t('about.section_label')}</p>
@@ -19,9 +19,9 @@ export default function About() {
 
         <FadeUp delay={0.15}>
           <div className="max-w-3xl">
-            <div className="relative p-8 rounded-3xl border border-border/50 bg-bg-card">
+            <div className="chakra-card relative p-8 rounded-3xl border border-border/50 bg-bg-card">
               {/* Accent bar */}
-              <div className="absolute top-0 left-8 right-8 h-0.5 bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
+              <div className="chakra-card-accent absolute top-0 left-8 right-8 h-0.5 bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
 
               <div className="flex items-start gap-4">
                 <FaMailBulk className="text-3xl flex-shrink-0 mt-1 text-accent" />

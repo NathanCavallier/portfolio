@@ -10,7 +10,7 @@ export default function Hobbies() {
   const { t } = useTranslation()
 
   return (
-    <section id="personnalite" className="py-24">
+    <section id="personnalite" className="chakra-section py-24">
       <div className="max-w-6xl mx-auto px-6">
         <FadeUp className="mb-16 space-y-3">
           <p className="text-muted font-mono text-sm uppercase tracking-widest">{t('hobbies.section_label')}</p>
@@ -28,7 +28,7 @@ export default function Hobbies() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative overflow-hidden rounded-2xl border border-border/50 hover:border-accent/30 transition-all duration-300 h-64"
+              className="chakra-card group relative overflow-hidden rounded-2xl border border-border/50 hover:border-accent/30 transition-all duration-300 h-64"
             >
               {/* Background image */}
               <Image

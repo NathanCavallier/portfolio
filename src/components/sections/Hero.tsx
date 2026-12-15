@@ -18,10 +18,10 @@ export default function Hero() {
   const { t } = useTranslation();
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-grid">
+    <section className="hero-konoha relative min-h-screen flex flex-col justify-center overflow-hidden bg-grid">
       {/* Ambient glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-accent/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/4 w-[400px] h-[400px] rounded-full bg-purple-500/5 blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-amber-500/5 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/4 left-1/4 w-[400px] h-[400px] rounded-full bg-red-500/5 blur-[100px] pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto px-6 pt-32 pb-20">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -46,7 +46,7 @@ export default function Hero() {
               </p>
               <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-extrabold leading-none tracking-tight">
                 <span className="block text-foreground">Nathan</span>
-                <span className="block gradient-text">Imogo</span>
+                <span className="block hero-name-gradient">Imogo</span>
               </h1>
             </motion.div>
 
@@ -80,7 +80,7 @@ export default function Hero() {
             <motion.div {...fadeUp(0.42)} className="flex flex-wrap gap-3 pt-2">
               <a
                 href="#projets"
-                className="px-6 py-3 bg-accent text-bg font-display font-bold rounded-xl hover:bg-accent/90 transition-colors text-sm shadow-lg shadow-accent/20"
+                className="hero-action-primary px-6 py-3 text-bg font-display font-bold rounded-xl transition-colors text-sm"
               >
                 <FaCode className="inline mr-1" />
                 {t("hero.cta_projects")}
@@ -107,27 +107,26 @@ export default function Hero() {
           {/* Visual card */}
           <motion.div
             {...fadeUp(0.28)}
-            className="flex justify-center lg:justify-end"
+            className="hero-profile-shell flex justify-center lg:justify-end"
           >
-            <div className="relative w-72 h-90 lg:w-80 lg:h-106">
-              <div className="absolute inset-0 glass rounded-3xl border border-accent/20 glow-accent" />
+            <div className="hero-portrait-card">
+              <Image
+                src="/photo.jpg"
+                alt="Minato Namikaze, personnage de Naruto, dans une pose de combat"
+                fill
+                sizes="(min-width: 1024px) 360px, 85vw"
+                className="hero-portrait-image"
+                priority
+              />
+              <div className="hero-portrait-wash" aria-hidden="true" />
+              <div className="hero-portrait-label">
+                <span className="hero-chakra-dot" aria-hidden="true" />
+                <span>QUATRIÈME HOKAGE</span>
+              </div>
 
-              <div className="relative h-full flex flex-col items-center justify-center gap-6 p-8">
-                {/* Avatar */}
-                <div>
-                  {/** Cadre photo circulaire */}
-                  <Image
-                    src="/photo.jpg"
-                    alt="Nathan Imogo"
-                    width={200}
-                    height={200}
-                    className="rounded-full border-4 border-accent/30 glow-accent"
-                    priority
-                  />
-                </div>
-
-                <div className="text-center space-y-1">
-                  <p className="font-display font-bold text-foreground text-lg">
+              <div className="hero-portrait-panel">
+                <div className="mb-4 space-y-1">
+                  <p className="font-display font-bold text-foreground text-xl">
                     {profile.name}
                   </p>
                   <p className="text-muted text-sm font-mono">
@@ -135,8 +134,7 @@ export default function Hero() {
                   </p>
                 </div>
 
-                {/* Mini stats */}
-                <div className="w-full grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2.5">
                   {[
                     { label: t("hero.stat_projects"), target: 4, suffix: "+" },
                     { label: t("hero.stat_years"), target: 4, suffix: "+" },
@@ -145,23 +143,22 @@ export default function Hero() {
                   ].map(({ label, target, suffix, text }) => (
                     <div
                       key={label}
-                      className="flex flex-col items-center p-3 rounded-xl bg-border/5 border border-border/10"
+                      className="hero-stat flex flex-col items-center p-2.5 rounded-xl"
                     >
-                      <span className="font-display font-bold text-accent text-lg">
+                      <span className="font-display font-bold text-amber-500 dark:text-amber-300 text-lg">
                         {text ?? (
                           <AnimatedCounter target={target!} suffix={suffix} />
                         )}
                       </span>
-                      <span className="text-muted text-xs font-mono">
+                      <span className="text-muted text-[11px] font-mono">
                         {label}
                       </span>
                     </div>
                   ))}
                 </div>
 
-                {/* Location */}
-                <div className="flex items-center gap-1.5 text-muted text-xs font-mono">
-                  <FaMapMarkerAlt className="text-accent" />
+                <div className="mt-4 flex items-center gap-1.5 text-muted text-xs font-mono">
+                  <FaMapMarkerAlt className="text-amber-500 dark:text-amber-300" />
                   <span>{profile.location}</span>
                 </div>
               </div>
